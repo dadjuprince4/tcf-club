@@ -1,0 +1,10 @@
+{
+  // Site statique TCF Club, servi par Cloudflare (Worker « tcfclub »).
+  // Chaque envoi sur la branche main redéploie automatiquement le site.
+  "name": "tcfclub",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}
