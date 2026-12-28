@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="Au guichet d'un bureau de poste, une femme tend une lettre à l'employé derrière la vitre">
+  <title>Question 1 : au bureau de poste</title>
+  <defs>
+    <pattern id="h1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v6" stroke="#9a9a9a" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="480" height="360" fill="#F4F3F0"/>
+  <g stroke="#2B2B2B" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.2">
+    <!-- mur du fond, lambris -->
+    <path d="M0 40h480M0 62h480M0 84h480M0 106h480" stroke="#BDBDBD" stroke-width="1.5"/>
+    <!-- panneau POSTE -->
+    <rect x="150" y="14" width="120" height="30" rx="3" fill="#fff"/>
+    <text x="210" y="35" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#2B2B2B" stroke="none" text-anchor="middle">POSTE</text>
+    <!-- comptoir -->
+    <path d="M0 228h330v18H0z" fill="#D6D6D6"/>
+    <path d="M10 246h310v100H10z" fill="#E4E4E4"/>
+    <path d="M60 246v100M260 246v100" stroke="#9a9a9a"/>
+    <!-- vitre du guichet -->
+    <path d="M40 228V96h250v132" fill="#EEF2F4" stroke-width="2"/>
+    <path d="M60 110l30 -10M60 130l60 -22M230 120l40 -14" stroke="#C9D2D6" stroke-width="2"/>
+    <path d="M120 228v-22h90v22" fill="#F4F3F0"/>
+    <!-- employé derrière la vitre -->
+    <path d="M110 228q2 -52 50 -58q48 6 52 58" fill="#9E9E9E"/>
+    <path d="M150 172l10 14l10 -14" fill="#fff"/>
+    <path d="M160 186v22" stroke-width="2"/>
+    <ellipse cx="160" cy="140" rx="21" ry="25" fill="#F1E6DC"/>
+    <path d="M139 136q0 -30 21 -30q22 0 22 30q-6 -14 -22 -14q-15 0 -21 14z" fill="#3A3A3A"/>
+    <circle cx="152" cy="142" r="6"/><circle cx="169" cy="142" r="6"/><path d="M158 142h5"/>
+    <path d="M160 147v6h-3M154 158q6 4 12 0"/>
+    <!-- main de l'employé qui prend la lettre -->
+    <path d="M198 214q16 -6 30 -8" stroke-width="7" stroke="#9E9E9E"/>
+    <path d="M226 206q6 -2 10 0" stroke-width="2"/>
+    <!-- lettre -->
+    <g transform="rotate(-14 246 196)">
+      <rect x="226" y="184" width="46" height="30" fill="#fff"/>
+      <path d="M226 184l23 16l23 -16"/>
+      <rect x="260" y="188" width="8" height="9" fill="#2B2B2B" stroke="none"/>
+    </g>
+    <!-- balance et tampon sur le comptoir -->
+    <path d="M60 228v-10h36v10" fill="#C9C9C9"/><path d="M54 216h48"/>
+    <rect x="300" y="214" width="14" height="14" fill="#7a7a7a"/>
+    <!-- femme cliente, de dos/trois-quarts -->
+    <path d="M300 346l6 -64M330 346l-2 -64" stroke-width="6"/>
+    <path d="M296 346h16M322 346h16" stroke-width="5"/>
+    <path d="M286 286q4 -40 6 -80q14 -12 34 -12q22 4 26 22q6 40 4 70z" fill="#8C8C8C"/>
+    <path d="M288 286h68" stroke-width="1.5"/>
+    <path d="M286 230q-14 -4 -28 -18" stroke-width="8" stroke="#8C8C8C"/>
+    <path d="M258 212l-6 -4" stroke-width="3"/>
+    <!-- sac à main -->
+    <path d="M344 240q8 -16 16 0" /><rect x="338" y="240" width="30" height="24" rx="4" fill="#4A4A4A"/>
+    <!-- tête et cheveux bouclés -->
+    <path d="M314 196v-10" stroke-width="8" stroke="#F1E6DC"/>
+    <ellipse cx="312" cy="166" rx="18" ry="21" fill="#F1E6DC"/>
+    <path d="M296 170q-10 -28 10 -36q14 -10 28 0q16 10 6 30q-4 8 -12 10q4 -12 -4 -18q-10 4 -22 -2q-2 10 -6 16z" fill="#3A3A3A"/>
+    <path d="M299 166q-3 4 0 8"/>
+    <!-- présentoir de cartes à droite -->
+    <path d="M400 346V150h62v196" fill="#ECECEC"/>
+    <g fill="#fff"><rect x="408" y="160" width="20" height="26"/><rect x="434" y="160" width="20" height="26"/><rect x="408" y="196" width="20" height="26"/><rect x="434" y="196" width="20" height="26"/><rect x="408" y="232" width="20" height="26"/><rect x="434" y="232" width="20" height="26"/><rect x="408" y="268" width="20" height="26"/><rect x="434" y="268" width="20" height="26"/></g>
+    <path d="M412 168h12M438 172h12M412 206h10M438 204h12M412 242h12M438 240h10" stroke="#9a9a9a" stroke-width="1.5"/>
+    <!-- sol -->
+    <path d="M0 346h480" stroke-width="2.5"/>
+    <rect x="10" y="300" width="300" height="46" fill="url(#h1)" stroke="none" opacity=".5"/>
+  </g>
+</svg>

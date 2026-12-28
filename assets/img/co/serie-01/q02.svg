@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="À la réception d'un hôtel, le réceptionniste montre un coin où sont déjà posées des valises ; un voyageur arrive avec sa valise">
+  <title>Question 2 : à la réception d'un hôtel</title>
+  <rect width="480" height="320" fill="#FBF8F2"/>
+  <g fill="none" stroke="#1E2A38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 252 Q120 248 240 252 T480 250" stroke-width="2.5"/>
+    <!-- enseigne -->
+    <rect x="170" y="30" width="140" height="34" rx="6" fill="#174A7E"/>
+    <!-- comptoir -->
+    <path d="M150 160h190v92H150z" fill="#D9C2A0"/>
+    <path d="M150 160h190" stroke-width="4"/>
+    <!-- sonnette -->
+    <path d="M300 160a12 12 0 0 1 24 0z" fill="#E5B820"/><path d="M312 146v-4"/>
+    <!-- casier à clés -->
+    <rect x="370" y="60" width="80" height="60" rx="3" fill="#fff"/>
+    <path d="M370 80h80M370 100h80M397 60v60M423 60v60" stroke-width="2"/>
+    <!-- réceptionniste -->
+    <circle cx="245" cy="104" r="18" fill="#E8C3A4"/>
+    <path d="M227 98 q18 -24 36 0" fill="#1E2A38"/>
+    <path d="M223 160 q0 -36 22 -38 q22 2 22 38" fill="#C8202F"/>
+    <path d="M245 124l-5 8h10z" fill="#fff" stroke-width="2"/>
+    <!-- bras qui montre le coin à bagages (vers la gauche) -->
+    <path d="M226 136 q-40 4 -78 30" stroke-width="3.5"/>
+    <path d="M148 166 l-10 2 M148 166 l-6 -8 M148 166 l-2 10" stroke-width="2.5"/>
+    <!-- coin bagages -->
+    <rect x="36" y="196" width="44" height="56" rx="6" fill="#174A7E"/>
+    <path d="M50 196v-10h16v10"/>
+    <rect x="86" y="212" width="38" height="40" rx="6" fill="#E5B820"/>
+    <path d="M98 212v-8h14v8"/>
+    <rect x="58" y="172" width="34" height="24" rx="5" fill="#C8202F"/>
+    <!-- voyageur avec sa valise -->
+    <circle cx="402" cy="160" r="15" fill="#F3D9C4"/>
+    <path d="M387 154 q15 -18 30 0" fill="#5A3A2A"/>
+    <path d="M386 232 q0 -48 16 -56 q16 8 16 56z" fill="#6E8BA8"/>
+    <path d="M394 232v20M410 232v20"/>
+    <path d="M386 196 q-14 10 -16 22"/>
+    <rect x="352" y="218" width="30" height="34" rx="5" fill="#2F7A4D"/>
+    <path d="M362 218v-8h10v8"/>
+  </g>
+  <path d="M138 150 q-40 -10 -62 18" fill="none" stroke="#C8202F" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>
+</svg>

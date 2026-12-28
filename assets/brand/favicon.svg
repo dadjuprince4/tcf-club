@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 185" role="img" aria-labelledby="title desc">
+  <title id="title">TCF Club — favicon</title><desc id="desc">Logo TCF Club : bulle de dialogue bleu profond avec accent rouge.</desc>
+  
+  <path d="M52 18H163C181 18 195 32 195 50V108C195 126 181 140 163 140H100L57 169V140H52C34 140 20 126 20 108V50C20 32 34 18 52 18Z" fill="#174A7E"/>
+<path d="M112 18H163C181 18 195 32 195 50V78" fill="none" stroke="#C8202F" stroke-width="15" stroke-linecap="round"/>
+<circle cx="84" cy="80" r="8" fill="#FFFFFF"/><circle cx="112" cy="80" r="8" fill="#FFFFFF"/><circle cx="140" cy="80" r="8" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script>try{var t=localStorage.getItem("tcfclub.theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test de niveau gratuit TCF Canada · TCF Club</title>
+<meta name="description" content="Test de niveau gratuit pour le TCF Canada : 3 minutes, sans inscription. Écoute et lecture, niveau estimé et plan de préparation selon votre date d’examen.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#174A7E">
+<script src="js/loader.js"></script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#174A7E">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/level-test.css">
+<link rel="stylesheet" href="css/dark.css">
+<script>try{var l=localStorage.getItem("tcfclub.lang")||((navigator.language||"fr").toLowerCase().indexOf("fr")===0?"fr":"en");if(l==="en")document.documentElement.className+=" i18n-wait";}catch(e){}</script>
+<style>.i18n-wait body{visibility:hidden}</style>
+<script type="module" src="js/i18n.js"></script>
+<script type="module" src="js/theme.js"></script>
+</head>
+<body class="lt-body">
+<a class="skip-link" href="#lt">Aller au test</a>
+<header class="lt-top">
+  <a class="brand" href="index.html" aria-label="TCF Club : accueil"><img class="brand__logo" src="assets/brand/tcf-club-horizontal-compact.svg" alt="TCF Club" width="152" height="34"><img class="brand__sym" src="assets/brand/tcf-club-symbole.svg" alt="" aria-hidden="true" width="40" height="34"></a>
+  <ol class="lt-steps" id="lt-steps" aria-label="Étapes du test"></ol>
+  <a class="lt-quit" href="index.html">Quitter</a>
+</header>
+<main class="lt-main" id="lt" tabindex="-1">
+  <noscript><section class="lt-card"><h1>Test de niveau gratuit</h1><p>Le test a besoin de JavaScript pour fonctionner.</p><a class="btn" href="index.html">Retour à l’accueil</a></section></noscript>
+</main>
+<script type="module" src="js/level-test.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+ "name": "TCF Club",
+ "short_name": "TCF Club",
+ "description": "Préparation au TCF Canada avec un examinateur formé",
+ "start_url": "/tableau-de-bord.html",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#FFFFFF",
+ "theme_color": "#174A7E",
+ "lang": "fr",
+ "icons": [
+  {
+   "src": "/assets/brand/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "/assets/brand/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

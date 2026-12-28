@@ -1,0 +1,340 @@
+/* ==========================================================================
+   Espace équipe (administration) — inspiré de l'écran « Gestion » de la maquette
+   Accès : adresse e-mail inscrite dans l'équipe (table team_members), droits
+   vérifiés côté serveur par des fonctions Supabase (aucune donnée sans droit).
+   En mode prototype (serveur injoignable), des données d'EXEMPLE s'affichent.
+   ========================================================================== */
+import { getUser, supabase, signOut } from '../app/auth.js';
+import { LIVE } from '../app/backend-config.js';
+import { injectIcons, icon } from '../app/icons.js';
+import { planById } from '../plans.js';
+import { demoStudents, demoTeam, demoSubmissions } from './demo.js';
+import { staffList, staffCorrect, audioUrl, recorderSupported, startRecorder } from '../app/corrections.js';
+import { mountBell, pushCTA } from '../app/notify.js';
+
+injectIcons();
+const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const app = document.getElementById('adm');
+const DAY = 86400000;
+const ROLES = { owner: 'Administrateur principal', admin: 'Administrateur', professeur: 'Professeur', assistante: 'Assistante' };
+const PERMS = [['eleves', 'Voir les élèves et leur progression'], ['contacts', 'Voir les e-mails et numéros WhatsApp'], ['formules', 'Gérer le suivi des formules'], ['notes', 'Écrire des notes de suivi'], ['corrections', 'Corriger l’écrit et l’oral'], ['equipe', 'Gérer les accès de l’équipe']];
+const ROLE_PERMS = { admin: { eleves: true, contacts: true, formules: true, notes: true, corrections: true, equipe: true }, professeur: { eleves: true, contacts: true, formules: false, notes: true, corrections: true, equipe: false }, assistante: { eleves: true, contacts: true, formules: true, notes: true, corrections: false, equipe: false } };
+const PLAN_STATUS = { a_finaliser: ['À finaliser', 'pill--amber'], contacte: ['Contacté', 'pill--blue'], finalisee: ['Finalisée', 'pill--ok'], annulee: ['Annulée', ''] };
+const PROGRAMS = { ee: 'Entrée express', peq: 'Québec', pcp: 'Province', cit: 'Citoyenneté', pt: 'Permis', nsp: 'À préciser' };
+let ME = null, STUDENTS = [], TEAM = [], SUBS = [], view = 'overview', filters = { q: '', status: '', plan: '' }, corrTab = 'todo', corrOpen = null;
+
+/* ---------------- Accès aux données ---------------- */
+async function rpc(name, args) {
+  if (!LIVE) return demoRpc(name, args);
+  const sb = await supabase();
+  const { data, error } = await sb.rpc(name, args);
+  if (error) throw new Error(error.message.includes('acces refuse') ? 'Vous n’avez pas ce droit.' : error.message);
+  return data;
+}
+const demo = { students: demoStudents(), team: demoTeam(), notes: {} };
+function demoRpc(name, a = {}) {
+  if (name === 'staff_me') return { email: 'vous@tcfclub.ca', role: 'owner', perms: ROLE_PERMS.admin };
+  if (name === 'staff_students') return demo.students;
+  if (name === 'team_list') return demo.team;
+  if (name === 'staff_notes') return demo.notes[a.student] || [];
+  if (name === 'staff_add_note') { (demo.notes[a.student] = demo.notes[a.student] || []).unshift({ body: a.note, author_email: 'vous@tcfclub.ca', created_at: new Date().toISOString() }); return null; }
+  if (name === 'staff_set_plan_status') { const s = demo.students.find((x) => x.id === a.student); if (s?.profile.plan) s.profile.plan.status = a.new_status; return null; }
+  if (name === 'team_upsert') { demo.team = demo.team.filter((t) => t.email !== a.member_email.toLowerCase()); demo.team.push({ email: a.member_email.toLowerCase(), role: a.member_role, perms: a.member_perms, invited_at: new Date().toISOString(), accepted_at: null, invited_by: 'vous@tcfclub.ca' }); return null; }
+  if (name === 'team_remove') { demo.team = demo.team.filter((t) => t.email !== a.member_email); return null; }
+  return null;
+}
+
+/* ---------------- Calculs par élève ---------------- */
+function enrich(s) {
+  const p = s.profile || {};
+  const exam = p.examDate ? new Date(`${p.examDate}T${p.examTime || '09:00'}`) : null;
+  const daysToExam = exam ? Math.ceil((exam - Date.now()) / DAY) : null;
+  const lastAt = s.last?.at ? new Date(s.last.at) : (s.last_sign_in_at ? new Date(s.last_sign_in_at) : null);
+  const idle = lastAt ? Math.floor((Date.now() - lastAt) / DAY) : null;
+  const level = s.last_exam ? null : p.levelTest?.nclc ?? null;
+  let status = 'ok', why = '';
+  if (!p.done) { status = 'new'; why = 'Inscription non terminée'; }
+  else if (daysToExam !== null && daysToExam >= 0 && daysToExam <= 14 && s.answers < 39) { status = 'urgent'; why = `Examen dans ${daysToExam} j, moins d’une série travaillée`; }
+  else if (idle !== null && idle >= 6) { status = daysToExam !== null && daysToExam <= 30 ? 'urgent' : 'watch'; why = `Aucune activité depuis ${idle} jours`; }
+  else if (daysToExam !== null && daysToExam <= 30) { status = 'watch'; why = `Examen dans ${daysToExam} jours`; }
+  const name = [p.firstName, p.lastName].filter(Boolean).join(' ') || (s.email ? s.email.split('@')[0] : 'Élève');
+  return { ...s, p, exam, daysToExam, lastAt, idle, level, status, why, name };
+}
+const STATUS = { urgent: ['Urgent', 'pill--red'], watch: ['À surveiller', 'pill--amber'], ok: ['En bonne voie', 'pill--ok'], new: ['Nouveau', 'pill--blue'] };
+const rel = (d) => { if (!d) return '–'; const n = Math.floor((Date.now() - d) / DAY); return n <= 0 ? 'aujourd’hui' : n === 1 ? 'hier' : `il y a ${n} j`; };
+const initial = (n) => esc((n || '?').slice(0, 1).toUpperCase());
+const avatar = (s) => `<span class="avatar avatar--sm">${s.p.photo ? `<img src="${esc(s.p.photo)}" alt="">` : initial(s.name)}</span>`;
+const wa = (phone) => (phone ? 'https://wa.me/' + phone.replace(/[^\d]/g, '') : null);
+
+/* ---------------- Coquille ---------------- */
+function shell() {
+  const can = ME.perms || {};
+  const todo = SUBS.filter((x) => x.status !== 'corrigee').length;
+  const items = [['overview', 'Vue d’ensemble', 'home'], ['students', 'Élèves', 'users'], can.corrections ? ['corrections', 'Corrections', 'pen', todo] : null, can.formules || can.eleves ? ['plans', 'Formules', 'gift'] : null, can.equipe ? ['team', 'Équipe et accès', 'target'] : null].filter(Boolean);
+  const soon = [['Cours de groupe', 'chat'], ['Communauté', 'chat']];
+  document.getElementById('adm-side').innerHTML = `
+    <div class="side__brand"><a class="brand" href="index.html"><img class="brand__logo" src="assets/brand/tcf-club-horizontal-compact-blanc.svg" alt="TCF Club" width="152" height="34"><img class="brand__sym" src="assets/brand/tcf-club-symbole.svg" alt="" aria-hidden="true" width="40" height="34"></a></div>
+    <div class="side__me"><div class="side__me-top"><span class="avatar">${initial(ME.email)}</span><div><strong>${esc(ROLES[ME.role])}</strong><small>${esc(ME.email)}</small></div></div>${LIVE ? '' : '<span class="demo-badge">Données d’exemple</span>'}</div>
+    <nav class="side__nav" aria-label="Espace équipe"><div class="side__group"><p>Espace équipe</p>
+      ${items.map(([id, l, ic, n]) => `<a class="side__link" href="#${id}"${view === id ? ' aria-current="page"' : ''}>${icon(ic)}<span>${l}</span>${n ? `<b class="side__count">${n}</b>` : ''}</a>`).join('')}</div>
+      <div class="side__group"><p>Bientôt</p>${soon.map(([l, ic]) => `<span class="side__link is-off">${icon(ic)}<span>${l}</span></span>`).join('')}</div>
+      <div class="side__group"><p>Compte</p><a class="side__link" href="tableau-de-bord.html">${icon('route')}<span>Espace élève</span></a><button type="button" class="side__link side__logout" data-logout>${icon('arrow')}<span>Se déconnecter</span></button></div></nav>`;
+  document.getElementById('adm-tabs').innerHTML = items.map(([id, l, ic, n]) => `<a class="tab" href="#${id}"${view === id ? ' aria-current="page"' : ''}>${icon(ic)}<span>${l.replace('Équipe et accès', 'Équipe').replace('Vue d’ensemble', 'Accueil')}</span></a>`).join('');
+  document.getElementById('adm-top').innerHTML = `<a class="brand" href="index.html"><img class="brand__logo" src="assets/brand/tcf-club-horizontal-compact.svg" alt="TCF Club · équipe" width="152" height="34"><img class="brand__sym" src="assets/brand/tcf-club-symbole.svg" alt="" aria-hidden="true" width="40" height="34"></a><div class="app-top__right">${LIVE ? '' : '<span class="demo-badge">Exemple</span>'}<button type="button" class="icon-btn" data-logout>Quitter</button></div>`;
+}
+
+/* ---------------- Vues ---------------- */
+function overview() {
+  const S = STUDENTS.filter((s) => !s.is_staff);
+  const week = S.filter((s) => Date.now() - new Date(s.created_at) < 7 * DAY).length;
+  const soonExam = S.filter((s) => s.daysToExam !== null && s.daysToExam >= 0 && s.daysToExam <= 30).length;
+  const toFinalize = S.filter((s) => s.p.plan && (s.p.plan.status || 'a_finaliser') === 'a_finaliser').length;
+  const idle = S.filter((s) => s.idle !== null && s.idle >= 6).length;
+  const alerts = S.filter((s) => s.status === 'urgent' || (s.p.plan && (s.p.plan.status || 'a_finaliser') === 'a_finaliser')).slice(0, 6);
+  const h = new Date().getHours();
+  return `<div class="page-head fade-in"><span class="eyebrow-sm">${new Date().toLocaleDateString('fr-CA', { weekday: 'long', day: 'numeric', month: 'long' })}</span><h1>${h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' : 'Bonsoir'} !</h1><p>Ce qui demande votre attention aujourd’hui.</p></div>
+  ${ME.perms.corrections && SUBS.some((x) => x.status !== 'corrigee') ? `<a class="corr-banner fade-in" href="#corrections"><span class="corr-banner__n">${SUBS.filter((x) => x.status !== 'corrigee').length}</span><span><b>Corrections en attente</b><small>Les élèves attendent votre retour (promis sous 48 h).</small></span>${icon('arrow')}</a>` : ''}
+  <div class="kpis kpis--4">
+    <a class="kpi" href="#students"><span class="kpi__label">Élèves inscrits</span><span class="kpi__value">${S.length}</span><span class="kpi__sub">+${week} cette semaine</span></a>
+    <a class="kpi" href="#students"><span class="kpi__label">Examens dans 30 jours</span><span class="kpi__value">${soonExam}</span><span class="kpi__sub">à accompagner de près</span></a>
+    <a class="kpi" href="#plans"><span class="kpi__label">Formules à finaliser</span><span class="kpi__value">${toFinalize}</span><span class="kpi__sub">élèves à recontacter</span></a>
+    <a class="kpi" href="#students"><span class="kpi__label">Inactifs depuis 6 jours</span><span class="kpi__value">${idle}</span><span class="kpi__sub">à relancer</span></a>
+  </div>
+  <section class="card" style="margin-top:16px" aria-labelledby="al-t"><div class="card__head"><h2 id="al-t">Alertes</h2><span class="pill">${alerts.length}</span></div>
+    ${alerts.length ? `<ul class="alerts">${alerts.map((s) => `<li>${avatar(s)}<div><b>${esc(s.name)}</b><span>${s.status === 'urgent' ? esc(s.why) : `a choisi « ${esc(planById(s.p.plan.id)?.name || s.p.plan.name)} » ${rel(new Date(s.p.plan.chosenAt))}`}</span></div>
+      ${s.status !== 'urgent' && wa(s.p.phone) && ME.perms.contacts ? `<a class="btn btn--sm" href="${wa(s.p.phone)}" target="_blank" rel="noopener">WhatsApp</a>` : `<button type="button" class="btn btn--sm btn--outline" data-open="${s.id}">Voir</button>`}</li>`).join('')}</ul>` : '<p class="trend-empty">Rien d’urgent. Tous les élèves sont en bonne voie.</p>'}
+  </section>`;
+}
+
+function studentRows(list) {
+  return list.map((s) => `<tr data-open="${s.id}" tabindex="0">
+    <td><div class="who">${avatar(s)}<div><b>${esc(s.name)}</b>${s.is_staff ? ' <span class="pill">Équipe</span>' : ''}<small>${esc(s.email || 'contact masqué')}</small></div></div></td>
+    <td>${s.p.goal ? 'NCLC ' + s.p.goal : '–'}<small>${esc(PROGRAMS[s.p.program] || '')}</small></td>
+    <td>${s.level ? 'NCLC ' + s.level : s.last_exam ? s.last_exam.score + ' / 699' : '–'}</td>
+    <td>${s.p.plan ? `${esc(planById(s.p.plan.id)?.name || s.p.plan.name)}<small><span class="pill ${PLAN_STATUS[s.p.plan.status || 'a_finaliser'][1]}">${PLAN_STATUS[s.p.plan.status || 'a_finaliser'][0]}</span></small>` : '<small>Accès gratuit</small>'}</td>
+    <td>${s.daysToExam === null ? '–' : s.daysToExam < 0 ? 'passé' : `dans ${s.daysToExam} j`}</td>
+    <td>${s.answers} q.<small>${s.exams} examen${s.exams > 1 ? 's' : ''}</small></td>
+    <td>${rel(s.lastAt)}</td>
+    <td><span class="pill ${STATUS[s.status][1]}">${STATUS[s.status][0]}</span></td></tr>`).join('');
+}
+
+function students() {
+  const q = filters.q.toLowerCase();
+  const list = STUDENTS.filter((s) => (!q || `${s.name} ${s.email || ''} ${s.p.city || ''} ${s.p.country || ''}`.toLowerCase().includes(q))
+    && (!filters.status || s.status === filters.status) && (!filters.plan || (filters.plan === 'none' ? !s.p.plan : s.p.plan?.id === filters.plan)))
+    .sort((a, b) => (a.daysToExam ?? 9999) - (b.daysToExam ?? 9999));
+  return `<div class="page-head"><span class="eyebrow-sm">Élèves</span><h1>Mes élèves</h1><p>Triés par date d’examen la plus proche.</p></div>
+  <div class="adm-filters">
+    <input type="search" id="f-q" placeholder="Rechercher un nom, une ville…" value="${esc(filters.q)}" aria-label="Rechercher">
+    <select id="f-status" aria-label="Statut"><option value="">Tous les statuts</option>${Object.entries(STATUS).map(([k, [l]]) => `<option value="${k}"${filters.status === k ? ' selected' : ''}>${l}</option>`).join('')}</select>
+    <select id="f-plan" aria-label="Formule"><option value="">Toutes les formules</option><option value="none"${filters.plan === 'none' ? ' selected' : ''}>Accès gratuit</option>${['comprehension', 'programme', 'groupe', 'complete'].map((id) => `<option value="${id}"${filters.plan === id ? ' selected' : ''}>${esc(planById(id).name)}</option>`).join('')}</select>
+  </div>
+  <div class="card adm-table-wrap"><table class="adm-table"><thead><tr><th>Élève</th><th>Objectif</th><th>Niveau</th><th>Formule</th><th>Examen</th><th>Travail</th><th>Activité</th><th>Statut</th></tr></thead>
+  <tbody>${list.length ? studentRows(list) : '<tr><td colspan="8" class="trend-empty">Aucun élève ne correspond.</td></tr>'}</tbody></table></div>`;
+}
+
+function plans() {
+  const list = STUDENTS.filter((s) => s.p.plan).sort((a, b) => new Date(b.p.plan.chosenAt) - new Date(a.p.plan.chosenAt));
+  return `<div class="page-head"><span class="eyebrow-sm">Formules</span><h1>Suivi des formules</h1><p>Élèves qui ont choisi une formule : recontactez-les pour finaliser l’inscription.</p></div>
+  ${list.length ? `<div class="plan-cards">${list.map((s) => { const st = s.p.plan.status || 'a_finaliser'; return `<article class="card plan-row">
+    <div class="who">${avatar(s)}<div><b>${esc(s.name)}</b><small>${esc(planById(s.p.plan.id)?.name || s.p.plan.name)} · ${esc(s.p.plan.price || '')} ${esc(s.p.plan.per || '')} · ${rel(new Date(s.p.plan.chosenAt))}</small></div></div>
+    <span class="pill ${PLAN_STATUS[st][1]}">${PLAN_STATUS[st][0]}</span>
+    <div class="plan-row__actions">${ME.perms.contacts && wa(s.p.phone) ? `<a class="btn btn--sm btn--outline" href="${wa(s.p.phone)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}${ME.perms.contacts && s.email ? `<a class="btn btn--sm btn--outline" href="mailto:${esc(s.email)}">E-mail</a>` : ''}
+      ${ME.perms.formules ? `<select data-plan-status="${s.id}" aria-label="Statut de la formule">${Object.entries(PLAN_STATUS).map(([k, [l]]) => `<option value="${k}"${k === st ? ' selected' : ''}>${l}</option>`).join('')}</select>` : ''}</div>
+  </article>`; }).join('')}</div>` : '<div class="empty"><p>Aucun élève n’a encore choisi de formule.</p></div>'}`;
+}
+
+function team() {
+  return `<div class="page-head"><span class="eyebrow-sm">Équipe et accès</span><h1>Donner un accès</h1><p>Inscrivez l’adresse e-mail d’un membre de l’équipe. Il se connecte avec cette adresse (Google ou code e-mail) et accède à l’espace avec les droits choisis.</p></div>
+  <form class="card invite" id="invite" novalidate>
+    <div class="invite__row"><div class="pf-field"><label for="inv-email">Adresse e-mail</label><input id="inv-email" type="email" placeholder="prenom@gmail.com" required></div>
+    <div class="pf-field"><label for="inv-role">Rôle</label><select id="inv-role" class="cx-select">${(ME.role === 'owner' ? ['professeur', 'assistante', 'admin'] : ['professeur', 'assistante']).map((r) => `<option value="${r}">${ROLES[r]}</option>`).join('')}</select></div></div>
+    <fieldset class="perm-set"><legend>Droits (préréglés selon le rôle, ajustables)</legend>${PERMS.map(([k, l]) => `<label class="pf-switch"><input type="checkbox" data-perm="${k}"${ROLE_PERMS.professeur[k] ? ' checked' : ''}><span>${l}</span></label>`).join('')}</fieldset>
+    <p class="lt-error" id="inv-err" hidden role="alert"></p>
+    <button type="submit" class="btn">Donner l’accès</button>
+  </form>
+  <div id="share" class="card share" hidden></div>
+  <section class="card" style="margin-top:14px" aria-labelledby="tm-t"><div class="card__head"><h2 id="tm-t">Membres</h2><span class="pill">${TEAM.length}</span></div>
+  <ul class="members">${TEAM.map((t) => `<li><span class="avatar avatar--sm">${initial(t.email)}</span><div><b>${esc(t.email)}</b><small>${esc(ROLES[t.role])} · ${t.accepted_at ? 'actif depuis ' + rel(new Date(t.accepted_at)) : 'invitation en attente'}</small>
+    ${t.role !== 'owner' ? `<span class="chips-mini">${PERMS.filter(([k]) => ({ ...ROLE_PERMS[t.role], ...(t.perms || {}) })[k]).map(([, l]) => `<i>${esc(l.split(' ').slice(0, 2).join(' '))}</i>`).join('')}</span>` : ''}</div>
+    ${t.role !== 'owner' && (ME.role === 'owner' || t.role !== 'admin') ? `<div class="members__act"><button type="button" class="cx-link" data-share="${esc(t.email)}">Lien</button><button type="button" class="cx-link is-danger" data-remove="${esc(t.email)}">Retirer</button></div>` : ''}</li>`).join('')}</ul></section>`;
+}
+
+/* ---------------- Fiche élève ---------------- */
+async function openStudent(id) {
+  const s = STUDENTS.find((x) => x.id === id); if (!s) return;
+  const d = document.getElementById('drawer');
+  const notes = await rpc('staff_notes', { student: id }).catch(() => []);
+  const p = s.p, st = p.plan?.status || 'a_finaliser';
+  const row = (k, v) => (v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : '');
+  d.innerHTML = `<div class="drawer__inner"><div class="drawer__head"><div class="who">${avatar(s)}<div><b>${esc(s.name)}</b><small>${esc(s.email || 'contact masqué')}</small></div></div><button type="button" class="icon-btn" data-close>Fermer</button></div>
+    <p><span class="pill ${STATUS[s.status][1]}">${STATUS[s.status][0]}</span> ${s.why ? `<span class="note-small">${esc(s.why)}</span>` : ''}</p>
+    ${ME.perms.contacts ? `<div class="plan-row__actions">${wa(p.phone) ? `<a class="btn btn--sm" href="${wa(p.phone)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}${s.email ? `<a class="btn btn--sm btn--outline" href="mailto:${esc(s.email)}">E-mail</a>` : ''}</div>` : ''}
+    <dl class="facts">${row('Objectif', p.goal ? 'NCLC ' + p.goal : '')}${row('Programme', esc(PROGRAMS[p.program] || ''))}${row('Examen', s.exam ? esc(s.exam.toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' })) + (p.examCenter ? ' · ' + esc(p.examCenter) : '') : 'pas encore inscrit')}
+      ${row('Test de niveau', p.levelTest ? `NCLC ${p.levelTest.nclc} (oral ${esc(p.levelTest.co)}, écrit ${esc(p.levelTest.ce)})` : '')}${row('Travail', `${s.answers} questions · ${s.exams} examen${s.exams > 1 ? 's' : ''}${s.last_exam ? ` · dernier ${s.last_exam.score}/699` : ''}`)}
+      ${row('Rythme', [esc(p.hours), (p.days || []).map((x) => ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'][x]).join(', '), esc(p.moment)].filter(Boolean).join(' · '))}${row('À travailler', esc({ co: 'Compréhension orale', ce: 'Compréhension écrite', ee: 'Expression écrite', eo: 'Expression orale' }[p.worry] || ''))}
+      ${row('Lieu', [esc(p.city), esc(p.country)].filter(Boolean).join(', '))}${row('Langue', esc(p.nativeLang))}${row('Inscrit', rel(new Date(s.created_at)))}${row('Son pourquoi', p.why ? '« ' + esc(p.why) + ' »' : '')}</dl>
+    ${p.gift ? `<div class="drawer__sec"><h3>Correction offerte · ${p.gift.status === 'corrigee' ? 'corrigée' : 'à corriger'}</h3><p class="note-small">Envoyée ${rel(new Date(p.gift.at))} · ${p.gift.words} mots</p><p style="white-space:pre-wrap">${esc(p.gift.text)}</p></div>` : ''}
+    ${p.plan ? `<div class="drawer__sec"><h3>Formule</h3><p>${esc(planById(p.plan.id)?.name || p.plan.name)} · ${esc(p.plan.price || '')} ${esc(p.plan.per || '')}</p>${ME.perms.formules ? `<select data-plan-status="${s.id}" aria-label="Statut de la formule">${Object.entries(PLAN_STATUS).map(([k, [l]]) => `<option value="${k}"${k === st ? ' selected' : ''}>${l}</option>`).join('')}</select>` : `<span class="pill ${PLAN_STATUS[st][1]}">${PLAN_STATUS[st][0]}</span>`}</div>` : ''}
+    <div class="drawer__sec"><h3>Notes de suivi</h3>${ME.perms.notes ? `<form id="note-form" class="note-form"><textarea id="note" rows="2" maxlength="2000" placeholder="Ex. : appelé le 12, veut commencer en janvier" required></textarea><button class="btn btn--sm" type="submit">Ajouter</button></form>` : ''}
+      <ul class="notes">${notes.length ? notes.map((n) => `<li><p>${esc(n.body)}</p><small>${esc(n.author_email)} · ${rel(new Date(n.created_at))}</small></li>`).join('') : '<li class="note-small">Aucune note pour l’instant.</li>'}</ul></div></div>`;
+  d.showModal ? d.showModal() : d.setAttribute('open', '');
+  d.querySelector('[data-close]').addEventListener('click', () => d.close());
+  d.querySelector('#note-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault(); const v = d.querySelector('#note').value.trim(); if (!v) return;
+    await rpc('staff_add_note', { student: id, note: v }); openStudent(id);
+  });
+}
+
+
+/* ---------------- Corrections (écrit et oral) ---------------- */
+function toast(m) { const t = document.createElement('div'); t.className = 'toast is-ok'; t.setAttribute('role', 'status'); t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 3200); }
+const TASK_NAMES = { eo: { 1: 'Oral · Tâche 1 · Entretien', 2: 'Oral · Tâche 2 · Interaction', 3: 'Oral · Tâche 3 · Point de vue' }, ee: { 1: 'Écrit · Tâche 1', 2: 'Écrit · Tâche 2', 3: 'Écrit · Tâche 3' } };
+const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+async function loadSubs() {
+  const list = await staffList().catch(() => []);
+  return LIVE ? list : [...list, ...demoSubmissions()];
+}
+const studentName = (x) => x.first_name || (STUDENTS.find((s) => s.id === x.user_id)?.name) || (x.email ? x.email.split('@')[0] : 'Élève');
+function corrections() {
+  const todo = SUBS.filter((x) => x.status !== 'corrigee'), done = SUBS.filter((x) => x.status === 'corrigee');
+  const list = corrTab === 'todo' ? todo : done;
+  return `<div class="page-head fade-in"><span class="eyebrow-sm">Correction humaine</span><h1>Corrections</h1><p>Écoutez ou lisez la production, puis répondez par un message vocal et/ou écrit. L’élève reçoit votre retour dans son espace, et votre NCLC estimé alimente sa jauge.</p></div>
+  <div id="push-cta" class="push-slot"></div>
+  <div class="seg" role="tablist"><button type="button" role="tab" data-ctab="todo" aria-selected="${corrTab === 'todo'}">À corriger <b>${todo.length}</b></button><button type="button" role="tab" data-ctab="done" aria-selected="${corrTab === 'done'}">Corrigées <b>${done.length}</b></button></div>
+  ${list.length ? `<div class="corr-list">${list.map(corrCard).join('')}</div>` : `<div class="card empty-card"><p>${corrTab === 'todo' ? 'Rien à corriger pour l’instant. Bravo !' : 'Aucune correction envoyée pour l’instant.'}</p></div>`}`;
+}
+function corrCard(x) {
+  const late = x.status !== 'corrigee' && Date.now() - new Date(x.created_at) > 48 * 3600000;
+  const open = corrOpen === x.id;
+  return `<article class="card corr ${open ? 'is-open' : ''}" data-sub="${esc(x.id)}">
+    <div class="corr__top"><span class="avatar avatar--sm">${initial(studentName(x))}</span>
+      <div class="corr__who"><b>${esc(studentName(x))}</b><small>${esc(TASK_NAMES[x.kind]?.[x.task] || x.kind)} · envoyé ${rel(new Date(x.created_at))}${x.goal ? ` · objectif NCLC ${x.goal}` : ''}</small></div>
+      ${x.status === 'corrigee' ? `<span class="pill pill--ok">Corrigé${x.nclc ? ` · NCLC ${x.nclc}` : ''}</span>` : late ? '<span class="pill pill--red">Plus de 48 h</span>' : '<span class="pill pill--amber">À corriger</span>'}</div>
+    <p class="corr__subject"><span>Sujet</span>${esc(x.subject)}</p>
+    ${x.kind === 'ee' ? `<div class="corr__text">${esc(x.body || '')}<small>${(String(x.body || '').trim().match(/\S+/g) || []).length} mots</small></div>`
+      : `<div class="corr__audio">${x.audio_path ? `<button type="button" class="btn btn--sm btn--outline" data-listen="${esc(x.audio_path)}">${icon('play')} Écouter l’élève${x.duration ? ` · ${mmss(x.duration)}` : ''}</button>` : '<span class="note-small">Enregistrement d’exemple (pas d’audio dans l’aperçu).</span>'}</div>`}
+    ${x.status === 'corrigee' ? `<div class="corr__fb"><small>Votre retour · ${esc(x.reviewer || '')}</small>${x.feedback_audio_path ? `<button type="button" class="btn btn--sm btn--outline" data-listen="${esc(x.feedback_audio_path)}">${icon('play')} Réécouter le retour vocal</button>` : ''}${x.feedback_text ? `<p>${esc(x.feedback_text)}</p>` : ''}</div>`
+      : open ? corrForm(x) : `<button type="button" class="btn btn--sm" data-correct="${esc(x.id)}">Corriger</button>`}
+  </article>`;
+}
+function corrForm(x) {
+  return `<form class="corr-form" data-form="${esc(x.id)}">
+    <div class="corr-rec"><button type="button" class="corr-rec__btn" id="fb-rec"${recorderSupported() ? '' : ' disabled'}>${icon('mic')}<span>Enregistrer mon retour vocal</span></button><span class="corr-rec__time" id="fb-time"></span><div class="corr-rec__out" id="fb-out"></div></div>
+    <label class="corr-lbl" for="fb-text">Commentaire écrit <small>(facultatif si vous envoyez un vocal)</small></label>
+    <textarea id="fb-text" rows="4" maxlength="4000" placeholder="Points forts, points à travailler, conseil pour la prochaine fois…"></textarea>
+    <div class="corr-row"><label class="corr-lbl" for="fb-nclc">NCLC estimé</label><select id="fb-nclc"><option value="">—</option>${[4, 5, 6, 7, 8, 9, 10].map((n) => `<option value="${n}">NCLC ${n}${n === 10 ? '+' : ''}</option>`).join('')}</select></div>
+    <p class="lt-error" id="fb-err" hidden role="alert"></p>
+    <div class="corr-row"><button type="button" class="btn btn--sm btn--outline" data-cancel>Annuler</button><button type="submit" class="btn btn--sm btn--blue" id="fb-send">Envoyer la correction</button></div>
+  </form>`;
+}
+function wireCorrections(main) {
+  main.querySelectorAll('[data-ctab]').forEach((b) => b.addEventListener('click', () => { corrTab = b.dataset.ctab; corrOpen = null; render(); }));
+  main.querySelectorAll('[data-listen]').forEach((b) => b.addEventListener('click', async () => { b.disabled = true; const a = document.createElement('audio'); a.controls = true; a.className = 'corr-player'; a.src = (await audioUrl(b.dataset.listen)) || ''; b.replaceWith(a); a.play().catch(() => {}); }));
+  main.querySelectorAll('[data-correct]').forEach((b) => b.addEventListener('click', () => { corrOpen = b.dataset.correct; render(); document.querySelector(`[data-sub="${CSS.escape(corrOpen)}"]`)?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }));
+  const form = main.querySelector('.corr-form');
+  if (!form) return;
+  const sub = SUBS.find((x) => String(x.id) === form.dataset.form);
+  let rec = null, blob = null, t = 0, timer = null;
+  const btn = form.querySelector('#fb-rec'), time = form.querySelector('#fb-time'), out = form.querySelector('#fb-out');
+  btn.addEventListener('click', async () => {
+    if (rec) { clearInterval(timer); const r = await rec.stop(); rec = null; blob = r.blob; btn.classList.remove('is-rec'); btn.querySelector('span').textContent = 'Refaire le vocal'; out.innerHTML = `<audio controls src="${URL.createObjectURL(blob)}" class="corr-player"></audio>`; return; }
+    try { rec = await startRecorder(); } catch (e) { out.innerHTML = '<span class="lt-error">Micro refusé : autorisez-le dans le navigateur.</span>'; return; }
+    blob = null; out.innerHTML = ''; t = 0; time.textContent = '0:00'; btn.classList.add('is-rec'); btn.querySelector('span').textContent = 'Arrêter';
+    timer = setInterval(() => { t += 1; time.textContent = mmss(t); if (t >= 300) btn.click(); }, 1000);
+  });
+  form.querySelector('[data-cancel]').addEventListener('click', async () => { if (rec) { clearInterval(timer); await rec.stop(); } corrOpen = null; render(); });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = form.querySelector('#fb-text').value, nclc = Number(form.querySelector('#fb-nclc').value) || null, err = form.querySelector('#fb-err'), send = form.querySelector('#fb-send');
+    if (rec) { err.textContent = 'Arrêtez d’abord l’enregistrement.'; err.hidden = false; return; }
+    if (!blob && !text.trim()) { err.textContent = 'Ajoutez un retour vocal ou un commentaire écrit.'; err.hidden = false; return; }
+    send.disabled = true; send.textContent = 'Envoi…';
+    try {
+      if (String(sub.id).startsWith('demo-')) Object.assign(sub, { status: 'corrigee', feedback_text: text.trim() || null, feedback_audio_path: blob ? URL.createObjectURL(blob) : null, nclc, reviewer: ME.email, corrected_at: new Date().toISOString() });
+      else { await staffCorrect(sub, { text, blob, nclc }); SUBS = await loadSubs(); }
+      corrOpen = null; toast('Correction envoyée à l’élève.'); render();
+    } catch (ex) { send.disabled = false; send.textContent = 'Envoyer la correction'; err.textContent = ex.message || 'Envoi impossible.'; err.hidden = false; }
+  });
+}
+
+/* ---------------- Rendu et événements ---------------- */
+function render() {
+  view = (location.hash.slice(1) || 'overview');
+  if (view === 'team' && !ME.perms.equipe) view = 'overview';
+  shell();
+  mountBell(document.querySelector('#adm-side .side__me-top'), { staff: true });
+  mountBell(document.getElementById('adm-top'), { staff: true });
+  const main = document.getElementById('adm-main');
+  if (view === 'corrections' && !ME.perms.corrections) view = 'overview';
+  main.innerHTML = { overview, students, plans, team, corrections }[view]?.() ?? overview();
+  main.focus({ preventScroll: true });
+  wire(main);
+  if (view === 'corrections') { wireCorrections(main); pushCTA(main.querySelector('#push-cta'), { staff: true }); }
+}
+
+function wire(main) {
+  const rerenderList = () => { const tb = main.querySelector('tbody'); if (tb) { main.innerHTML = students(); wire(main); main.querySelector('#f-q')?.focus(); const i = main.querySelector('#f-q'); i.setSelectionRange(i.value.length, i.value.length); } };
+  main.querySelector('#f-q')?.addEventListener('input', (e) => { filters.q = e.target.value; rerenderList(); });
+  main.querySelector('#f-status')?.addEventListener('change', (e) => { filters.status = e.target.value; rerenderList(); });
+  main.querySelector('#f-plan')?.addEventListener('change', (e) => { filters.plan = e.target.value; rerenderList(); });
+  main.querySelectorAll('[data-open]').forEach((el) => {
+    el.addEventListener('click', (e) => { if (!e.target.closest('a,select,button:not([data-open])')) openStudent(el.dataset.open); });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter') openStudent(el.dataset.open); });
+  });
+  const inv = main.querySelector('#invite');
+  if (inv) {
+    const role = inv.querySelector('#inv-role');
+    role.addEventListener('change', () => inv.querySelectorAll('[data-perm]').forEach((c) => { c.checked = !!ROLE_PERMS[role.value][c.dataset.perm]; }));
+    inv.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = inv.querySelector('#inv-email').value.trim().toLowerCase(), err = inv.querySelector('#inv-err');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Adresse e-mail invalide.'; err.hidden = false; return; }
+      const perms = {}; inv.querySelectorAll('[data-perm]').forEach((c) => { perms[c.dataset.perm] = c.checked; });
+      try { await rpc('team_upsert', { member_email: email, member_role: role.value, member_perms: perms }); TEAM = await rpc('team_list'); render(); share(email); }
+      catch (x) { err.textContent = x.message; err.hidden = false; }
+    });
+  }
+  main.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', () => share(b.dataset.share)));
+  main.querySelectorAll('[data-remove]').forEach((b) => b.addEventListener('click', async () => {
+    if (!confirm(`Retirer l’accès de ${b.dataset.remove} ?`)) return;
+    try { await rpc('team_remove', { member_email: b.dataset.remove }); TEAM = await rpc('team_list'); render(); } catch (x) { alert(x.message); }
+  }));
+}
+
+/* Message prêt à envoyer au nouveau membre (copie, WhatsApp, e-mail) */
+function share(email) {
+  const box = document.getElementById('share'); if (!box) return;
+  const link = new URL('admin.html', location.href).href;
+  const msg = `Bonjour, je vous ai donné accès à l’espace équipe de TCF Club. Connectez-vous avec l’adresse ${email} (avec Google ou le code reçu par e-mail) ici : ${link}`;
+  box.hidden = false;
+  box.innerHTML = `<h2>Accès donné à ${esc(email)}</h2><p class="note-small">Envoyez-lui ce message :</p><p class="share__msg">${esc(msg)}</p>
+    <div class="plan-row__actions"><button type="button" class="btn btn--sm" id="copy">Copier le message</button><a class="btn btn--sm btn--outline" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Envoyer sur WhatsApp</a><a class="btn btn--sm btn--outline" href="mailto:${esc(email)}?subject=${encodeURIComponent('Votre accès à l’espace équipe TCF Club')}&body=${encodeURIComponent(msg)}">Envoyer par e-mail</a></div>`;
+  box.querySelector('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(msg); box.querySelector('#copy').textContent = 'Copié ✓'; } catch (e) { /* copie refusée */ } });
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+document.addEventListener('change', async (e) => {
+  const sel = e.target.closest('[data-plan-status]'); if (!sel) return;
+  try { await rpc('staff_set_plan_status', { student: sel.dataset.planStatus, new_status: sel.value }); const s = STUDENTS.find((x) => x.id === sel.dataset.planStatus); if (s?.p.plan) s.p.plan.status = sel.value; }
+  catch (x) { alert(x.message); }
+});
+document.addEventListener('click', async (e) => { if (e.target.closest('[data-logout]')) { await signOut(); location.href = 'index.html'; } });
+window.addEventListener('hashchange', render);
+
+/* ---------------- Démarrage ---------------- */
+(async () => {
+  if (LIVE) {
+    const user = await getUser();
+    if (!user) { location.replace('connexion.html?next=admin.html'); return; }
+  }
+  try { ME = await rpc('staff_me'); } catch (e) { ME = null; }
+  if (!ME) {
+    app.innerHTML = `<main class="screen"><div class="empty"><h1>Accès réservé à l’équipe</h1><p>Votre adresse n’a pas encore reçu d’accès. Demandez à l’administrateur de TCF Club de l’ajouter, puis reconnectez-vous avec cette même adresse.</p><a class="btn" href="tableau-de-bord.html">Aller à mon espace élève</a></div></main>`;
+    return;
+  }
+  STUDENTS = (await rpc('staff_students').catch(() => [])).map(enrich);
+  if (ME.perms.equipe) TEAM = await rpc('team_list').catch(() => []);
+  if (ME.perms.corrections) SUBS = await loadSubs();
+  render();
+})();

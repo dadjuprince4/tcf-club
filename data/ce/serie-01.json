@@ -1,0 +1,1116 @@
+{
+ "id": "ce-1",
+ "skill": "ce",
+ "n": 1,
+ "title": "Compréhension écrite · Série 1",
+ "minutes": 60,
+ "source": "Textes et questions rédigés par TCF Club sur le modèle de l’épreuve : à valider par l’équipe pédagogique.",
+ "questions": [
+  {
+   "level": "A1",
+   "type": "Panneau",
+   "title": "Piscine municipale",
+   "text": "PISCINE MUNICIPALE\nBonnet de bain obligatoire.\nInterdit de manger au bord du bassin.\nDouche avant d’entrer dans l’eau.",
+   "prompt": "Que faut-il porter à la piscine ?",
+   "options": [
+    "Un bonnet.",
+    "Des lunettes.",
+    "Des sandales.",
+    "Un t-shirt."
+   ],
+   "answer": 0,
+   "explanation": "Le panneau dit « Bonnet de bain obligatoire » : il faut porter un bonnet.",
+   "highlight": "Bonnet de bain obligatoire",
+   "vocab": [
+    [
+     "obligatoire",
+     "qu’on doit faire",
+     "compulsory, required"
+    ],
+    [
+     "le bassin",
+     "l’endroit de la piscine où il y a l’eau",
+     "the pool (the part with the water)"
+    ]
+   ],
+   "explanation_en": "The sign says « Bonnet de bain obligatoire » (“swimming cap required”): you must wear a cap."
+  },
+  {
+   "level": "A1",
+   "type": "Texto",
+   "title": "Message de Sofia",
+   "text": "Coucou Marc ! Je suis malade, je reste à la maison aujourd’hui. Tu peux prendre mes devoirs de maths au cours ? Merci !",
+   "prompt": "Que demande Sofia à Marc ?",
+   "options": [
+    "De venir chez elle.",
+    "D’aller chez le médecin.",
+    "De l’appeler ce soir.",
+    "De prendre ses devoirs."
+   ],
+   "answer": 3,
+   "explanation": "Sofia écrit « Tu peux prendre mes devoirs de maths au cours ? ».",
+   "highlight": "Tu peux prendre mes devoirs de maths au cours ?",
+   "vocab": [
+    [
+     "malade",
+     "qui ne va pas bien, qui a une maladie",
+     "sick, ill"
+    ]
+   ],
+   "explanation_en": "Sofia writes « Tu peux prendre mes devoirs de maths au cours ? » (“Can you pick up my maths homework in class?”)."
+  },
+  {
+   "level": "A1",
+   "type": "Horaires",
+   "title": "Boulangerie Lemieux",
+   "text": "Boulangerie Lemieux\nDu mardi au samedi : 7 h – 18 h\nDimanche : 7 h – 12 h\nFermé le lundi",
+   "prompt": "Le dimanche, la boulangerie ferme à quelle heure ?",
+   "options": [
+    "À 7 heures.",
+    "À midi.",
+    "À 18 heures.",
+    "Elle ne ferme pas."
+   ],
+   "answer": 1,
+   "explanation": "Le dimanche, la boulangerie est ouverte de 7 h à 12 h : elle ferme à midi.",
+   "highlight": "Dimanche : 7 h – 12 h",
+   "vocab": [
+    [
+     "midi",
+     "12 heures",
+     "noon, 12 p.m."
+    ]
+   ],
+   "explanation_en": "On Sunday the bakery is open from 7 a.m. to 12 p.m.: it closes at noon."
+  },
+  {
+   "level": "A1",
+   "type": "Invitation",
+   "title": "Anniversaire de Lucas",
+   "text": "Lucas a 8 ans !\nViens fêter son anniversaire samedi 14 mars à 15 h,\n12, rue des Érables.\nApporte ton maillot de bain : il y a une piscine !",
+   "prompt": "Qu’est-ce que les enfants doivent apporter ?",
+   "options": [
+    "Un gâteau.",
+    "Un cadeau.",
+    "Un maillot de bain.",
+    "Un ballon."
+   ],
+   "answer": 2,
+   "explanation": "L’invitation dit « Apporte ton maillot de bain ».",
+   "highlight": "Apporte ton maillot de bain",
+   "vocab": [
+    [
+     "fêter",
+     "célébrer",
+     "to celebrate"
+    ],
+    [
+     "un maillot de bain",
+     "le vêtement pour nager",
+     "a swimsuit"
+    ]
+   ],
+   "explanation_en": "The invitation says « Apporte ton maillot de bain » (“Bring your swimsuit”)."
+  },
+  {
+   "level": "A2",
+   "type": "Petite annonce",
+   "title": "À vendre",
+   "text": "À vendre : vélo pour enfant (6 à 9 ans), bleu, très bon état. Casque offert. 60 $. Disponible le soir après 18 h. Appelez Nadia au 514 555-0182.",
+   "prompt": "Que propose Nadia avec le vélo ?",
+   "options": [
+    "Une réparation.",
+    "Une livraison.",
+    "Un casque gratuit.",
+    "Un deuxième vélo."
+   ],
+   "answer": 2,
+   "explanation": "« Casque offert » veut dire que le casque est donné gratuitement avec le vélo.",
+   "highlight": "Casque offert",
+   "vocab": [
+    [
+     "offert",
+     "donné gratuitement",
+     "given for free"
+    ],
+    [
+     "en bon état",
+     "pas abîmé",
+     "in good condition"
+    ]
+   ],
+   "explanation_en": "« Casque offert » means the helmet comes free with the bike."
+  },
+  {
+   "level": "A2",
+   "type": "Courriel",
+   "title": "Cours de yoga",
+   "text": "Bonjour à tous,\nLe cours de yoga du jeudi soir est annulé cette semaine : la salle est en travaux. Il aura lieu exceptionnellement samedi matin à 10 h, dans la salle 2. N’oubliez pas votre tapis.\nÉmilie",
+   "prompt": "Pourquoi le cours de jeudi est-il annulé ?",
+   "options": [
+    "La salle est en travaux.",
+    "Le professeur est malade.",
+    "Il n’y a pas assez d’élèves.",
+    "C’est un jour férié."
+   ],
+   "answer": 0,
+   "explanation": "Émilie explique : « la salle est en travaux ».",
+   "highlight": "la salle est en travaux",
+   "vocab": [
+    [
+     "annulé",
+     "qui n’a pas lieu",
+     "cancelled"
+    ],
+    [
+     "exceptionnellement",
+     "seulement cette fois",
+     "just this once, exceptionally"
+    ]
+   ],
+   "explanation_en": "Émilie explains: « la salle est en travaux » (“the room is under renovation”)."
+  },
+  {
+   "level": "A2",
+   "type": "Menu",
+   "title": "Menu du midi",
+   "text": "Café Le Parvis — Menu du midi : 16 $\nSoupe du jour ou salade\nPoulet rôti ou lasagne végétarienne\nCafé ou thé inclus\nDessert : 4 $ en supplément",
+   "prompt": "Qu’est-ce qui n’est pas compris dans le prix du menu ?",
+   "options": [
+    "La soupe.",
+    "Le café.",
+    "La lasagne.",
+    "Le dessert."
+   ],
+   "answer": 3,
+   "explanation": "Le dessert coûte « 4 $ en supplément » : il faut le payer en plus.",
+   "highlight": "Dessert : 4 $ en supplément",
+   "vocab": [
+    [
+     "en supplément",
+     "à payer en plus",
+     "extra, at an additional cost"
+    ],
+    [
+     "inclus",
+     "compris dans le prix",
+     "included in the price"
+    ]
+   ],
+   "explanation_en": "The dessert costs « 4 $ en supplément » (“$4 extra”): you pay for it on top."
+  },
+  {
+   "level": "A2",
+   "type": "Règlement",
+   "title": "Bibliothèque",
+   "text": "Bibliothèque du quartier\nVous pouvez emprunter 5 livres pour 3 semaines. Les DVD se prêtent pour 7 jours seulement. En cas de retard, une amende de 25 ¢ par jour et par document est demandée.",
+   "prompt": "Combien de temps peut-on garder un DVD ?",
+   "options": [
+    "Trois jours.",
+    "Une semaine.",
+    "Trois semaines.",
+    "Un mois."
+   ],
+   "answer": 1,
+   "explanation": "« Les DVD se prêtent pour 7 jours seulement », soit une semaine.",
+   "highlight": "Les DVD se prêtent pour 7 jours seulement",
+   "vocab": [
+    [
+     "emprunter",
+     "prendre pour un temps et rendre ensuite",
+     "to borrow"
+    ],
+    [
+     "une amende",
+     "une somme à payer comme punition",
+     "a fine"
+    ]
+   ],
+   "explanation_en": "« Les DVD se prêtent pour 7 jours seulement » (“DVDs are lent for 7 days only”), i.e. one week."
+  },
+  {
+   "level": "A2",
+   "type": "Note",
+   "title": "Mot sur le frigo",
+   "text": "Les enfants,\nJe rentre tard ce soir, vers 21 h. Il y a une pizza dans le congélateur : 20 minutes au four. Faites vos devoirs avant de regarder la télé. Bisous, Maman",
+   "prompt": "Que doivent faire les enfants avant la télévision ?",
+   "options": [
+    "La vaisselle.",
+    "Leurs devoirs.",
+    "Les courses.",
+    "Leur lit."
+   ],
+   "answer": 1,
+   "explanation": "La mère écrit : « Faites vos devoirs avant de regarder la télé ».",
+   "highlight": "Faites vos devoirs avant de regarder la télé",
+   "vocab": [
+    [
+     "le congélateur",
+     "l’appareil qui garde les aliments très froids",
+     "the freezer"
+    ]
+   ],
+   "explanation_en": "The mother writes « Faites vos devoirs avant de regarder la télé » (“Do your homework before watching TV”)."
+  },
+  {
+   "level": "A2",
+   "type": "Affiche",
+   "title": "Collecte de vêtements",
+   "text": "GRANDE COLLECTE DE VÊTEMENTS D’HIVER\nDu 1er au 15 novembre, déposez manteaux, bottes et tuques propres à l’entrée du centre communautaire. Tout sera donné aux familles nouvellement arrivées.",
+   "prompt": "À qui iront les vêtements ?",
+   "options": [
+    "Aux écoles du quartier.",
+    "Aux personnes âgées.",
+    "Aux magasins d’occasion.",
+    "Aux nouveaux arrivants."
+   ],
+   "answer": 3,
+   "explanation": "Les vêtements seront « donnés aux familles nouvellement arrivées ».",
+   "highlight": "Tout sera donné aux familles nouvellement arrivées",
+   "vocab": [
+    [
+     "une collecte",
+     "le fait de rassembler des dons",
+     "a collection drive"
+    ],
+    [
+     "une tuque",
+     "au Québec, un bonnet d’hiver",
+     "in Quebec, a winter hat"
+    ]
+   ],
+   "explanation_en": "The clothes will be « donnés aux familles nouvellement arrivées » (“given to newly arrived families”)."
+  },
+  {
+   "level": "B1",
+   "type": "Courriel",
+   "title": "Votre commande",
+   "text": "Bonjour Monsieur Diallo,\nNous vous remercions pour votre commande n° 4587. Malheureusement, la lampe de bureau que vous avez choisie n’est plus disponible en noir. Nous pouvons vous l’envoyer en blanc sans frais supplémentaires, ou vous rembourser intégralement. Merci de nous indiquer votre choix d’ici vendredi.\nLe service client",
+   "prompt": "Que doit faire M. Diallo ?",
+   "options": [
+    "Choisir entre deux solutions.",
+    "Payer des frais de livraison.",
+    "Retourner la lampe au magasin.",
+    "Confirmer son adresse."
+   ],
+   "answer": 0,
+   "explanation": "Le magasin propose deux solutions (la lampe en blanc ou un remboursement) et demande à M. Diallo « d’indiquer votre choix ».",
+   "highlight": "Merci de nous indiquer votre choix d’ici vendredi",
+   "vocab": [
+    [
+     "rembourser",
+     "rendre l’argent payé",
+     "to refund"
+    ],
+    [
+     "intégralement",
+     "en totalité",
+     "in full"
+    ]
+   ],
+   "explanation_en": "The store offers two solutions (the lamp in white or a refund) and asks Mr Diallo to « indiquer votre choix » (“let us know your choice”)."
+  },
+  {
+   "level": "B1",
+   "type": "Offre d’emploi",
+   "title": "Animateur de camp de jour",
+   "text": "La Ville de Sherbrooke recrute des animateurs pour ses camps de jour (juillet-août). Vous avez 16 ans ou plus, vous aimez travailler avec les enfants et vous êtes disponible tout l’été. Une formation de deux fins de semaine est offerte en juin. Aucune expérience n’est exigée.",
+   "prompt": "Quelle condition faut-il remplir ?",
+   "options": [
+    "Avoir déjà travaillé dans un camp.",
+    "Avoir un diplôme en éducation.",
+    "Être libre pendant les deux mois d’été.",
+    "Habiter à Sherbrooke."
+   ],
+   "answer": 2,
+   "explanation": "L’annonce demande d’être « disponible tout l’été » ; l’expérience n’est pas exigée.",
+   "highlight": "vous êtes disponible tout l’été",
+   "vocab": [
+    [
+     "recruter",
+     "chercher de nouveaux employés",
+     "to hire"
+    ],
+    [
+     "exigé",
+     "obligatoire, demandé",
+     "required"
+    ]
+   ],
+   "explanation_en": "The ad asks you to be « disponible tout l’été » (“available all summer”); experience is not required."
+  },
+  {
+   "level": "B1",
+   "type": "Article",
+   "title": "Les jardins sur les toits",
+   "text": "À Montréal, de plus en plus d’immeubles transforment leur toit en potager. Tomates, salades et herbes aromatiques y poussent tout l’été. Ces jardins rafraîchissent les bâtiments pendant les canicules et permettent aux habitants de se rencontrer. Certains restaurants y cultivent même les légumes qu’ils servent.",
+   "prompt": "Selon l’article, quel est un avantage de ces jardins ?",
+   "options": [
+    "Ils font baisser les loyers.",
+    "Ils remplacent les marchés.",
+    "Ils produisent des légumes toute l’année.",
+    "Ils gardent les immeubles plus frais."
+   ],
+   "answer": 3,
+   "explanation": "L’article dit que ces jardins « rafraîchissent les bâtiments pendant les canicules ».",
+   "highlight": "Ces jardins rafraîchissent les bâtiments pendant les canicules",
+   "vocab": [
+    [
+     "un potager",
+     "un jardin de légumes",
+     "a vegetable garden"
+    ],
+    [
+     "une canicule",
+     "une période de très forte chaleur",
+     "a heat wave"
+    ]
+   ],
+   "explanation_en": "The article says these gardens « rafraîchissent les bâtiments pendant les canicules » (“cool buildings down during heat waves”)."
+  },
+  {
+   "level": "B1",
+   "type": "Avis",
+   "title": "Coupure d’eau",
+   "text": "Avis aux résidents\nEn raison de travaux sur la conduite principale, l’eau sera coupée le mercredi 9 octobre de 8 h à 16 h. Nous vous conseillons de remplir quelques bouteilles la veille. Après le retour de l’eau, laissez couler le robinet quelques minutes avant de la boire.",
+   "prompt": "Que recommande-t-on de faire le mardi 8 octobre ?",
+   "options": [
+    "Fermer les robinets.",
+    "Prévoir des réserves d’eau.",
+    "Quitter son logement.",
+    "Appeler le gestionnaire."
+   ],
+   "answer": 1,
+   "explanation": "On conseille de « remplir quelques bouteilles la veille », c’est-à-dire le mardi : il faut prévoir de l’eau.",
+   "highlight": "remplir quelques bouteilles la veille",
+   "vocab": [
+    [
+     "la veille",
+     "le jour d’avant",
+     "the day before"
+    ],
+    [
+     "une conduite",
+     "un gros tuyau",
+     "a water main, a large pipe"
+    ]
+   ],
+   "explanation_en": "Residents are advised to « remplir quelques bouteilles la veille » (“fill a few bottles the day before”), i.e. on Tuesday: plan a water supply."
+  },
+  {
+   "level": "B1",
+   "type": "Courriel",
+   "title": "Message d’une collègue",
+   "text": "Salut Thomas,\nJe pars en congé demain pour deux semaines. Peux-tu t’occuper du dossier Tremblay pendant mon absence ? Le client attend une réponse sur le devis avant le 20. Tous les documents sont dans le dossier partagé. Je te revaudrai ça !\nJulie",
+   "prompt": "Pourquoi Julie écrit-elle à Thomas ?",
+   "options": [
+    "Pour lui confier un travail.",
+    "Pour l’inviter à une réunion.",
+    "Pour lui annoncer une promotion.",
+    "Pour se plaindre d’un client."
+   ],
+   "answer": 0,
+   "explanation": "Julie lui demande de « s’occuper du dossier Tremblay pendant mon absence ».",
+   "highlight": "Peux-tu t’occuper du dossier Tremblay pendant mon absence ?",
+   "vocab": [
+    [
+     "un devis",
+     "un document qui indique le prix d’un travail",
+     "a quote, an estimate"
+    ],
+    [
+     "je te revaudrai ça",
+     "je te rendrai ce service",
+     "I’ll return the favour"
+    ]
+   ],
+   "explanation_en": "Julie asks him to « s’occuper du dossier Tremblay pendant mon absence » (“handle the Tremblay file while I’m away”)."
+  },
+  {
+   "level": "B1",
+   "type": "Critique",
+   "title": "Restaurant Chez Mimi",
+   "text": "Nous avons dîné hier Chez Mimi. Les plats étaient délicieux et copieux, mais nous avons attendu presque une heure entre l’entrée et le plat principal. Le serveur s’est excusé et nous a offert le café. Je reviendrai, mais un soir de semaine, quand il y a moins de monde.",
+   "prompt": "Qu’est-ce qui n’a pas plu au client ?",
+   "options": [
+    "La qualité de la cuisine.",
+    "Le prix des plats.",
+    "Le temps d’attente.",
+    "L’attitude du serveur."
+   ],
+   "answer": 2,
+   "explanation": "Le client se plaint d’avoir « attendu presque une heure » ; il trouve les plats délicieux et le serveur aimable.",
+   "highlight": "nous avons attendu presque une heure",
+   "vocab": [
+    [
+     "copieux",
+     "abondant, en grande quantité",
+     "generous, plentiful"
+    ]
+   ],
+   "explanation_en": "The customer complains they « attendu presque une heure » (“waited almost an hour”); the food was delicious and the waiter kind."
+  },
+  {
+   "level": "B1",
+   "type": "Brochure",
+   "title": "Carte de transport",
+   "text": "Avec la carte Opus, rechargez vos titres de transport en ligne ou aux bornes du métro. Les étudiants à temps plein de moins de 25 ans bénéficient d’un tarif réduit de 40 %, sur présentation d’une carte avec photo émise par leur établissement.",
+   "prompt": "Qui peut payer moins cher ?",
+   "options": [
+    "Toutes les personnes de moins de 25 ans.",
+    "Les voyageurs qui achètent en ligne.",
+    "Les étudiants à temps plein de moins de 25 ans.",
+    "Les touristes qui ont une photo."
+   ],
+   "answer": 2,
+   "explanation": "Le tarif réduit est réservé aux « étudiants à temps plein de moins de 25 ans ».",
+   "highlight": "Les étudiants à temps plein de moins de 25 ans bénéficient d’un tarif réduit de 40 %",
+   "vocab": [
+    [
+     "recharger",
+     "ajouter des crédits",
+     "to top up, to reload"
+    ],
+    [
+     "une borne",
+     "un appareil automatique",
+     "a machine, a kiosk"
+    ]
+   ],
+   "explanation_en": "The reduced fare is only for « étudiants à temps plein de moins de 25 ans » (“full-time students under 25”)."
+  },
+  {
+   "level": "B1",
+   "type": "Lettre",
+   "title": "Au propriétaire",
+   "text": "Monsieur,\nDepuis trois semaines, le chauffage de mon appartement ne fonctionne plus correctement : la température ne dépasse pas 16 degrés. Je vous ai déjà téléphoné deux fois, sans résultat. Je vous demande donc de faire venir un technicien dans les plus brefs délais.\nMme Okafor, appartement 5",
+   "prompt": "Quel est le but de cette lettre ?",
+   "options": [
+    "Annoncer un départ.",
+    "Contester le loyer.",
+    "Remercier le propriétaire.",
+    "Demander une réparation."
+   ],
+   "answer": 3,
+   "explanation": "Mme Okafor demande de « faire venir un technicien » pour réparer le chauffage.",
+   "highlight": "Je vous demande donc de faire venir un technicien dans les plus brefs délais",
+   "vocab": [
+    [
+     "dans les plus brefs délais",
+     "le plus vite possible",
+     "as soon as possible"
+    ]
+   ],
+   "explanation_en": "Mrs Okafor asks the landlord to « faire venir un technicien » (“send a technician”) to fix the heating."
+  },
+  {
+   "level": "B1",
+   "type": "Article",
+   "title": "Le retour du vélo d’hiver",
+   "text": "Rouler à vélo par moins quinze degrés ? À Québec, ils sont désormais des centaines à le faire. La Ville déneige maintenant en priorité certaines pistes cyclables, ce qui a beaucoup encouragé les cyclistes. Ceux-ci recommandent des pneus à crampons et plusieurs couches de vêtements plutôt qu’un seul gros manteau.",
+   "prompt": "Pourquoi y a-t-il plus de cyclistes l’hiver ?",
+   "options": [
+    "Les vélos sont moins chers.",
+    "Certaines pistes sont déneigées en priorité.",
+    "Les autobus ne roulent plus.",
+    "L’hiver est moins froid qu’avant."
+   ],
+   "answer": 1,
+   "explanation": "La Ville « déneige en priorité certaines pistes cyclables, ce qui a beaucoup encouragé les cyclistes ».",
+   "highlight": "La Ville déneige maintenant en priorité certaines pistes cyclables",
+   "vocab": [
+    [
+     "déneiger",
+     "enlever la neige",
+     "to clear snow"
+    ],
+    [
+     "des pneus à crampons",
+     "des pneus avec des pointes pour la glace",
+     "studded tyres"
+    ]
+   ],
+   "explanation_en": "The city « déneige en priorité certaines pistes cyclables » (“clears certain bike paths first”), which encouraged cyclists."
+  },
+  {
+   "level": "B2",
+   "type": "Article",
+   "title": "La semaine de quatre jours",
+   "text": "Plusieurs entreprises québécoises testent la semaine de quatre jours, sans baisse de salaire. Les premiers résultats montrent une diminution nette des congés de maladie et une meilleure fidélité des employés. Les dirigeants reconnaissent toutefois que l’organisation demande du temps : il faut revoir les horaires pour que le service à la clientèle reste assuré cinq jours sur sept.",
+   "prompt": "Quelle difficulté les dirigeants mentionnent-ils ?",
+   "options": [
+    "La réorganisation des horaires.",
+    "La baisse de la productivité.",
+    "Le mécontentement des employés.",
+    "Le coût des salaires."
+   ],
+   "answer": 0,
+   "explanation": "Les dirigeants disent qu’« il faut revoir les horaires » pour garder le service cinq jours sur sept.",
+   "highlight": "il faut revoir les horaires pour que le service à la clientèle reste assuré cinq jours sur sept",
+   "vocab": [
+    [
+     "la fidélité des employés",
+     "le fait qu’ils restent dans l’entreprise",
+     "employee loyalty, retention"
+    ],
+    [
+     "toutefois",
+     "cependant",
+     "however"
+    ]
+   ],
+   "explanation_en": "The managers say « il faut revoir les horaires » (“schedules must be reorganised”) so service stays open five days a week."
+  },
+  {
+   "level": "B2",
+   "type": "Éditorial",
+   "title": "Les écrans à l’école",
+   "text": "Interdire complètement les téléphones à l’école primaire ? La mesure séduit de nombreux parents. Pourtant, plutôt que de bannir l’outil, ne vaudrait-il pas mieux apprendre aux enfants à s’en servir ? Une interdiction règle le problème pendant les heures de classe, mais elle laisse les jeunes seuls face aux écrans dès qu’ils rentrent à la maison.",
+   "prompt": "Quelle est la position de l’auteur ?",
+   "options": [
+    "Il soutient l’interdiction totale des téléphones.",
+    "Il préfère une éducation à l’usage des écrans.",
+    "Il pense que les parents doivent décider seuls.",
+    "Il veut donner un téléphone à chaque élève."
+   ],
+   "answer": 1,
+   "explanation": "L’auteur propose plutôt « d’apprendre aux enfants à s’en servir » qu’une interdiction.",
+   "highlight": "ne vaudrait-il pas mieux apprendre aux enfants à s’en servir ?",
+   "vocab": [
+    [
+     "bannir",
+     "interdire, exclure",
+     "to ban"
+    ],
+    [
+     "séduire",
+     "plaire",
+     "to appeal to"
+    ]
+   ],
+   "explanation_en": "The author prefers « apprendre aux enfants à s’en servir » (“teaching children how to use them”) over a ban."
+  },
+  {
+   "level": "B2",
+   "type": "Article",
+   "title": "Le gaspillage alimentaire",
+   "text": "Au Canada, près de la moitié de la nourriture produite finit à la poubelle, selon une étude récente. Contrairement à une idée reçue, les ménages ne sont pas les seuls responsables : une grande partie des pertes a lieu avant même que les aliments arrivent en magasin, lors de la récolte, du transport ou de la transformation.",
+   "prompt": "Que veut montrer cet article ?",
+   "options": [
+    "Que le gaspillage commence bien avant les consommateurs.",
+    "Que les familles gaspillent plus qu’avant.",
+    "Que les magasins jettent la majorité des aliments.",
+    "Que le transport des aliments coûte trop cher."
+   ],
+   "answer": 0,
+   "explanation": "L’article explique que « une grande partie des pertes a lieu avant même que les aliments arrivent en magasin ».",
+   "highlight": "une grande partie des pertes a lieu avant même que les aliments arrivent en magasin",
+   "vocab": [
+    [
+     "une idée reçue",
+     "une opinion répandue mais souvent fausse",
+     "a common misconception"
+    ],
+    [
+     "un ménage",
+     "les personnes qui vivent dans un même logement",
+     "a household"
+    ]
+   ],
+   "explanation_en": "The article explains that « une grande partie des pertes a lieu avant même que les aliments arrivent en magasin » (“much of the waste happens before food even reaches stores”)."
+  },
+  {
+   "level": "B2",
+   "type": "Courriel professionnel",
+   "title": "Réponse à une candidature",
+   "text": "Madame,\nNous avons bien reçu votre candidature au poste de coordonnatrice de projets et nous vous en remercions. Votre profil a retenu toute notre attention ; cependant, le poste exige une maîtrise de l’anglais que votre dossier ne permet pas de confirmer. Nous vous proposons donc un court test en ligne avant de poursuivre le processus.",
+   "prompt": "Que propose l’entreprise à la candidate ?",
+   "options": [
+    "Un entretien immédiat.",
+    "Un poste différent.",
+    "Une formation payée.",
+    "Une évaluation de son niveau d’anglais."
+   ],
+   "answer": 3,
+   "explanation": "L’entreprise propose « un court test en ligne » pour vérifier sa maîtrise de l’anglais.",
+   "highlight": "Nous vous proposons donc un court test en ligne avant de poursuivre le processus",
+   "vocab": [
+    [
+     "retenir l’attention",
+     "intéresser",
+     "to catch someone’s attention"
+    ],
+    [
+     "la maîtrise",
+     "la bonne connaissance",
+     "mastery, command"
+    ]
+   ],
+   "explanation_en": "The company offers « un court test en ligne » (“a short online test”) to check her English."
+  },
+  {
+   "level": "B2",
+   "type": "Article",
+   "title": "Bénévoles recherchés",
+   "text": "Les banques alimentaires manquent de bras. Si les dons de nourriture restent stables, le nombre de bénévoles a chuté depuis trois ans, notamment chez les retraités, qui formaient le cœur des équipes. Les organismes tentent désormais d’attirer les étudiants en leur proposant des plages horaires plus courtes et une attestation d’engagement communautaire.",
+   "prompt": "Quel est le problème des banques alimentaires ?",
+   "options": [
+    "Elles reçoivent moins de nourriture.",
+    "Elles ont perdu leurs locaux.",
+    "Elles n’ont plus assez de bénévoles.",
+    "Elles refusent les étudiants."
+   ],
+   "answer": 2,
+   "explanation": "L’article dit que « le nombre de bénévoles a chuté », alors que les dons restent stables.",
+   "highlight": "le nombre de bénévoles a chuté depuis trois ans",
+   "vocab": [
+    [
+     "manquer de bras",
+     "ne pas avoir assez de personnes pour travailler",
+     "to be short-handed"
+    ],
+    [
+     "chuter",
+     "baisser fortement",
+     "to fall sharply"
+    ]
+   ],
+   "explanation_en": "The article says « le nombre de bénévoles a chuté » (“the number of volunteers has dropped”), while donations remain stable."
+  },
+  {
+   "level": "B2",
+   "type": "Chronique",
+   "title": "Le télétravail en région",
+   "text": "Depuis que le télétravail s’est généralisé, de nombreux jeunes professionnels quittent Montréal pour s’installer en Gaspésie ou au Saguenay. Les municipalités s’en réjouissent, mais ce mouvement a un revers : dans certains villages, l’arrivée de ces nouveaux résidents a fait grimper les prix de l’immobilier, au point que les familles locales peinent à se loger.",
+   "prompt": "Quel effet négatif l’auteur souligne-t-il ?",
+   "options": [
+    "Les villages perdent leurs habitants.",
+    "Les entreprises montréalaises ferment.",
+    "Internet fonctionne mal en région.",
+    "Les logements deviennent trop chers pour les gens du coin."
+   ],
+   "answer": 3,
+   "explanation": "Les prix ont grimpé « au point que les familles locales peinent à se loger ».",
+   "highlight": "au point que les familles locales peinent à se loger",
+   "vocab": [
+    [
+     "un revers",
+     "un aspect négatif",
+     "a downside"
+    ],
+    [
+     "peiner à",
+     "avoir du mal à",
+     "to struggle to"
+    ]
+   ],
+   "explanation_en": "Prices rose « au point que les familles locales peinent à se loger » (“so much that local families struggle to find housing”)."
+  },
+  {
+   "level": "B2",
+   "type": "Article scientifique",
+   "title": "Le sommeil des adolescents",
+   "text": "Les adolescents ne sont pas paresseux : leur horloge biologique est naturellement décalée. Vers 14 ans, la sécrétion de mélatonine, l’hormone du sommeil, se produit plus tard le soir. Plusieurs chercheurs plaident donc pour que les cours au secondaire commencent après 9 h, afin de respecter ce rythme et d’améliorer la concentration des élèves.",
+   "prompt": "Que proposent les chercheurs ?",
+   "options": [
+    "Interdire les écrans le soir.",
+    "Commencer les cours plus tard.",
+    "Raccourcir les vacances d’été.",
+    "Donner de la mélatonine aux élèves."
+   ],
+   "answer": 1,
+   "explanation": "Les chercheurs « plaident pour que les cours au secondaire commencent après 9 h ».",
+   "highlight": "plaident donc pour que les cours au secondaire commencent après 9 h",
+   "vocab": [
+    [
+     "décalé",
+     "déplacé dans le temps",
+     "shifted (in time)"
+    ],
+    [
+     "plaider pour",
+     "défendre une idée",
+     "to argue for"
+    ]
+   ],
+   "explanation_en": "Researchers « plaident pour que les cours au secondaire commencent après 9 h » (“argue that high school should start after 9 a.m.”)."
+  },
+  {
+   "level": "B2",
+   "type": "Article",
+   "title": "Les friperies en vogue",
+   "text": "Longtemps associées au manque d’argent, les friperies attirent aujourd’hui une clientèle jeune et urbaine. Pour beaucoup, acheter des vêtements de seconde main est devenu un geste écologique, voire un moyen d’affirmer un style unique. Les grandes chaînes l’ont bien compris : plusieurs ont ouvert leur propre rayon de vêtements d’occasion.",
+   "prompt": "Comment l’image des friperies a-t-elle changé ?",
+   "options": [
+    "Elles sont devenues plus chères que les magasins.",
+    "Elles vendent surtout des vêtements neufs.",
+    "Elles sont maintenant vues comme un choix positif.",
+    "Elles ont presque toutes disparu."
+   ],
+   "answer": 2,
+   "explanation": "Autrefois liées au manque d’argent, elles sont aujourd’hui un « geste écologique » et un moyen d’affirmer son style.",
+   "highlight": "acheter des vêtements de seconde main est devenu un geste écologique",
+   "vocab": [
+    [
+     "une friperie",
+     "un magasin de vêtements d’occasion",
+     "a thrift store"
+    ],
+    [
+     "voire",
+     "et même",
+     "and even"
+    ]
+   ],
+   "explanation_en": "Once linked to lack of money, thrift stores are now a « geste écologique » (“an eco-friendly choice”) and a way to express one’s style."
+  },
+  {
+   "level": "B2",
+   "type": "Lettre ouverte",
+   "title": "Pour nos bibliothèques",
+   "text": "Monsieur le maire,\nVotre projet de réduire les heures d’ouverture des bibliothèques pour économiser 200 000 $ nous inquiète. Ces lieux sont souvent les seuls espaces gratuits et chauffés où étudiants, aînés et nouveaux arrivants peuvent travailler, lire ou simplement se retrouver. Économiser sur ce service, c’est fragiliser ceux qui en ont le plus besoin.\nL’Association des parents du quartier",
+   "prompt": "Quel argument principal l’association avance-t-elle ?",
+   "options": [
+    "Les bibliothèques sont essentielles pour les plus fragiles.",
+    "Les bibliothèques coûtent moins cher que prévu.",
+    "Les livres numériques remplacent les bibliothèques.",
+    "Les heures d’ouverture sont déjà trop longues."
+   ],
+   "answer": 0,
+   "explanation": "Pour l’association, réduire ce service, « c’est fragiliser ceux qui en ont le plus besoin ».",
+   "highlight": "Économiser sur ce service, c’est fragiliser ceux qui en ont le plus besoin",
+   "vocab": [
+    [
+     "fragiliser",
+     "rendre plus faible",
+     "to weaken, to make vulnerable"
+    ],
+    [
+     "un aîné",
+     "une personne âgée",
+     "a senior, an elderly person"
+    ]
+   ],
+   "explanation_en": "For the association, cutting this service « c’est fragiliser ceux qui en ont le plus besoin » (“weakens those who need it most”)."
+  },
+  {
+   "level": "B2",
+   "type": "Article",
+   "title": "Les langues autochtones",
+   "text": "Sur les quelque soixante-dix langues autochtones parlées au Canada, une majorité est aujourd’hui menacée. Des communautés réagissent en ouvrant des écoles d’immersion et en créant des applications pour apprendre le vocabulaire de base. Pour les aînés qui enseignent, l’enjeu dépasse la langue : c’est toute une manière de voir le monde qu’il s’agit de transmettre.",
+   "prompt": "Pour les aînés, que représente l’enseignement de leur langue ?",
+   "options": [
+    "La transmission d’une vision du monde.",
+    "Un moyen de trouver du travail.",
+    "Une obligation imposée par l’État.",
+    "Une activité réservée aux enfants."
+   ],
+   "answer": 0,
+   "explanation": "Pour eux, « c’est toute une manière de voir le monde qu’il s’agit de transmettre ».",
+   "highlight": "c’est toute une manière de voir le monde qu’il s’agit de transmettre",
+   "vocab": [
+    [
+     "menacé",
+     "en danger de disparaître",
+     "endangered"
+    ],
+    [
+     "l’enjeu",
+     "ce qui est en jeu, l’importance",
+     "what is at stake"
+    ]
+   ],
+   "explanation_en": "For them, « c’est toute une manière de voir le monde qu’il s’agit de transmettre » (“it’s a whole way of seeing the world that must be passed on”)."
+  },
+  {
+   "level": "C1",
+   "type": "Essai",
+   "title": "L’éloge de la lenteur",
+   "text": "On présente volontiers la lenteur comme un luxe, réservé à ceux qui ont le temps. C’est oublier qu’elle est d’abord une condition de la pensée : comprendre un texte, mûrir une décision ou réparer une relation exige une durée qu’aucune application ne saurait compresser. Vouloir tout accélérer, c’est souvent renoncer à approfondir.",
+   "prompt": "Selon l’auteur, la lenteur est avant tout…",
+   "options": [
+    "un privilège de personnes aisées.",
+    "une perte de temps dans la vie moderne.",
+    "une mode lancée par les applications.",
+    "nécessaire pour réfléchir en profondeur."
+   ],
+   "answer": 3,
+   "explanation": "L’auteur affirme qu’elle « est d’abord une condition de la pensée » et que tout accélérer revient à « renoncer à approfondir ».",
+   "highlight": "elle est d’abord une condition de la pensée",
+   "vocab": [
+    [
+     "mûrir une décision",
+     "y réfléchir longtemps",
+     "to think a decision through"
+    ],
+    [
+     "ne saurait",
+     "ne pourrait pas",
+     "could not"
+    ]
+   ],
+   "explanation_en": "The author says slowness « est d’abord une condition de la pensée » (“is first a condition for thinking”) and that speeding everything up means « renoncer à approfondir » (“giving up on depth”)."
+  },
+  {
+   "level": "C1",
+   "type": "Article",
+   "title": "Ville intelligente",
+   "text": "Capteurs de circulation, éclairage qui s’adapte à la présence des passants, poubelles qui signalent qu’elles sont pleines : la « ville intelligente » promet efficacité et économies. Ses détracteurs rappellent cependant que ces dispositifs collectent une masse considérable de données sur les déplacements des citoyens, sans que ceux-ci sachent toujours qui y a accès ni à quelles fins.",
+   "prompt": "Que reprochent les critiques à la ville intelligente ?",
+   "options": [
+    "Son coût trop élevé pour les villes.",
+    "Le manque de transparence sur les données collectées.",
+    "L’inefficacité des capteurs installés.",
+    "La disparition des emplois municipaux."
+   ],
+   "answer": 1,
+   "explanation": "Les détracteurs soulignent que les citoyens ne savent pas « qui y a accès ni à quelles fins ».",
+   "highlight": "sans que ceux-ci sachent toujours qui y a accès ni à quelles fins",
+   "vocab": [
+    [
+     "un détracteur",
+     "une personne qui critique",
+     "a critic"
+    ],
+    [
+     "à quelles fins",
+     "dans quel but",
+     "for what purpose"
+    ]
+   ],
+   "explanation_en": "Critics point out that citizens don’t know « qui y a accès ni à quelles fins » (“who has access to it or for what purpose”)."
+  },
+  {
+   "level": "C1",
+   "type": "Critique littéraire",
+   "title": "Un premier roman",
+   "text": "Le premier roman de Léa Bouchard séduit par la justesse de ses dialogues et la finesse avec laquelle elle décrit une famille qui se défait. On regrettera toutefois une seconde partie trop démonstrative, où l’autrice semble ne plus faire confiance à son lecteur et explique ce que ses personnages avaient si bien suggéré jusque-là.",
+   "prompt": "Que reproche le critique à la seconde partie du roman ?",
+   "options": [
+    "Elle manque de dialogues.",
+    "Elle change complètement d’histoire.",
+    "Elle explique trop au lieu de suggérer.",
+    "Elle est trop courte."
+   ],
+   "answer": 2,
+   "explanation": "Le critique trouve cette partie « trop démonstrative » : l’autrice « explique ce que ses personnages avaient si bien suggéré ».",
+   "highlight": "explique ce que ses personnages avaient si bien suggéré jusque-là",
+   "vocab": [
+    [
+     "démonstratif",
+     "qui veut trop montrer, trop expliquer",
+     "heavy-handed, over-explaining"
+    ],
+    [
+     "se défaire",
+     "se séparer, se désunir",
+     "to fall apart"
+    ]
+   ],
+   "explanation_en": "The critic finds this part « trop démonstrative » (“too heavy-handed”): the author « explique ce que ses personnages avaient si bien suggéré » (“explains what her characters had suggested so well”)."
+  },
+  {
+   "level": "C1",
+   "type": "Article",
+   "title": "Le paradoxe du choix",
+   "text": "On croit spontanément qu’avoir plus d’options rend plus heureux. Or, plusieurs études en psychologie montrent l’inverse : face à trente sortes de confitures, les consommateurs achètent moins souvent que face à six, et ceux qui achètent sont moins satisfaits de leur choix. L’abondance d’options alimente la peur de se tromper et le regret.",
+   "prompt": "Quelle idée l’article développe-t-il ?",
+   "options": [
+    "Les consommateurs préfèrent les produits chers.",
+    "Trop de choix peut nuire à la satisfaction.",
+    "Les études en psychologie sont contradictoires.",
+    "Les magasins devraient vendre plus de confitures."
+   ],
+   "answer": 1,
+   "explanation": "L’article explique que l’abondance d’options rend les gens moins satisfaits : elle « alimente la peur de se tromper et le regret ».",
+   "highlight": "L’abondance d’options alimente la peur de se tromper et le regret",
+   "vocab": [
+    [
+     "spontanément",
+     "sans réfléchir",
+     "instinctively, without thinking"
+    ],
+    [
+     "alimenter",
+     "nourrir, renforcer",
+     "to fuel, to feed"
+    ]
+   ],
+   "explanation_en": "Too many options make people less satisfied: it « alimente la peur de se tromper et le regret » (“feeds the fear of being wrong and regret”)."
+  },
+  {
+   "level": "C1",
+   "type": "Tribune",
+   "title": "La gratuité des musées",
+   "text": "Rendre les musées gratuits suffirait-il à les ouvrir à tous ? L’expérience de plusieurs pays invite à la prudence : la fréquentation augmente, certes, mais elle provient surtout des visiteurs déjà habitués. Les obstacles qui tiennent les autres à distance sont moins financiers que culturels — le sentiment que ces lieux « ne sont pas pour eux ».",
+   "prompt": "Selon l’auteur, pourquoi certaines personnes ne vont-elles pas au musée ?",
+   "options": [
+    "Le prix d’entrée est trop élevé.",
+    "Les musées sont trop loin.",
+    "Les expositions changent trop peu.",
+    "Elles ne se sentent pas à leur place."
+   ],
+   "answer": 3,
+   "explanation": "L’auteur dit que les obstacles sont surtout culturels : « le sentiment que ces lieux ne sont pas pour eux ».",
+   "highlight": "Les obstacles qui tiennent les autres à distance sont moins financiers que culturels",
+   "vocab": [
+    [
+     "certes",
+     "il est vrai que",
+     "admittedly"
+    ],
+    [
+     "la fréquentation",
+     "le nombre de visiteurs",
+     "attendance, number of visitors"
+    ]
+   ],
+   "explanation_en": "The obstacles are mainly cultural: « le sentiment que ces lieux ne sont pas pour eux » (“the feeling that these places are not for them”)."
+  },
+  {
+   "level": "C1",
+   "type": "Article",
+   "title": "L’intelligence artificielle au bureau",
+   "text": "Les outils d’intelligence artificielle font gagner un temps précieux dans la rédaction de courriels ou de rapports. Mais plusieurs gestionnaires observent un effet inattendu : les employés juniors, qui apprenaient autrefois le métier en rédigeant ces documents, perdent une occasion de se former. Le gain de productivité immédiat pourrait ainsi se payer plus tard en compétences.",
+   "prompt": "Quel risque les gestionnaires évoquent-ils ?",
+   "options": [
+    "Un apprentissage moins solide pour les débutants.",
+    "Une hausse des erreurs dans les rapports.",
+    "Une baisse des salaires des employés.",
+    "Une dépendance aux fournisseurs étrangers."
+   ],
+   "answer": 0,
+   "explanation": "Les employés juniors « perdent une occasion de se former » : le gain d’aujourd’hui « pourrait se payer plus tard en compétences ».",
+   "highlight": "perdent une occasion de se former",
+   "vocab": [
+    [
+     "un junior",
+     "un employé débutant",
+     "a junior employee"
+    ],
+    [
+     "se payer",
+     "avoir un coût, des conséquences",
+     "to come at a cost"
+    ]
+   ],
+   "explanation_en": "Junior staff « perdent une occasion de se former » (“lose a chance to learn”): today’s gain « pourrait se payer plus tard en compétences » (“could cost skills later”)."
+  },
+  {
+   "level": "C2",
+   "type": "Extrait littéraire",
+   "title": "Le retour au village",
+   "text": "Rien n’avait changé, et c’est précisément ce qui le blessait. La même haie, la même boîte aux lettres penchée, la même odeur de foin coupé. Il s’était imaginé que le village aurait vieilli avec lui, qu’il porterait au moins une trace de son absence ; mais les lieux, indifférents, semblaient l’avoir oublié bien plus vite qu’il ne les avait quittés.",
+   "prompt": "Quel sentiment éprouve le personnage ?",
+   "options": [
+    "La joie de retrouver un lieu intact.",
+    "La colère contre les habitants du village.",
+    "La blessure de constater l’indifférence des lieux.",
+    "La peur de ne pas être reconnu."
+   ],
+   "answer": 2,
+   "explanation": "Ce qui le « blessait », c’est que rien n’ait changé : les lieux, « indifférents », semblaient l’avoir oublié.",
+   "highlight": "Rien n’avait changé, et c’est précisément ce qui le blessait",
+   "vocab": [
+    [
+     "indifférent",
+     "qui ne s’intéresse pas, qui ne réagit pas",
+     "indifferent, unmoved"
+    ],
+    [
+     "une haie",
+     "une rangée d’arbustes",
+     "a hedge"
+    ]
+   ],
+   "explanation_en": "What « blessait » (“hurt”) him is that nothing had changed: the places, « indifférents », seemed to have forgotten him."
+  },
+  {
+   "level": "C2",
+   "type": "Essai",
+   "title": "Mémoire et oubli",
+   "text": "Nous tenons l’oubli pour une défaillance, un trou dans la trame du souvenir. Il en est pourtant la condition : une mémoire qui retiendrait tout, sans hiérarchie, serait incapable de dégager du sens. C’est parce que nous oublions l’accessoire que l’essentiel peut se détacher et que le passé devient intelligible.",
+   "prompt": "Quelle thèse l’auteur défend-il ?",
+   "options": [
+    "L’oubli est une maladie qu’il faut combattre.",
+    "La mémoire doit tout conserver sans choisir.",
+    "Le passé est impossible à comprendre.",
+    "L’oubli permet à la mémoire de donner du sens."
+   ],
+   "answer": 3,
+   "explanation": "Pour l’auteur, l’oubli « est la condition » du souvenir : oublier l’accessoire permet à l’essentiel de se détacher.",
+   "highlight": "C’est parce que nous oublions l’accessoire que l’essentiel peut se détacher",
+   "vocab": [
+    [
+     "une défaillance",
+     "un défaut, une panne",
+     "a failure, a malfunction"
+    ],
+    [
+     "intelligible",
+     "qu’on peut comprendre",
+     "understandable"
+    ]
+   ],
+   "explanation_en": "For the author, forgetting « est la condition » (“is the condition”) of memory: forgetting the trivial lets the essential stand out."
+  },
+  {
+   "level": "C2",
+   "type": "Chronique",
+   "title": "L’injonction au bonheur",
+   "text": "Il ne suffit plus d’être heureux : il faut le montrer, le mesurer, l’optimiser. Applications de gratitude, ateliers de pensée positive, conférences sur l’épanouissement personnel — le bonheur est devenu un objectif de performance. Le paradoxe est cruel : à force d’en faire une obligation, on transforme la moindre tristesse en échec personnel.",
+   "prompt": "Que dénonce l’auteur ?",
+   "options": [
+    "La pression sociale qui fait du bonheur une exigence.",
+    "Le manque d’ateliers sur le bien-être.",
+    "L’inefficacité des applications de gratitude.",
+    "La tristesse croissante de la population."
+   ],
+   "answer": 0,
+   "explanation": "L’auteur critique le fait que le bonheur soit « devenu un objectif de performance » et une « obligation ».",
+   "highlight": "à force d’en faire une obligation, on transforme la moindre tristesse en échec personnel",
+   "vocab": [
+    [
+     "une injonction",
+     "un ordre, une obligation",
+     "an injunction, a demand"
+    ],
+    [
+     "l’épanouissement",
+     "le développement heureux de soi",
+     "personal fulfilment"
+    ]
+   ],
+   "explanation_en": "The author criticises happiness becoming « un objectif de performance » (“a performance goal”) and an « obligation »."
+  },
+  {
+   "level": "C2",
+   "type": "Article d’opinion",
+   "title": "Traduire, c’est trahir ?",
+   "text": "Le vieil adage italien « traduttore, traditore » réduit la traduction à une trahison inévitable. C’est méconnaître ce qu’elle accomplit : faire passer une œuvre d’une langue à l’autre oblige à des choix, et ces choix, loin d’appauvrir le texte, en révèlent parfois des nuances que l’original laissait dans l’ombre. Une bonne traduction n’est pas une copie dégradée ; c’est une lecture.",
+   "prompt": "Pour l’auteur, une bonne traduction…",
+   "options": [
+    "trahit forcément le texte original.",
+    "peut éclairer des aspects cachés de l’œuvre.",
+    "doit être la plus littérale possible.",
+    "est inférieure à une lecture de l’original."
+   ],
+   "answer": 1,
+   "explanation": "Selon l’auteur, les choix du traducteur « révèlent parfois des nuances que l’original laissait dans l’ombre ».",
+   "highlight": "en révèlent parfois des nuances que l’original laissait dans l’ombre",
+   "vocab": [
+    [
+     "un adage",
+     "un proverbe",
+     "a saying, an adage"
+    ],
+    [
+     "méconnaître",
+     "ne pas reconnaître, mal comprendre",
+     "to misunderstand, to fail to recognise"
+    ]
+   ],
+   "explanation_en": "According to the author, the translator’s choices « révèlent parfois des nuances que l’original laissait dans l’ombre » (“sometimes reveal nuances the original left in the shadows”)."
+  }
+ ]
+}

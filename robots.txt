@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# Version de développement : à remplacer par « Allow: / » (+ Sitemap) à la mise en ligne.

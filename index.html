@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script>try{var t=localStorage.getItem("tcfclub.theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCF Club : préparation au TCF Canada avec un examinateur formé</title>
+<meta name="description" content="Arrivez au TCF Canada prêt et serein : plan semaine par semaine selon votre date d'examen, simulations chronométrées et correction de votre écrit et de votre oral par un examinateur formé.">
+<meta name="theme-color" content="#174A7E">
+<script src="js/loader.js"></script>
+
+<!-- VERSION DE DÉVELOPPEMENT : non indexable. À la mise en ligne, supprimer la ligne ci-dessous
+     (et remplacer « Disallow: / » par « Allow: / » dans robots.txt), puis ajouter canonical + og:url + og:image absolus. -->
+<meta name="robots" content="noindex, nofollow">
+<!-- TODO production : <link rel="canonical" href="https://[domaine]/"> · <meta property="og:url"> · <meta property="og:image" content="https://[domaine]/assets/img/hero.webp"> -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:site_name" content="TCF Club">
+<meta property="og:title" content="TCF Club : arrivez au TCF Canada prêt et serein">
+<meta property="og:description" content="Plan semaine par semaine selon votre date d'examen, simulations chronométrées et accompagnement par un examinateur formé.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#174A7E">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/open-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/dark.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "EducationalOrganization", "name": "TCF Club", "description": "Centre de préparation indépendant au TCF Canada pour les candidats à la résidence permanente et au permis de travail."},
+    {"@type": "FAQPage", "mainEntity": [
+      {"@type": "Question", "name": "TCF Canada ou TEF Canada : lequel choisir ?", "acceptedAnswer": {"@type": "Answer", "text": "Les deux sont acceptés par IRCC pour l'immigration. TCF Club prépare au TCF Canada ; votre coach vous aide à choisir selon votre profil."}},
+      {"@type": "Question", "name": "Combien de temps pour passer de B1 à B2 ?", "acceptedAnswer": {"@type": "Answer", "text": "Souvent quelques mois avec un travail régulier. Le test de niveau gratuit vous donne une estimation personnelle."}},
+      {"@type": "Question", "name": "Les explications sont-elles en anglais ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Chaque tâche est expliquée d'abord en anglais, puis en français, avec des copies modèles annotées."}},
+      {"@type": "Question", "name": "Puis-je essayer avant de payer ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : le test de niveau et la question du jour sont gratuits."}},
+      {"@type": "Question", "name": "Le programme garantit-il mon NCLC ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, personne ne peut le garantir. Vous avez un plan clair, des corrections précises et une estimation honnête de votre niveau avant l'examen."}}
+    ]}
+  ]
+}
+</script>
+<script>try{var l=localStorage.getItem("tcfclub.lang")||((navigator.language||"fr").toLowerCase().indexOf("fr")===0?"fr":"en");if(l==="en")document.documentElement.className+=" i18n-wait";}catch(e){}</script>
+<style>.i18n-wait body{visibility:hidden}</style>
+<script type="module" src="js/i18n.js"></script>
+<script type="module" src="js/theme.js"></script>
+</head>
+
+<body>
+
+<!-- Icônes (sprite SVG) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM12 8v4l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.3l1-6.2L3 9.7l6.2-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14h4v6H3zM17 14h4v6h-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16zM14 6l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<!-- ================= BANDEAU D'ANNONCE ================= -->
+<p class="announce">
+  <span id="announce-text">Nouvelle session de cours de groupe : 5 élèves par classe.</span>
+  <a href="a-venir.html?page=cours-de-groupe" data-route="/cours-de-groupe">Réserver ma place</a>
+</p>
+
+<!-- ================= A. EN-TÊTE & NAVIGATION ================= -->
+<header class="site-header" id="header">
+  <div class="container site-header__bar">
+    <a class="brand" href="./" aria-label="TCF Club : accueil">
+      <img class="brand__logo" src="assets/brand/tcf-club-horizontal-compact.svg" alt="TCF Club" width="152" height="34"><img class="brand__sym" src="assets/brand/tcf-club-symbole.svg" alt="" aria-hidden="true" width="40" height="34">
+    </a>
+
+    <nav class="nav" aria-label="Menu principal">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#epreuves" data-nav="epreuves">L'examen</a></li>
+        <li><a class="nav__link" href="#score" data-nav="score">Mon score</a></li>
+        <li><a class="nav__link" href="#formules" data-nav="formules">Parcours et tarifs</a></li>
+        <li><a class="nav__link" href="#coach" data-nav="coach">Qui sommes-nous</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-login" href="connexion.html">Se connecter</a>
+      <a class="btn btn--sm btn--dot" href="a-venir.html?page=test-niveau" data-route="/test-niveau">Commencer <span class="btn__dot" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
+        <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <nav class="mobile-menu__inner" aria-label="Menu mobile">
+      <p class="m-label">Explorer</p>
+      <a class="m-link" href="#epreuves" data-nav="epreuves" style="--i:0"><span class="m-link__text">L'examen<small>Les quatre épreuves du TCF Canada</small></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      <a class="m-link" href="#score" data-nav="score" style="--i:1"><span class="m-link__text">Mon score<small>Traduire un NCLC en points</small></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      <a class="m-link" href="#question-du-jour" data-nav="question-du-jour" style="--i:2"><span class="m-link__text">Question du jour<small>Essayez une question d'écoute</small></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      <a class="m-link" href="#parcours" data-nav="parcours" style="--i:3"><span class="m-link__text">Votre parcours<small>De votre premier test à l'examen</small></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      <a class="m-link" href="#formules" data-nav="formules" style="--i:4"><span class="m-link__text">Parcours et tarifs<small>Les formules</small></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      <a class="m-link" href="#coach" data-nav="coach" style="--i:5"><span class="m-link__text">Qui sommes-nous<small>Votre coach</small></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      <a class="m-link" href="#faq" data-nav="faq" style="--i:6"><span class="m-link__text">Questions fréquentes</span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+    </nav>
+    <div class="mobile-menu__cta">
+      <a class="btn btn--lg btn--block" href="a-venir.html?page=test-niveau" data-route="/test-niveau">Faire le test de niveau gratuit</a>
+      <a class="btn btn--outline btn--block" href="connexion.html">Se connecter</a>
+    </div>
+  </div>
+  <span class="scroll-progress" aria-hidden="true"></span>
+</header>
+<div class="menu-backdrop" id="menu-backdrop" aria-hidden="true"></div>
+
+<main id="contenu">
+
+<!-- ================= B + C. HERO & CALCULATEUR DE PLAN ================= -->
+<section class="hero" id="hero" aria-labelledby="hero-title">
+  <div class="hero__media">
+    <img src="assets/img/hero-800.webp" srcset="assets/img/hero-800.webp 900w, assets/img/hero.webp 1344w" sizes="100vw" width="1344" height="576" fetchpriority="high" alt="Un candidat suit un cours de français en visioconférence avec sa professeure">
+  </div>
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <span class="hero__badge">Pour les candidats à l'immigration au Canada</span>
+      <h1 id="hero-title">Arrivez au TCF Canada <em class="hero__em">prêt et serein.</em></h1>
+      <p class="hero__lead">Un plan semaine par semaine selon votre date d'examen, des simulations chronométrées, et un examinateur qui corrige votre écrit et votre oral.</p>
+      <div class="hero__actions">
+        <a class="btn btn--lg" href="a-venir.html?page=test-niveau" data-route="/test-niveau">Faire le test de niveau gratuit <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--lg btn--ghost-light" href="#formules">Voir les formules</a>
+      </div>
+    </div>
+
+    <div class="plan-card" role="group" aria-labelledby="plan-title" id="plan">
+      <p class="plan-card__title" id="plan-title">Estimez votre plan de préparation</p>
+      <div class="plan-row">
+        <span class="plan-row__label" id="plan-goal-label">Objectif</span>
+        <div class="chips" role="group" aria-labelledby="plan-goal-label">
+          <button type="button" class="chip" data-goal="5" aria-pressed="false">NCLC 5</button>
+          <button type="button" class="chip" data-goal="7" aria-pressed="true">NCLC 7</button>
+          <button type="button" class="chip" data-goal="9" aria-pressed="false">NCLC 9</button>
+        </div>
+      </div>
+      <div class="plan-row">
+        <span class="plan-row__label" id="plan-horizon-label">Examen dans</span>
+        <div class="chips" role="group" aria-labelledby="plan-horizon-label">
+          <button type="button" class="chip" data-horizon="1" aria-pressed="false">1 mois</button>
+          <button type="button" class="chip" data-horizon="3" aria-pressed="true">3 mois</button>
+          <button type="button" class="chip" data-horizon="6" aria-pressed="false">6 mois</button>
+        </div>
+      </div>
+      <a class="btn btn--blue" href="a-venir.html?page=choix-niveau" data-route="/choix-niveau" data-plan-link>Voir mon plan <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <p class="plan-result" aria-live="polite">
+        <span>Estimation : <strong><span data-out="weeks">13</span> semaines, environ <span data-out="hours">7</span> h par semaine</strong> · <span data-out="pace">rythme confortable</span></span>
+        <small>Estimation indicative. Votre plan précis dépend de votre niveau de départ et de vos disponibilités.</small>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="trust" aria-label="Nos points forts">
+  <div class="container">
+    <ul class="trust__list">
+      <li class="trust__item">
+        <span class="trust__icon" aria-hidden="true"><svg><use href="#i-shield"/></svg></span>
+        <div><strong>Examinateur formé</strong><span>TCF et TEF Canada</span></div>
+      </li>
+      <li class="trust__item">
+        <span class="trust__icon" aria-hidden="true"><svg><use href="#i-clock"/></svg></span>
+        <div><strong>+ 9 000 heures</strong><span>de cours donnés</span></div>
+      </li>
+      <!-- TODO contenu : note et nombre d'avis Preply (js/config.js → SITE.preply). Masqué tant que les valeurs réelles manquent. -->
+      <li class="trust__item" data-config="preply" hidden>
+        <span class="trust__icon" aria-hidden="true"><svg><use href="#i-star"/></svg></span>
+        <div><strong><span data-preply-rating></span>/5 sur Preply</strong><span><span data-preply-reviews></span> avis d'élèves</span></div>
+      </li>
+      <li class="trust__item">
+        <span class="trust__icon" aria-hidden="true"><svg><use href="#i-chat"/></svg></span>
+        <div><strong>Anglais puis français</strong><span>chaque tâche expliquée</span></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= D. LES QUATRE ÉPREUVES + E. GUIDE ================= -->
+<section class="section" id="epreuves" aria-labelledby="epreuves-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">L'examen</span>
+      <h2 id="epreuves-title">Le TCF Canada, épreuve par épreuve</h2>
+      <p>Quatre épreuves, quatre façons de s'entraîner. Chacune est expliquée en anglais, puis en français.</p>
+    </div>
+
+    <div class="cards cards--4 reveal">
+      <a class="mcard" href="a-venir.html?page=tests-comprehension" data-route="/tests-comprehension">
+        <div class="mcard__img"><img src="assets/img/epreuve-co.webp" width="720" height="960" loading="lazy" decoding="async" alt="Une élève écoute un document audio devant son ordinateur"></div>
+        <div class="mcard__body">
+          <div class="mcard__top"><span class="mcard__icon" aria-hidden="true"><svg><use href="#i-headphones"/></svg></span><span class="mcard__meta">39 questions · 35 min</span></div>
+          <h3>Compréhension <span>orale</span></h3>
+          <p>Écoutez des documents audio, puis répondez à des questions à choix multiples.</p>
+          <span class="mcard__more">S'entraîner <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
+      <a class="mcard" href="a-venir.html?page=tests-comprehension" data-route="/tests-comprehension">
+        <div class="mcard__img"><img src="assets/img/epreuve-ce.webp" width="720" height="960" loading="lazy" decoding="async" alt="Une élève lit un document sur son ordinateur"></div>
+        <div class="mcard__body">
+          <div class="mcard__top"><span class="mcard__icon" aria-hidden="true"><svg><use href="#i-book"/></svg></span><span class="mcard__meta">39 questions · 60 min</span></div>
+          <h3>Compréhension <span>écrite</span></h3>
+          <p>Lisez des documents variés, puis répondez à des questions à choix multiples.</p>
+          <span class="mcard__more">S'entraîner <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
+      <a class="mcard" href="a-venir.html?page=prepa-ecrit" data-route="/prepa-ecrit">
+        <div class="mcard__img"><img src="assets/img/epreuve-ee.webp" width="720" height="960" loading="lazy" decoding="async" alt="Une élève écrit dans son cahier à côté de son ordinateur"></div>
+        <div class="mcard__body">
+          <div class="mcard__top"><span class="mcard__icon" aria-hidden="true"><svg><use href="#i-pen"/></svg></span><span class="mcard__meta">3 tâches · 60 min</span></div>
+          <h3>Expression <span>écrite</span></h3>
+          <p>Rédigez trois textes de longueur et de registre différents, corrigés par un examinateur.</p>
+          <span class="mcard__more">S'entraîner <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
+      <a class="mcard" href="a-venir.html?page=prepa-oral" data-route="/prepa-oral">
+        <div class="mcard__img"><img src="assets/img/epreuve-eo.webp" width="720" height="960" loading="lazy" decoding="async" alt="Une examinatrice échange à l'oral avec un candidat en visioconférence"></div>
+        <div class="mcard__body">
+          <div class="mcard__top"><span class="mcard__icon" aria-hidden="true"><svg><use href="#i-mic"/></svg></span><span class="mcard__meta">3 tâches · 12 min</span></div>
+          <h3>Expression <span>orale</span></h3>
+          <p>Entraînez-vous aux trois tâches orales, avec un retour précis sur votre prestation.</p>
+          <span class="mcard__more">S'entraîner <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
+    </div>
+
+    <!-- E. Guide de l'examen -->
+    <div class="guide reveal" id="guide">
+      <div class="guide__head">
+        <h3>Le guide de l'examen</h3>
+        <p>Découvrez le TCF Canada et ses différentes épreuves, avant de vous lancer.</p>
+        <a class="btn btn--outline btn--sm" href="a-venir.html?page=guide-examen" data-route="/guide-examen">Ouvrir le guide <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="guide__groups">
+        <div class="guide__group">
+          <h4>Comprendre l'examen</h4>
+          <a href="a-venir.html?page=guide-examen" data-route="/guide-examen">Comprendre le TCF Canada <svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+          <a href="a-venir.html?page=guide-examen" data-route="/guide-examen">TCF ou TEF Canada ? <svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+          <a href="a-venir.html?page=guide-examen" data-route="/guide-examen">Les scores minimums à atteindre <svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+        </div>
+        <div class="guide__group">
+          <h4>Se préparer</h4>
+          <a href="a-venir.html?page=guide-examen" data-route="/guide-examen">Ce que l'examinateur attend <svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+          <a href="a-venir.html?page=guide-examen" data-route="/guide-examen">Gérer le stress <svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+          <a href="a-venir.html?page=guide-examen" data-route="/guide-examen">Quand un bon candidat échoue <svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+        </div>
+        <div class="guide__group">
+          <h4>Le jour J</h4>
+          <a href="a-venir.html?page=guide-examen" data-route="/guide-examen">Le jour J : ce qui peut arriver <svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+          <a href="a-venir.html?page=guide-examen" data-route="/guide-examen">Avis sur les centres d'examen <svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= F. TRADUCTEUR DE SCORE ================= -->
+<section class="section section--alt" id="score" aria-labelledby="score-title">
+  <div class="container score">
+    <div class="reveal">
+      <div class="section-head">
+        <span class="eyebrow">Le traducteur de score</span>
+        <h2 id="score-title">Quel score vous faut-il, vraiment ?</h2>
+        <p>Choisissez votre objectif : vous voyez la note minimale à obtenir dans chaque épreuve, selon le barème d'IRCC.</p>
+      </div>
+      <div class="score__control">
+        <div class="segmented" role="group" aria-label="Objectif NCLC">
+          <button type="button" class="chip" data-goal="5" aria-pressed="false">NCLC 5 <small>≈ B1</small></button>
+          <button type="button" class="chip" data-goal="7" aria-pressed="true">NCLC 7 <small>≈ B2</small></button>
+          <button type="button" class="chip" data-goal="9" aria-pressed="false">NCLC 9 <small>≈ C1</small></button>
+        </div>
+        <p class="score__note"><abbr title="Niveaux de compétence linguistique canadiens">NCLC</abbr> : l'échelle canadienne qui mesure votre niveau de français.</p>
+      </div>
+      <p class="score__use" aria-live="polite"><b>Exemple de contexte :</b> <span data-out="use">les Travailleurs qualifiés (fédéral) demandent au moins le NCLC 7 dans la première langue officielle.</span></p>
+    </div>
+
+    <div class="score-card reveal">
+      <div class="score-card__head">
+        <h3>Notes minimales pour le <span data-out="goalLabel">NCLC 7</span></h3>
+        <span data-out="cefr">environ B2</span>
+      </div>
+      <div class="score-group">
+        <p class="score-group__label">Compréhension · note sur 699</p>
+        <div class="score-tiles">
+          <div class="tile" data-score="co"><div class="tile__label">Compréhension de l'oral</div><div class="tile__val"><span data-val>458</span> <small>/ 699</small></div></div>
+          <div class="tile" data-score="ce"><div class="tile__label">Compréhension de l'écrit</div><div class="tile__val"><span data-val>453</span> <small>/ 699</small></div></div>
+        </div>
+      </div>
+      <div class="score-group">
+        <p class="score-group__label">Expression · note sur 20</p>
+        <div class="score-tiles">
+          <div class="tile" data-score="ee"><div class="tile__label">Expression écrite</div><div class="tile__val"><span data-val>10</span> <small>/ 20</small></div></div>
+          <div class="tile" data-score="eo"><div class="tile__label">Expression orale</div><div class="tile__val"><span data-val>10</span> <small>/ 20</small></div></div>
+        </div>
+      </div>
+      <div class="score-notes">
+        <p><strong>Ce sont des minimums, pas un résultat garanti.</strong> Ces notes indiquent le seuil à atteindre ; TCF Club ne peut pas garantir votre score.</p>
+        <p>Seuils tirés du barème d'IRCC pour le TCF Canada. Le niveau exigé dépend de votre programme d'immigration : vérifiez-le sur canada.ca avant de déposer votre dossier.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= G. QUESTION DU JOUR ================= -->
+<section class="section" id="question-du-jour" aria-labelledby="qd-title">
+  <div class="container qd">
+    <div class="reveal">
+      <div class="section-head">
+        <span class="eyebrow">La question du jour</span>
+        <h2 id="qd-title">Essayez une vraie question, sans créer de compte.</h2>
+        <p>Écoutez le document, choisissez une réponse. Vous voyez ensuite pourquoi c'est la bonne, avec le passage clé surligné dans le texte.</p>
+      </div>
+      <div class="qd__actions">
+        <a class="btn btn--blue" href="a-venir.html?page=test-co-examen" data-route="/test-co-examen">Faire la série complète <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--outline" href="a-venir.html?page=test-co-entrainement" data-route="/test-co-entrainement">Mode entraînement</a>
+      </div>
+    </div>
+
+    <div class="qd-card reveal" id="qd">
+      <div class="qd-card__head">
+        <span class="tag">B1 · Service à la clientèle</span>
+        <span class="qd-card__count">Question 12 sur 39</span>
+      </div>
+
+      <div class="player" id="player">
+        <audio id="qd-audio" preload="metadata">
+          <source src="assets/audio/question-du-jour.mp3" type="audio/mpeg">
+          <source src="assets/audio/question-du-jour.m4a" type="audio/mp4">
+        </audio>
+        <button type="button" class="player__btn" id="qd-play" aria-label="Écouter l'audio">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+        </button>
+        <div class="player__track">
+          <span class="player__label">Document audio</span>
+          <input class="seek" id="qd-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Position de lecture" disabled>
+          <div class="player__time"><span id="qd-cur">0:00</span><span id="qd-dur">0:00</span></div>
+        </div>
+      </div>
+
+      <p class="qd-card__q" id="qd-question">Que choisit l'homme ?</p>
+      <div class="options" id="qd-options" role="group" aria-labelledby="qd-question">
+        <button type="button" class="option" data-i="0"><span class="option__letter">A</span><span class="option__text">Un remboursement.</span><span class="option__mark" aria-hidden="true"></span></button>
+        <button type="button" class="option" data-i="1"><span class="option__letter">B</span><span class="option__text">Un autre modèle.</span><span class="option__mark" aria-hidden="true"></span></button>
+        <button type="button" class="option" data-i="2"><span class="option__letter">C</span><span class="option__text">Un bon d'achat.</span><span class="option__mark" aria-hidden="true"></span></button>
+        <button type="button" class="option" data-i="3"><span class="option__letter">D</span><span class="option__text">La livraison express.</span><span class="option__mark" aria-hidden="true"></span></button>
+      </div>
+
+      <div class="feedback" id="qd-feedback" hidden aria-live="polite">
+        <p class="feedback__verdict" id="qd-verdict"></p>
+        <div class="feedback__body">
+          <p><span class="feedback__label">Explication</span><br>« Je préfère l'avoir rapidement » correspond à la livraison express.</p>
+          <div>
+            <span class="feedback__label">Transcription</span>
+            <div class="transcript">
+              <p><b>Homme :</b> J'ai commandé un téléphone en ligne il y a deux semaines et je ne l'ai toujours pas reçu.</p>
+              <p><b>Femme :</b> Je suis désolée, monsieur. Il y a un retard chez notre transporteur. Je peux vous rembourser ou vous l'envoyer en livraison express, sans frais.</p>
+              <p><b>Homme :</b> <mark>Je préfère l'avoir rapidement</mark>.</p>
+            </div>
+          </div>
+          <button type="button" class="feedback__retry" id="qd-retry">Réessayer la question</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= H. PARCOURS PÉDAGOGIQUE ================= -->
+<section class="section section--alt" id="parcours" aria-labelledby="parcours-title">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <span class="eyebrow">Votre parcours</span>
+      <h2 id="parcours-title">Votre parcours en quatre étapes</h2>
+      <p>De votre premier test à l'examen, vous savez toujours quoi faire cette semaine.</p>
+    </div>
+    <ol class="timeline" id="timeline">
+      <li class="tl-step">
+        <span class="tl-node" aria-hidden="true">1</span>
+        <article class="tl-card">
+          <div class="tl-img"><img src="assets/img/etape-1.webp" width="720" height="540" loading="lazy" decoding="async" alt="Des candidats découvrent ensemble leur résultat sur un ordinateur"></div>
+          <div class="tl-body">
+            <span class="tl-kicker">Étape 1 sur 4</span>
+            <h3>Le test de niveau gratuit</h3>
+            <p>3 minutes, sans inscription, pour une première estimation en écoute et en lecture. Votre compte gratuit débloque le résultat complet et votre plan.</p>
+            <a class="link-arrow" href="a-venir.html?page=test-niveau" data-route="/test-niveau">Faire le test <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+      </li>
+      <li class="tl-step">
+        <span class="tl-node" aria-hidden="true">2</span>
+        <article class="tl-card">
+          <div class="tl-img"><img src="assets/img/etape-2.webp" width="800" height="800" loading="lazy" decoding="async" alt="Un calendrier ouvert sur un bureau"></div>
+          <div class="tl-body">
+            <span class="tl-kicker">Étape 2 sur 4</span>
+            <h3>Un plan selon votre date</h3>
+            <p>Entrez votre date d'examen : votre programme se construit semaine par semaine, avec le temps qu'il vous faut.</p>
+            <a class="link-arrow" href="a-venir.html?page=choix-niveau" data-route="/choix-niveau">Choisir mon niveau <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+      </li>
+      <li class="tl-step">
+        <span class="tl-node" aria-hidden="true">3</span>
+        <article class="tl-card">
+          <div class="tl-img"><img src="assets/img/etape-3.webp" width="1000" height="700" loading="lazy" decoding="async" alt="Une professeure anime un cours de groupe en visioconférence"></div>
+          <div class="tl-body">
+            <span class="tl-kicker">Étape 3 sur 4</span>
+            <h3>Cours, entraînement, corrections</h3>
+            <p>Des leçons en vidéo, des cours de groupe à 5 élèves, et un examinateur qui corrige votre écrit et votre oral.</p>
+            <a class="link-arrow" href="a-venir.html?page=cours-de-groupe" data-route="/cours-de-groupe">Voir les cours de groupe <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+      </li>
+      <li class="tl-step">
+        <span class="tl-node" aria-hidden="true">4</span>
+        <article class="tl-card">
+          <div class="tl-img"><img src="assets/img/etape-4.webp" width="720" height="540" loading="lazy" decoding="async" alt="Des candidats fêtent leur réussite au TCF Canada"></div>
+          <div class="tl-body">
+            <span class="tl-kicker">Étape 4 sur 4</span>
+            <h3>L'examen avant l'examen</h3>
+            <p>Une simulation complète, chronométrée, la semaine avant le jour J. Vous arrivez sans surprise.</p>
+            <a class="link-arrow" href="a-venir.html?page=simulateur" data-route="/simulateur">Voir le simulateur <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= I. PUBLIC CIBLE ================= -->
+<section class="section" id="pour-qui" aria-labelledby="pourqui-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 id="pourqui-title">Pour qui ?</h2>
+      <p>Pour les candidats à l'immigration au Canada qui ont besoin d'un score, pas seulement d'un cours.</p>
+    </div>
+    <div class="cards cards--3 reveal">
+      <a class="mcard mcard--audience" href="a-venir.html?page=formules" data-route="/formules">
+        <div class="mcard__img"><img src="assets/img/public-residence.webp" width="720" height="540" loading="lazy" decoding="async" alt="Une candidate révise sur son ordinateur, dans un fauteuil"></div>
+        <div class="mcard__body"><h3>Résidence permanente</h3><p>Vous visez le NCLC 5 ou 7 pour votre dossier.</p></div>
+      </a>
+      <a class="mcard mcard--audience" href="a-venir.html?page=choix-niveau" data-route="/choix-niveau">
+        <div class="mcard__img"><img src="assets/img/public-permis.webp" width="720" height="880" loading="lazy" decoding="async" alt="Une rue du Vieux-Montréal sous la pluie"></div>
+        <div class="mcard__body"><h3>Permis de travail</h3><p>Vous devez prolonger votre permis et le temps presse.</p></div>
+      </a>
+      <a class="mcard mcard--audience" href="a-venir.html?page=test-niveau" data-route="/test-niveau">
+        <div class="mcard__img"><img src="assets/img/public-examen.webp" width="720" height="900" loading="lazy" decoding="async" alt="Une candidate travaille à son bureau, chez elle"></div>
+        <div class="mcard__body"><h3>Examen dans 2 à 4 mois</h3><p>Vous voulez un plan précis, pas une pile de documents.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= J. FORMULES ET TARIFS ================= -->
+<section class="section section--alt" id="formules" aria-labelledby="formules-title">
+  <div class="container">
+    <div class="plans-head reveal">
+      <div class="section-head">
+        <span class="eyebrow">Parcours et tarifs</span>
+        <h2 id="formules-title">Choisissez votre formule</h2>
+        <p>Sans engagement. Vous pouvez changer de formule chaque mois.</p>
+      </div>
+      <a class="btn btn--outline" href="#formules">Comparer les formules</a>
+    </div>
+
+    <!-- TODO contenu : la devise du symbole « $ » doit être confirmée par l'équipe (CAD ? USD ?). Montants inchangés. -->
+    <ul class="plans reveal">
+      <li><a class="plan" href="formule.html?f=comprehension">
+        <span class="plan__tag"></span>
+        <span class="plan__name">Compréhension expliquée</span>
+        <span class="plan__text">80 tests chronométrés, 40 sujets expliqués</span>
+        <span class="plan__price"><strong>60 $</strong><span>/ 4 semaines</span></span>
+        <span class="link-arrow plan__more">Choisir <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+      <li><a class="plan" href="formule.html?f=programme">
+        <span class="plan__tag"></span>
+        <span class="plan__name">Programme</span>
+        <span class="plan__text">Tout le parcours en vidéo</span>
+        <span class="plan__price"><strong>100 $</strong><span>/ mois</span></span>
+        <span class="link-arrow plan__more">Choisir <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+      <!-- Prix non renseigné : carte « bientôt », non cliquable. Elle devient une offre normale dès que SITE.priceNewPlan est rempli (js/config.js). -->
+      <li><a class="plan is-pending" href="a-venir.html?page=prepa-examen" data-route="/prepa-examen" data-pending aria-disabled="true" tabindex="-1">
+        <span class="plan__tag" data-pending-tag>BIENTÔT</span>
+        <span class="plan__name">Préparation à l'examen</span>
+        <span class="plan__text">Écrit et oral, B1 ou B2</span>
+        <span class="plan__price"><strong data-price-new>Tarif bientôt disponible</strong><span data-price-new-per hidden>/ mois</span></span>
+        <span class="link-arrow plan__more">Choisir <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+      <li><a class="plan" href="formule.html?f=groupe">
+        <span class="plan__tag"></span>
+        <span class="plan__name">Cours de groupe</span>
+        <span class="plan__text">5 élèves, 1 h 30 en direct</span>
+        <span class="plan__price"><strong>40 $</strong><span>/ séance</span></span>
+        <span class="link-arrow plan__more">Choisir <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+      <li><a class="plan plan--featured" href="formule.html?f=complete">
+        <span class="plan__tag">LA PLUS COMPLÈTE</span>
+        <span class="plan__name">Formule complète</span>
+        <span class="plan__text">Tout inclus, suivi personnel</span>
+        <span class="plan__price"><strong>390 $</strong><span>/ mois</span></span>
+        <span class="link-arrow plan__more">Choisir <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= K. COACH ================= -->
+<section class="section" id="coach" aria-labelledby="coach-title">
+  <div class="container coach reveal">
+    <div>
+      <div class="coach__photo">
+        <img id="coach-photo" src="assets/img/coach.webp" width="900" height="900" loading="lazy" decoding="async" alt="Photographie provisoire : un professeur écrit au tableau">
+        <span class="coach__badge" id="coach-badge">Photo provisoire</span>
+      </div>
+      <p class="coach__name">Stéphane</p>
+      <p class="coach__role">Examinateur formé TCF et TEF · Formation en psychologie</p>
+    </div>
+    <div class="coach__copy">
+      <div class="section-head">
+        <span class="eyebrow">Votre coach</span>
+        <h2 id="coach-title">Préparé par un examinateur. Et pour le mental aussi.</h2>
+      </div>
+      <p>Stéphane est formé comme examinateur TCF et TEF. Il sait ce que l'examinateur attend dans chaque tâche. Sa formation en psychologie l'aide aussi à vous préparer au stress du jour J : la voix, le rythme, la confiance.</p>
+      <ul class="stats">
+        <li class="stat"><b>TCF · TEF</b><span>formé comme examinateur</span></li>
+        <li class="stat"><b>+ 9 000 h</b><span>de cours donnés</span></li>
+        <li class="stat"><b>Psychologie</b><span>gérer le stress du jour J</span></li>
+      </ul>
+      <a class="btn btn--blue coach__cta" href="a-venir.html?page=qui-sommes-nous" data-route="/qui-sommes-nous">Découvrir notre histoire <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= L. TÉMOIGNAGES =================
+     Section masquée tant qu'aucun VRAI témoignage n'est fourni (js/config.js → SITE.testimonials).
+     Elle s'affiche automatiquement dès que la liste n'est plus vide. -->
+<section class="section testimonials on-dark" id="temoignages" aria-labelledby="temoignages-title" hidden>
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="eyebrow">Témoignages</span>
+      <h2 id="temoignages-title">Nos élèves racontent leur NCLC</h2>
+    </div>
+    <p class="testimonials__demo" id="quotes-demo" hidden>Aperçu de mise en page : contenus fictifs, jamais visibles en production.</p>
+    <div class="quotes" id="quotes" role="list" tabindex="0" aria-label="Témoignages d'élèves"></div>
+    <div class="quotes-dots" id="quotes-dots" aria-hidden="true"></div>
+    <div class="testimonials__cta"><a class="btn btn--ghost-light" href="a-venir.html?page=qui-sommes-nous" data-route="/qui-sommes-nous">Lire leurs histoires</a></div>
+  </div>
+</section>
+
+<!-- ================= M. QUESTIONS FRÉQUENTES ================= -->
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="container faq">
+    <h2 id="faq-title" class="reveal">Questions fréquentes</h2>
+    <div class="faq__list reveal">
+      <details name="faq">
+        <summary>TCF Canada ou TEF Canada : lequel choisir ?<span class="faq__icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+        <p class="faq__answer">Les deux sont acceptés par IRCC pour l'immigration. TCF Club prépare au TCF Canada ; votre coach vous aide à choisir selon votre profil.</p>
+      </details>
+      <details name="faq">
+        <summary>Combien de temps pour passer de B1 à B2 ?<span class="faq__icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+        <p class="faq__answer">Souvent quelques mois avec un travail régulier. Le test de niveau gratuit vous donne une estimation personnelle.</p>
+      </details>
+      <details name="faq">
+        <summary>Les explications sont-elles en anglais ?<span class="faq__icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+        <p class="faq__answer">Oui. Chaque tâche est expliquée d'abord en anglais, puis en français, avec des copies modèles annotées.</p>
+      </details>
+      <details name="faq">
+        <summary>Puis-je essayer avant de payer ?<span class="faq__icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+        <!-- TODO contenu : la maquette prévoit « [Durée de l'essai à définir.] » -->
+        <p class="faq__answer">Oui : le test de niveau et la question du jour sont gratuits.</p>
+      </details>
+      <details name="faq">
+        <summary>Le programme garantit-il mon NCLC ?<span class="faq__icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+        <p class="faq__answer">Non, personne ne peut le garantir. Vous avez un plan clair, des corrections précises et une estimation honnête de votre niveau avant l'examen.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= N. APPEL À L'ACTION FINAL ================= -->
+<section class="section section--flush-top" id="cta-final" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-final reveal on-dark">
+      <h2 id="cta-title">Commencez par le test de niveau gratuit</h2>
+      <p>3 minutes, sans inscription, pour savoir d'où vous partez et combien de semaines il vous faut.</p>
+      <a class="btn btn--lg btn--dot" href="a-venir.html?page=test-niveau" data-route="/test-niveau">Faire le test <span class="btn__dot" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= O. PIED DE PAGE ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="./" aria-label="TCF Club : accueil">
+          <img class="brand__logo" src="assets/brand/tcf-club-horizontal-compact-blanc.svg" alt="TCF Club" width="152" height="34"><img class="brand__sym" src="assets/brand/tcf-club-symbole.svg" alt="" aria-hidden="true" width="40" height="34">
+        </a>
+        <p>Une préparation au TCF Canada claire et suivie, pour les candidats à la résidence permanente et au permis de travail.</p>
+      </div>
+      <nav class="footer__col" aria-labelledby="f-club">
+        <h2 id="f-club">TCF Club</h2>
+        <ul>
+          <li><a href="a-venir.html?page=qui-sommes-nous" data-route="/qui-sommes-nous">Qui sommes-nous</a></li>
+          <li><a href="#parcours">Notre méthode</a></li>
+          <li data-show-with="temoignages" hidden><a href="#temoignages">Témoignages</a></li>
+          <li><a href="#faq">Questions fréquentes</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-formations">
+        <h2 id="f-formations">Formations</h2>
+        <ul>
+          <li><a href="#formules">Essentiel B1</a></li>
+          <li><a href="#formules">Objectif B2</a></li>
+          <li><a href="#formules">Compréhension expliquée</a></li>
+          <li><a href="a-venir.html?page=cours-de-groupe" data-route="/cours-de-groupe">Cours de groupe</a></li>
+          <li><a href="#formules">Parcours et tarifs</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-examen">
+        <h2 id="f-examen">L'examen</h2>
+        <ul>
+          <li><a href="a-venir.html?page=guide-examen" data-route="/guide-examen">Le TCF Canada</a></li>
+          <li><a href="a-venir.html?page=guide-examen" data-route="/guide-examen">Centres d'examen</a></li>
+          <li><a href="a-venir.html?page=guide-examen" data-route="/guide-examen">Le jour J</a></li>
+          <li><a href="a-venir.html?page=simulateur" data-route="/simulateur">Simulateur</a></li>
+          <li><a href="a-venir.html?page=sujets" data-route="/sujets">Sujets d'entraînement</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-contact">
+        <h2 id="f-contact">Contact</h2>
+        <ul>
+          <!-- TODO contenu : numéro WhatsApp et e-mail (js/config.js → SITE.contact). Masqués tant que vides. -->
+          <li data-contact="whatsapp" hidden>WhatsApp : <span data-contact-value></span></li>
+          <li data-contact="email" hidden>E-mail : <a data-contact-value href="#"></a></li>
+          <li><a href="a-venir.html?page=choix-niveau" data-route="/choix-niveau">Espace élève</a></li>
+          <li><a href="a-venir.html?page=parrainage" data-route="/parrainage">Parrainage</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year">2026</span> TCF Club. Centre de préparation indépendant. TCF est une marque de France Éducation international.</span>
+      <span><a href="a-venir.html?page=conditions" data-route="/conditions">Conditions d'utilisation</a> · <a href="a-venir.html?page=confidentialite" data-route="/confidentialite">Politique de confidentialité</a> · <a href="admin.html">Espace équipe</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- Barre d'action collante (mobile uniquement) -->
+<div class="sticky-cta" id="sticky-cta" aria-hidden="true">
+  <a class="btn btn--lg btn--block" href="a-venir.html?page=test-niveau" data-route="/test-niveau" tabindex="-1">Faire le test gratuit <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

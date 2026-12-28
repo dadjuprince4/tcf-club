@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="À l'entrée d'un restaurant, un client parle au serveur et montre une table libre près de la fenêtre">
+  <title>Question 3 : au restaurant</title>
+  <rect width="480" height="360" fill="#F4F3F0"/>
+  <g stroke="#2B2B2B" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.2">
+    <!-- grande fenêtre à gauche -->
+    <rect x="16" y="40" width="170" height="170" fill="#EEF2F4"/>
+    <path d="M101 40v170M16 125h170" stroke-width="3"/>
+    <path d="M30 60l30 -14M120 70l40 -18M30 150l24 -12" stroke="#C9D2D6" stroke-width="2"/>
+    <path d="M10 36h182" stroke-width="4"/>
+    <path d="M16 40q-6 90 4 170M186 40q6 90 -4 170" stroke="#9a9a9a" stroke-width="6"/>
+    <!-- table libre près de la fenêtre -->
+    <path d="M30 236h140l-8 18H38z" fill="#fff"/>
+    <path d="M44 254v80M156 254v80" stroke-width="3"/>
+    <path d="M78 236v-26M74 210h8" /><path d="M78 214q-8 -10 0 -20q8 10 0 20" fill="#D0D0D0"/>
+    <path d="M110 236l4 -16h12l4 16" fill="#fff"/>
+    <!-- chaises -->
+    <path d="M18 334v-70h18v40h-18M186 334v-70h-18v40h18" stroke-width="2.5"/>
+    <!-- table occupée au fond à droite -->
+    <path d="M330 220h110l-6 14H336z" fill="#fff"/><path d="M344 234v50M426 234v50" stroke-width="2.5"/>
+    <circle cx="368" cy="182" r="12" fill="#F1E6DC"/><path d="M356 220q0 -26 12 -26q12 0 12 26" fill="#BDBDBD"/>
+    <circle cx="410" cy="184" r="12" fill="#F1E6DC"/><path d="M398 220q0 -26 12 -26q12 0 12 26" fill="#9E9E9E"/>
+    <path d="M358 178q10 -10 20 0" fill="#3A3A3A"/><path d="M400 180q10 -12 20 0q-2 10 0 18" fill="#3A3A3A" />
+    <!-- SERVEUR, tablier, serviette sur le bras -->
+    <path d="M318 348l2 -70M344 348l-2 -70" stroke-width="7"/>
+    <path d="M312 348h14M336 348h16" stroke-width="6"/>
+    <path d="M306 282q0 -66 8 -94q12 -12 28 -10q16 6 18 22q4 42 2 82z" fill="#3E3E3E"/>
+    <path d="M314 220h44v66h-44z" fill="#fff"/>
+    <path d="M326 182l8 10l8 -10" fill="#fff"/><path d="M330 190l4 4l4 -4" fill="#2B2B2B"/>
+    <path d="M308 206q-12 22 -6 44" stroke-width="9" stroke="#3E3E3E"/>
+    <path d="M296 236h14v22h-14z" fill="#fff" stroke-width="1.8"/>
+    <ellipse cx="334" cy="152" rx="18" ry="21" fill="#F1E6DC"/>
+    <path d="M316 150q-2 -28 18 -28q20 0 18 26q-8 -12 -18 -12q-10 0 -18 14z" fill="#3A3A3A"/>
+    <circle cx="326" cy="152" r="1.8" fill="#2B2B2B"/>
+    <path d="M318 154l-4 6h4M322 166q5 3 9 0"/>
+    <!-- CLIENT, manteau, montre la fenêtre -->
+    <path d="M226 348l2 -72M252 348l-2 -72" stroke-width="7"/>
+    <path d="M218 348h16M246 348h16" stroke-width="6"/>
+    <path d="M212 280q2 -70 10 -98q12 -12 28 -10q16 6 18 22q4 44 2 86z" fill="#8C8C8C"/>
+    <path d="M238 176v104" stroke-width="1.5"/>
+    <path d="M232 176l6 14l6 -14" fill="#fff"/>
+    <!-- bras tendu vers la table de la fenêtre -->
+    <path d="M220 196q-26 4 -46 -10" stroke-width="10" stroke="#8C8C8C"/>
+    <path d="M174 186l-12 -6M172 184l-8 2" stroke-width="3"/>
+    <!-- tête du client tournée vers le serveur, avec bulle -->
+    <ellipse cx="242" cy="146" rx="19" ry="22" fill="#F1E6DC"/>
+    <path d="M224 140q2 -24 20 -24q18 0 18 22q-6 -8 -18 -8q-12 0 -20 10z" fill="#5A5A5A"/>
+    <circle cx="252" cy="146" r="1.8" fill="#2B2B2B"/>
+    <path d="M261 148l4 6h-4M250 160q5 3 9 0"/>
+    <path d="M226 150q-4 2 -2 8"/>
+    <!-- sol -->
+    <path d="M0 348h480" stroke-width="2.5"/>
+  </g>
+</svg>

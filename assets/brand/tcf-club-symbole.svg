@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 185" role="img" aria-labelledby="title desc">
+  <title id="title">TCF Club — symbole</title><desc id="desc">Logo TCF Club : bulle de dialogue bleu profond avec accent rouge.</desc>
+  
+  <g transform="translate(0 4) scale(1.0)">
+      <path d="M52 18H163C181 18 195 32 195 50V108C195 126 181 140 163 140H100L57 169V140H52C34 140 20 126 20 108V50C20 32 34 18 52 18Z"
+            fill="none" stroke="#174A7E" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M116 18H163C181 18 195 32 195 50V78" fill="none" stroke="#C8202F" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="84" cy="80" r="7.5" fill="#C8202F"/>
+      <circle cx="112" cy="80" r="7.5" fill="#C8202F"/>
+      <circle cx="140" cy="80" r="7.5" fill="#C8202F"/>
+    </g>
+</svg>

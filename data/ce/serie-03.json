@@ -1,0 +1,1111 @@
+{
+ "id": "ce-3",
+ "skill": "ce",
+ "n": 3,
+ "title": "Compréhension écrite · Série 3",
+ "minutes": 60,
+ "source": "Textes et questions rédigés par TCF Club sur le modèle de l’épreuve : à valider par l’équipe pédagogique.",
+ "questions": [
+  {
+   "level": "A1",
+   "type": "Panneau",
+   "title": "Musée des beaux-arts",
+   "text": "Photos sans flash autorisées.\nNe pas toucher les œuvres.\nVestiaire gratuit au sous-sol.",
+   "prompt": "Où peut-on laisser son manteau ?",
+   "options": [
+    "À l’entrée.",
+    "Au premier étage.",
+    "Au sous-sol.",
+    "Dans la boutique."
+   ],
+   "answer": 2,
+   "explanation": "Le panneau indique « Vestiaire gratuit au sous-sol ».",
+   "highlight": "Vestiaire gratuit au sous-sol",
+   "vocab": [
+    [
+     "le vestiaire",
+     "l’endroit où on laisse son manteau",
+     "the coat check"
+    ],
+    [
+     "le sous-sol",
+     "l’étage sous le niveau de la rue",
+     "the basement"
+    ]
+   ],
+   "explanation_en": "The sign says « Vestiaire gratuit au sous-sol » (“Free coat check in the basement”)."
+  },
+  {
+   "level": "A1",
+   "type": "Texto",
+   "title": "Message de Paul",
+   "text": "Chérie, je suis au supermarché. Il n’y a plus de pain blanc. Je prends du pain complet ou des croissants ? Réponds vite !",
+   "prompt": "Où est Paul ?",
+   "options": [
+    "À la maison.",
+    "À la boulangerie.",
+    "Au travail.",
+    "Au supermarché."
+   ],
+   "answer": 3,
+   "explanation": "Paul écrit « je suis au supermarché ».",
+   "highlight": "je suis au supermarché",
+   "vocab": [
+    [
+     "le pain complet",
+     "un pain fait avec toute la farine du grain",
+     "whole-wheat bread"
+    ]
+   ],
+   "explanation_en": "Paul writes « je suis au supermarché » (“I’m at the supermarket”)."
+  },
+  {
+   "level": "A1",
+   "type": "Carte de visite",
+   "title": "Dr Hélène Morin",
+   "text": "Dr Hélène Morin\nMédecin de famille\nConsultations sur rendez-vous\nLundi au vendredi : 8 h – 17 h\nTél. : 418 555-0147",
+   "prompt": "Quelle est la profession d’Hélène Morin ?",
+   "options": [
+    "Dentiste.",
+    "Pharmacienne.",
+    "Infirmière.",
+    "Médecin."
+   ],
+   "answer": 3,
+   "explanation": "La carte indique « Médecin de famille ».",
+   "highlight": "Médecin de famille",
+   "vocab": [
+    [
+     "une consultation",
+     "une visite chez le médecin",
+     "a medical appointment"
+    ]
+   ],
+   "explanation_en": "The card says « Médecin de famille » (“Family doctor”)."
+  },
+  {
+   "level": "A1",
+   "type": "Invitation",
+   "title": "Pendaison de crémaillère",
+   "text": "Nous avons un nouvel appartement !\nVenez fêter ça avec nous vendredi soir à partir de 19 h.\nApportez une boisson, nous préparons les pizzas.\nJulie et Marco — 45, avenue du Parc, 2e étage",
+   "prompt": "Que préparent Julie et Marco ?",
+   "options": [
+    "Des pizzas.",
+    "Un gâteau.",
+    "Des boissons.",
+    "Une salade."
+   ],
+   "answer": 0,
+   "explanation": "Ils écrivent : « nous préparons les pizzas ».",
+   "highlight": "nous préparons les pizzas",
+   "vocab": [
+    [
+     "fêter",
+     "célébrer",
+     "to celebrate"
+    ]
+   ],
+   "explanation_en": "They write « nous préparons les pizzas » (“we’re making the pizzas”)."
+  },
+  {
+   "level": "A2",
+   "type": "Courriel",
+   "title": "Livraison de meubles",
+   "text": "Bonjour Monsieur Tremblay,\nVotre canapé sera livré le jeudi 22 mai entre 8 h et 12 h. Une personne doit être présente pour signer le bon de livraison. Si vous n’êtes pas disponible, merci de nous contacter pour choisir une autre date.\nMeubles Laurentides",
+   "prompt": "Que doit faire M. Tremblay le jour de la livraison ?",
+   "options": [
+    "Venir au magasin.",
+    "Payer le livreur.",
+    "Être là pour signer un document.",
+    "Monter le canapé lui-même."
+   ],
+   "answer": 2,
+   "explanation": "« Une personne doit être présente pour signer le bon de livraison. »",
+   "highlight": "Une personne doit être présente pour signer le bon de livraison",
+   "vocab": [
+    [
+     "un bon de livraison",
+     "le document qui confirme qu’on a reçu un objet",
+     "a delivery slip"
+    ]
+   ],
+   "explanation_en": "« Une personne doit être présente pour signer le bon de livraison » (“Someone must be there to sign the delivery slip”)."
+  },
+  {
+   "level": "A2",
+   "type": "Petite annonce",
+   "title": "Cours de guitare",
+   "text": "Musicien professionnel donne cours de guitare à domicile, tous niveaux, enfants et adultes. 35 $ l’heure. Premier cours gratuit pour tester. Secteur Rosemont et Villeray. Appelez Antoine au 438 555-0110.",
+   "prompt": "Combien coûte le premier cours ?",
+   "options": [
+    "35 $.",
+    "Rien.",
+    "La moitié du prix.",
+    "70 $."
+   ],
+   "answer": 1,
+   "explanation": "L’annonce précise « Premier cours gratuit pour tester ».",
+   "highlight": "Premier cours gratuit pour tester",
+   "vocab": [
+    [
+     "à domicile",
+     "chez l’élève",
+     "at home"
+    ],
+    [
+     "tester",
+     "essayer",
+     "to try out"
+    ]
+   ],
+   "explanation_en": "The ad says « Premier cours gratuit pour tester » (“First lesson free to try it out”)."
+  },
+  {
+   "level": "A2",
+   "type": "Horaires",
+   "title": "Traversier Québec-Lévis",
+   "text": "Traversier Québec-Lévis\nDépart toutes les 30 minutes de 6 h à 19 h, puis toutes les heures jusqu’à 2 h du matin.\nDurée de la traversée : 12 minutes.\nVélos acceptés gratuitement.",
+   "prompt": "Combien de temps dure la traversée ?",
+   "options": [
+    "30 minutes.",
+    "1 heure.",
+    "12 minutes.",
+    "2 heures."
+   ],
+   "answer": 2,
+   "explanation": "« Durée de la traversée : 12 minutes. »",
+   "highlight": "Durée de la traversée : 12 minutes",
+   "vocab": [
+    [
+     "un traversier",
+     "au Québec, un bateau qui traverse un fleuve",
+     "in Quebec, a ferry"
+    ],
+    [
+     "la traversée",
+     "le voyage d’une rive à l’autre",
+     "the crossing"
+    ]
+   ],
+   "explanation_en": "« Durée de la traversée : 12 minutes » (“Crossing time: 12 minutes”)."
+  },
+  {
+   "level": "A2",
+   "type": "Note",
+   "title": "À la gardienne",
+   "text": "Bonsoir Léa,\nLes enfants ont déjà mangé. Ils peuvent jouer jusqu’à 20 h, puis c’est l’heure du bain et du lit. Emma a un peu de fièvre : ne la laisse pas sortir sur le balcon. Nous rentrons vers 23 h.\nMerci, Nathalie",
+   "prompt": "Pourquoi Emma ne doit-elle pas aller sur le balcon ?",
+   "options": [
+    "Parce qu’il fait nuit.",
+    "Parce que le balcon est en travaux.",
+    "Parce qu’elle est un peu malade.",
+    "Parce qu’elle n’a pas fini ses devoirs."
+   ],
+   "answer": 2,
+   "explanation": "« Emma a un peu de fièvre » : elle est un peu malade.",
+   "highlight": "Emma a un peu de fièvre",
+   "vocab": [
+    [
+     "la fièvre",
+     "une température du corps trop élevée",
+     "a fever"
+    ],
+    [
+     "une gardienne",
+     "au Québec, une personne qui garde les enfants",
+     "in Quebec, a babysitter"
+    ]
+   ],
+   "explanation_en": "« Emma a un peu de fièvre » (“Emma has a slight fever”): she is a little sick."
+  },
+  {
+   "level": "A2",
+   "type": "Affiche",
+   "title": "Vente de garage",
+   "text": "VENTE DE GARAGE\nSamedi et dimanche, 9 h à 16 h\nJouets, livres, vaisselle, petits meubles\nTout l’argent recueilli sera remis à l’école primaire du quartier pour acheter des livres.",
+   "prompt": "À quoi servira l’argent de la vente ?",
+   "options": [
+    "À acheter des livres pour l’école.",
+    "À réparer le garage.",
+    "À payer des vacances.",
+    "À aider une famille."
+   ],
+   "answer": 0,
+   "explanation": "L’argent sera remis à l’école « pour acheter des livres ».",
+   "highlight": "Tout l’argent recueilli sera remis à l’école primaire du quartier pour acheter des livres",
+   "vocab": [
+    [
+     "une vente de garage",
+     "une vente d’objets usagés devant sa maison",
+     "a garage sale"
+    ],
+    [
+     "recueillir",
+     "rassembler",
+     "to raise, to collect"
+    ]
+   ],
+   "explanation_en": "The money will go to the school « pour acheter des livres » (“to buy books”)."
+  },
+  {
+   "level": "A2",
+   "type": "Courriel",
+   "title": "Club de lecture",
+   "text": "Bonjour à toutes et à tous,\nNotre prochaine rencontre aura lieu le mercredi 5 mars à 19 h, au café Les Mots. Nous discuterons du roman « La Rivière ». Ceux qui ne l’ont pas terminé sont quand même les bienvenus !\nMartine",
+   "prompt": "Qui peut venir à la rencontre ?",
+   "options": [
+    "Seulement ceux qui ont fini le livre.",
+    "Seulement les nouveaux membres.",
+    "Tout le monde, même sans avoir fini le livre.",
+    "Seulement les auteurs."
+   ],
+   "answer": 2,
+   "explanation": "« Ceux qui ne l’ont pas terminé sont quand même les bienvenus ! »",
+   "highlight": "Ceux qui ne l’ont pas terminé sont quand même les bienvenus !",
+   "vocab": [
+    [
+     "être le bienvenu",
+     "être accueilli avec plaisir",
+     "to be welcome"
+    ]
+   ],
+   "explanation_en": "« Ceux qui ne l’ont pas terminé sont quand même les bienvenus ! » (“Those who haven’t finished it are still welcome!”)."
+  },
+  {
+   "level": "B1",
+   "type": "Article",
+   "title": "La cabane à sucre",
+   "text": "Chaque printemps, des milliers de familles québécoises se rendent à la cabane à sucre. On y mange des plats traditionnels et on goûte la tire d’érable sur la neige. Mais la saison dépend entièrement de la météo : il faut des nuits froides et des journées douces pour que la sève coule. Les hivers plus irréguliers inquiètent les producteurs.",
+   "prompt": "Qu’est-ce qui inquiète les producteurs ?",
+   "options": [
+    "Le manque de visiteurs.",
+    "Le prix du sucre.",
+    "Les variations du climat.",
+    "La concurrence étrangère."
+   ],
+   "answer": 2,
+   "explanation": "La saison dépend de la météo, et « les hivers plus irréguliers inquiètent les producteurs ».",
+   "highlight": "Les hivers plus irréguliers inquiètent les producteurs",
+   "vocab": [
+    [
+     "la sève",
+     "le liquide qui circule dans l’arbre",
+     "sap"
+    ],
+    [
+     "la tire d’érable",
+     "du sirop d’érable épaissi sur la neige",
+     "maple taffy on snow"
+    ]
+   ],
+   "explanation_en": "The season depends on the weather, and « les hivers plus irréguliers inquiètent les producteurs » (“more irregular winters worry producers”)."
+  },
+  {
+   "level": "B1",
+   "type": "Offre d’emploi",
+   "title": "Préposé aux bénéficiaires",
+   "text": "Résidence Les Jardins recherche des préposés aux bénéficiaires pour accompagner ses résidents âgés. Formation offerte et payée par l’employeur. Horaires flexibles, de jour, de soir ou de nuit. Qualités recherchées : patience, écoute et sens des responsabilités.",
+   "prompt": "Que propose l’employeur ?",
+   "options": [
+    "Un logement gratuit.",
+    "Un horaire de jour uniquement.",
+    "Une voiture de fonction.",
+    "Une formation rémunérée."
+   ],
+   "answer": 3,
+   "explanation": "L’annonce indique « Formation offerte et payée par l’employeur ».",
+   "highlight": "Formation offerte et payée par l’employeur",
+   "vocab": [
+    [
+     "un préposé aux bénéficiaires",
+     "une personne qui aide les malades ou les personnes âgées au quotidien",
+     "a personal support worker"
+    ],
+    [
+     "flexible",
+     "qui peut changer selon les besoins",
+     "flexible"
+    ]
+   ],
+   "explanation_en": "The ad says « Formation offerte et payée par l’employeur » (“Training provided and paid for by the employer”)."
+  },
+  {
+   "level": "B1",
+   "type": "Courriel",
+   "title": "Plainte au service client",
+   "text": "Madame, Monsieur,\nJ’ai acheté chez vous un aspirateur il y a deux mois. Il est déjà en panne. Lorsque je l’ai rapporté au magasin, on m’a répondu qu’il fallait l’envoyer au fabricant et attendre six semaines. Je trouve ce délai inacceptable pour un appareil encore sous garantie et je demande qu’il soit remplacé immédiatement.\nM. Haddad",
+   "prompt": "Que demande M. Haddad ?",
+   "options": [
+    "Le remplacement immédiat de l’aspirateur.",
+    "Le remboursement de l’appareil.",
+    "L’adresse du fabricant.",
+    "Une prolongation de la garantie."
+   ],
+   "answer": 0,
+   "explanation": "Il demande « qu’il soit remplacé immédiatement ».",
+   "highlight": "je demande qu’il soit remplacé immédiatement",
+   "vocab": [
+    [
+     "en panne",
+     "qui ne fonctionne plus",
+     "broken down"
+    ],
+    [
+     "sous garantie",
+     "encore couvert par la promesse de réparation du vendeur",
+     "under warranty"
+    ]
+   ],
+   "explanation_en": "He asks for the vacuum « qu’il soit remplacé immédiatement » (“to be replaced immediately”)."
+  },
+  {
+   "level": "B1",
+   "type": "Avis",
+   "title": "Fermeture d’une station de métro",
+   "text": "En raison de travaux de modernisation, la station Beaudry sera fermée du 3 au 28 février. Les trains ne s’y arrêteront pas. Une navette gratuite reliera les stations Berri-UQAM et Papineau toutes les 10 minutes. Prévoyez un temps de déplacement plus long.",
+   "prompt": "Que met-on en place pendant les travaux ?",
+   "options": [
+    "Un autobus gratuit entre deux stations.",
+    "Des trains supplémentaires.",
+    "Des billets à prix réduit.",
+    "Des vélos en libre-service."
+   ],
+   "answer": 0,
+   "explanation": "« Une navette gratuite reliera les stations Berri-UQAM et Papineau. »",
+   "highlight": "Une navette gratuite reliera les stations Berri-UQAM et Papineau toutes les 10 minutes",
+   "vocab": [
+    [
+     "une navette",
+     "un véhicule qui fait des allers-retours",
+     "a shuttle"
+    ],
+    [
+     "relier",
+     "faire le lien entre deux endroits",
+     "to connect"
+    ]
+   ],
+   "explanation_en": "« Une navette gratuite reliera les stations » (“A free shuttle will connect the stations”)."
+  },
+  {
+   "level": "B1",
+   "type": "Témoignage",
+   "title": "Bénévole à la banque alimentaire",
+   "text": "Je suis devenue bénévole après avoir perdu mon emploi. Je pensais aider les autres, mais finalement, c’est surtout moi que ça a aidée : j’ai retrouvé un rythme, des collègues et confiance en moi. Trois mois plus tard, j’ai même trouvé un nouveau travail grâce à une personne rencontrée là-bas.",
+   "prompt": "Qu’est-ce que le bénévolat a apporté à cette femme ?",
+   "options": [
+    "Un salaire régulier.",
+    "La confiance en elle et un nouvel emploi.",
+    "Un logement.",
+    "Une formation professionnelle."
+   ],
+   "answer": 1,
+   "explanation": "Elle a « retrouvé un rythme, des collègues et confiance en moi », puis un travail grâce à une rencontre.",
+   "highlight": "j’ai retrouvé un rythme, des collègues et confiance en moi",
+   "vocab": [
+    [
+     "un bénévole",
+     "une personne qui travaille sans être payée",
+     "a volunteer"
+    ]
+   ],
+   "explanation_en": "She « retrouvé un rythme, des collègues et confiance en moi » (“found a routine, colleagues and self-confidence”), then a job through someone she met."
+  },
+  {
+   "level": "B1",
+   "type": "Règlement",
+   "title": "Jardin communautaire",
+   "text": "Chaque membre reçoit une parcelle de 3 mètres sur 4. Les pesticides chimiques sont interdits. Chaque membre doit participer à deux corvées collectives par saison. Une parcelle laissée sans entretien pendant plus de trois semaines pourra être attribuée à une autre personne.",
+   "prompt": "Que se passe-t-il si un membre ne s’occupe pas de sa parcelle ?",
+   "options": [
+    "Il peut perdre sa parcelle.",
+    "Il doit payer une amende.",
+    "Il reçoit une parcelle plus petite.",
+    "Il doit faire plus de corvées."
+   ],
+   "answer": 0,
+   "explanation": "La parcelle « pourra être attribuée à une autre personne ».",
+   "highlight": "pourra être attribuée à une autre personne",
+   "vocab": [
+    [
+     "une parcelle",
+     "un petit morceau de terrain",
+     "a plot of land"
+    ],
+    [
+     "une corvée",
+     "un travail fait en groupe",
+     "a group chore"
+    ]
+   ],
+   "explanation_en": "The plot « pourra être attribuée à une autre personne » (“may be given to someone else”)."
+  },
+  {
+   "level": "B1",
+   "type": "Article",
+   "title": "Le patin sur le canal",
+   "text": "Depuis quelques années, la patinoire du canal Rideau, à Ottawa, ouvre de plus en plus tard et ferme de plus en plus tôt. La glace doit atteindre au moins 30 centimètres d’épaisseur pour être sécuritaire. Avec des hivers plus doux, cette condition est plus difficile à remplir.",
+   "prompt": "Pourquoi la saison de patinage est-elle plus courte ?",
+   "options": [
+    "Il y a moins de patineurs.",
+    "Le canal est en travaux.",
+    "Le patin coûte trop cher.",
+    "La glace n’est pas assez épaisse assez longtemps."
+   ],
+   "answer": 3,
+   "explanation": "La glace doit faire 30 cm ; « avec des hivers plus doux, cette condition est plus difficile à remplir ».",
+   "highlight": "Avec des hivers plus doux, cette condition est plus difficile à remplir",
+   "vocab": [
+    [
+     "l’épaisseur",
+     "la mesure de ce qui est épais",
+     "thickness"
+    ],
+    [
+     "sécuritaire",
+     "au Québec, sans danger",
+     "in Quebec, safe"
+    ]
+   ],
+   "explanation_en": "The ice must be 30 cm thick; « avec des hivers plus doux, cette condition est plus difficile à remplir » (“with milder winters, this is harder to achieve”)."
+  },
+  {
+   "level": "B1",
+   "type": "Courriel",
+   "title": "Changement de date",
+   "text": "Salut l’équipe,\nLa réunion de lancement du projet, prévue lundi, est déplacée à mercredi 10 h, car le client ne peut pas venir lundi. Merci de préparer vos questions à l’avance : nous n’aurons qu’une heure avec lui.\nKarim",
+   "prompt": "Pourquoi la réunion change-t-elle de jour ?",
+   "options": [
+    "Karim est en vacances.",
+    "Le client n’est pas disponible lundi.",
+    "La salle n’est pas libre.",
+    "Le projet est annulé."
+   ],
+   "answer": 1,
+   "explanation": "La réunion est déplacée « car le client ne peut pas venir lundi ».",
+   "highlight": "car le client ne peut pas venir lundi",
+   "vocab": [
+    [
+     "déplacer",
+     "changer de date ou de place",
+     "to move, to reschedule"
+    ],
+    [
+     "le lancement",
+     "le début d’un projet",
+     "the kick-off"
+    ]
+   ],
+   "explanation_en": "The meeting is moved « car le client ne peut pas venir lundi » (“because the client can’t come on Monday”)."
+  },
+  {
+   "level": "B1",
+   "type": "Brochure",
+   "title": "Vaccination contre la grippe",
+   "text": "La vaccination contre la grippe est gratuite pour les personnes de 60 ans et plus, les femmes enceintes et les personnes atteintes de maladies chroniques. Les autres adultes peuvent se faire vacciner en pharmacie moyennant des frais. Prenez rendez-vous en ligne dès octobre.",
+   "prompt": "Qui doit payer pour se faire vacciner ?",
+   "options": [
+    "Les personnes de 65 ans.",
+    "Un adulte en bonne santé de 30 ans.",
+    "Les femmes enceintes.",
+    "Les personnes atteintes de maladies chroniques."
+   ],
+   "answer": 1,
+   "explanation": "La vaccination est gratuite pour certains groupes ; « les autres adultes peuvent se faire vacciner en pharmacie moyennant des frais ».",
+   "highlight": "Les autres adultes peuvent se faire vacciner en pharmacie moyennant des frais",
+   "vocab": [
+    [
+     "moyennant",
+     "en échange de",
+     "in exchange for, for (a fee)"
+    ],
+    [
+     "chronique",
+     "qui dure longtemps",
+     "chronic"
+    ]
+   ],
+   "explanation_en": "The shot is free for some groups; « les autres adultes peuvent se faire vacciner en pharmacie moyennant des frais » (“other adults can get it at a pharmacy for a fee”)."
+  },
+  {
+   "level": "B2",
+   "type": "Article",
+   "title": "Les épiceries zéro déchet",
+   "text": "Les épiceries zéro déchet, où l’on apporte ses propres contenants, se sont multipliées. Pourtant, plusieurs ferment après quelques années. Les propriétaires évoquent moins un manque d’intérêt qu’un problème de temps : les clients adhèrent au principe, mais peinent à intégrer cette habitude dans un quotidien déjà chargé.",
+   "prompt": "Selon les propriétaires, pourquoi certaines épiceries ferment-elles ?",
+   "options": [
+    "Les clients ne croient pas au principe.",
+    "Les clients manquent de temps pour changer leurs habitudes.",
+    "Les produits sont de mauvaise qualité.",
+    "Les loyers ont beaucoup augmenté."
+   ],
+   "answer": 1,
+   "explanation": "Les clients « adhèrent au principe, mais peinent à intégrer cette habitude dans un quotidien déjà chargé ».",
+   "highlight": "les clients adhèrent au principe, mais peinent à intégrer cette habitude dans un quotidien déjà chargé",
+   "vocab": [
+    [
+     "adhérer à",
+     "être d’accord avec",
+     "to agree with"
+    ],
+    [
+     "un contenant",
+     "un objet qui contient, un pot",
+     "a container"
+    ]
+   ],
+   "explanation_en": "Customers « adhèrent au principe, mais peinent à intégrer cette habitude » (“agree with the idea but struggle to make it a habit”) in a busy daily life."
+  },
+  {
+   "level": "B2",
+   "type": "Éditorial",
+   "title": "Les stages non rémunérés",
+   "text": "Les stages non rémunérés sont souvent présentés comme une porte d’entrée vers l’emploi. Mais qui peut se permettre de travailler plusieurs mois sans salaire ? Essentiellement les jeunes dont la famille peut les soutenir. Sous couvert d’offrir une chance, ces stages favorisent ceux qui en ont le moins besoin.",
+   "prompt": "Quelle critique l’auteur formule-t-il ?",
+   "options": [
+    "Les stages sont trop courts.",
+    "Les stagiaires travaillent mal.",
+    "Les entreprises refusent les stagiaires.",
+    "Les stages avantagent les jeunes de familles aisées."
+   ],
+   "answer": 3,
+   "explanation": "Seuls les jeunes soutenus par leur famille peuvent travailler sans salaire : ces stages « favorisent ceux qui en ont le moins besoin ».",
+   "highlight": "ces stages favorisent ceux qui en ont le moins besoin",
+   "vocab": [
+    [
+     "sous couvert de",
+     "en prétendant faire quelque chose",
+     "under the guise of"
+    ],
+    [
+     "se permettre",
+     "avoir les moyens de",
+     "to afford"
+    ]
+   ],
+   "explanation_en": "Only young people supported by family can work unpaid: these internships « favorisent ceux qui en ont le moins besoin » (“favour those who need them least”)."
+  },
+  {
+   "level": "B2",
+   "type": "Article",
+   "title": "Les cours en ligne",
+   "text": "Les universités ont considérablement élargi leur offre de cours en ligne. Les étudiants apprécient la souplesse des horaires, en particulier ceux qui travaillent ou ont des enfants. Les professeurs observent toutefois un taux d’abandon plus élevé qu’en classe : sans le cadre d’un groupe, beaucoup peinent à rester motivés jusqu’au bout.",
+   "prompt": "Quel inconvénient des cours en ligne est mentionné ?",
+   "options": [
+    "Ils sont plus chers.",
+    "Plus d’étudiants les abandonnent.",
+    "Les horaires sont trop rigides.",
+    "Les professeurs sont moins qualifiés."
+   ],
+   "answer": 1,
+   "explanation": "Les professeurs observent « un taux d’abandon plus élevé qu’en classe ».",
+   "highlight": "Les professeurs observent toutefois un taux d’abandon plus élevé qu’en classe",
+   "vocab": [
+    [
+     "la souplesse",
+     "la flexibilité",
+     "flexibility"
+    ],
+    [
+     "le taux d’abandon",
+     "la part des personnes qui arrêtent",
+     "the dropout rate"
+    ]
+   ],
+   "explanation_en": "Teachers see « un taux d’abandon plus élevé qu’en classe » (“a higher dropout rate than in class”)."
+  },
+  {
+   "level": "B2",
+   "type": "Courriel professionnel",
+   "title": "Proposition de partenariat",
+   "text": "Madame Leblanc,\nNotre entreprise fabrique des emballages compostables pour la restauration. Nous avons remarqué l’engagement environnemental de votre chaîne de cafés et serions heureux de vous présenter nos produits. Nous vous proposons de tester gratuitement nos gobelets pendant un mois dans deux de vos établissements.",
+   "prompt": "Que propose l’entreprise à Mme Leblanc ?",
+   "options": [
+    "Un rabais sur une grosse commande.",
+    "Une visite de son usine.",
+    "Un essai gratuit de ses produits.",
+    "Un emploi dans l’entreprise."
+   ],
+   "answer": 2,
+   "explanation": "Elle propose « de tester gratuitement nos gobelets pendant un mois ».",
+   "highlight": "Nous vous proposons de tester gratuitement nos gobelets pendant un mois",
+   "vocab": [
+    [
+     "compostable",
+     "qui se transforme en compost, en terre",
+     "compostable"
+    ],
+    [
+     "un gobelet",
+     "un verre jetable",
+     "a disposable cup"
+    ]
+   ],
+   "explanation_en": "The company offers « de tester gratuitement nos gobelets pendant un mois » (“to try our cups for free for a month”)."
+  },
+  {
+   "level": "B2",
+   "type": "Chronique",
+   "title": "Vivre sans voiture",
+   "text": "Il y a cinq ans, nous avons vendu notre voiture. Contrairement à ce que nous craignions, la vie de famille ne s’est pas compliquée : nous marchons davantage, les enfants prennent le bus seuls et nous louons une auto pour les vacances. Le vrai changement a été ailleurs : nous avons cessé de chercher les magasins en périphérie pour fréquenter ceux du quartier.",
+   "prompt": "Selon l’auteur, quel a été le principal changement ?",
+   "options": [
+    "La famille fait ses achats dans le quartier.",
+    "La famille a déménagé.",
+    "Les enfants vont moins à l’école.",
+    "Les vacances ont été supprimées."
+   ],
+   "answer": 0,
+   "explanation": "« Le vrai changement » : ils ont cessé d’aller en périphérie « pour fréquenter ceux du quartier ».",
+   "highlight": "nous avons cessé de chercher les magasins en périphérie pour fréquenter ceux du quartier",
+   "vocab": [
+    [
+     "en périphérie",
+     "à l’extérieur du centre-ville",
+     "on the outskirts"
+    ],
+    [
+     "fréquenter",
+     "aller souvent dans un lieu",
+     "to go to regularly"
+    ]
+   ],
+   "explanation_en": "The real change: they stopped driving to the suburbs « pour fréquenter ceux du quartier » (“to shop in the neighbourhood”)."
+  },
+  {
+   "level": "B2",
+   "type": "Article",
+   "title": "La lecture chez les jeunes",
+   "text": "Contrairement aux idées reçues, les adolescents lisent toujours. Les ventes de bandes dessinées et de romans pour jeunes adultes progressent chaque année. Ce qui a changé, c’est la manière de choisir : les recommandations ne viennent plus des enseignants ou des libraires, mais de vidéos publiées par d’autres lecteurs sur les réseaux sociaux.",
+   "prompt": "Qu’est-ce qui a changé dans les habitudes de lecture des jeunes ?",
+   "options": [
+    "Ils lisent beaucoup moins qu’avant.",
+    "Ils choisissent leurs livres grâce aux réseaux sociaux.",
+    "Ils ne lisent plus de bandes dessinées.",
+    "Ils achètent leurs livres à l’école."
+   ],
+   "answer": 1,
+   "explanation": "Les recommandations viennent désormais « de vidéos publiées par d’autres lecteurs sur les réseaux sociaux ».",
+   "highlight": "mais de vidéos publiées par d’autres lecteurs sur les réseaux sociaux",
+   "vocab": [
+    [
+     "une idée reçue",
+     "une opinion répandue mais souvent fausse",
+     "a common misconception"
+    ],
+    [
+     "un libraire",
+     "une personne qui vend des livres",
+     "a bookseller"
+    ]
+   ],
+   "explanation_en": "Recommendations now come « de vidéos publiées par d’autres lecteurs sur les réseaux sociaux » (“from videos posted by other readers on social media”)."
+  },
+  {
+   "level": "B2",
+   "type": "Lettre ouverte",
+   "title": "Pour des rues plus sûres",
+   "text": "Madame la mairesse,\nDevant l’école Sainte-Anne, les voitures roulent souvent à plus de 50 km/h. Les parents ont demandé à plusieurs reprises l’installation de dos-d’âne, sans réponse. Nous ne voulons pas attendre qu’un accident grave se produise pour que la Ville agisse.\nLes parents de l’école Sainte-Anne",
+   "prompt": "Quel est le ton de cette lettre ?",
+   "options": [
+    "Reconnaissant.",
+    "Humoristique.",
+    "Inquiet et insistant.",
+    "Indifférent."
+   ],
+   "answer": 2,
+   "explanation": "Les parents rappellent leurs demandes répétées et refusent d’« attendre qu’un accident grave se produise » : le ton est inquiet et insistant.",
+   "highlight": "Nous ne voulons pas attendre qu’un accident grave se produise pour que la Ville agisse",
+   "vocab": [
+    [
+     "un dos-d’âne",
+     "une bosse sur la route pour ralentir les voitures",
+     "a speed bump"
+    ],
+    [
+     "à plusieurs reprises",
+     "plusieurs fois",
+     "several times"
+    ]
+   ],
+   "explanation_en": "The parents recall repeated requests and refuse to « attendre qu’un accident grave se produise » (“wait for a serious accident”): the tone is worried and insistent."
+  },
+  {
+   "level": "B2",
+   "type": "Article scientifique",
+   "title": "Les bienfaits de la marche",
+   "text": "Marcher trente minutes par jour réduirait de près d’un tiers le risque de maladies cardiaques, selon une vaste étude. Les chercheurs soulignent qu’il n’est pas nécessaire de marcher vite ni d’un seul coup : trois promenades de dix minutes ont des effets comparables. L’essentiel est la régularité.",
+   "prompt": "Selon les chercheurs, qu’est-ce qui compte le plus ?",
+   "options": [
+    "Marcher rapidement.",
+    "Marcher longtemps d’un seul coup.",
+    "Marcher en montagne.",
+    "Marcher régulièrement."
+   ],
+   "answer": 3,
+   "explanation": "« L’essentiel est la régularité. »",
+   "highlight": "L’essentiel est la régularité",
+   "vocab": [
+    [
+     "un tiers",
+     "une partie sur trois",
+     "a third"
+    ],
+    [
+     "d’un seul coup",
+     "en une seule fois",
+     "all at once"
+    ]
+   ],
+   "explanation_en": "« L’essentiel est la régularité » (“What matters most is consistency”)."
+  },
+  {
+   "level": "B2",
+   "type": "Article",
+   "title": "Les petites salles de spectacle",
+   "text": "Les petites salles de spectacle traversent une période difficile. Les coûts d’exploitation ont augmenté, et le public, habitué aux contenus en ligne, sort moins. Pourtant, ces lieux restent essentiels : c’est là que la plupart des artistes connus aujourd’hui ont fait leurs débuts devant quelques dizaines de spectateurs.",
+   "prompt": "Pourquoi les petites salles sont-elles importantes selon l’article ?",
+   "options": [
+    "Elles sont moins chères que le cinéma.",
+    "Elles permettent aux artistes de commencer leur carrière.",
+    "Elles attirent beaucoup de touristes.",
+    "Elles diffusent des spectacles en ligne."
+   ],
+   "answer": 1,
+   "explanation": "« C’est là que la plupart des artistes connus aujourd’hui ont fait leurs débuts. »",
+   "highlight": "c’est là que la plupart des artistes connus aujourd’hui ont fait leurs débuts",
+   "vocab": [
+    [
+     "les coûts d’exploitation",
+     "l’argent nécessaire pour faire fonctionner un lieu",
+     "operating costs"
+    ],
+    [
+     "faire ses débuts",
+     "commencer sa carrière",
+     "to start out"
+    ]
+   ],
+   "explanation_en": "« C’est là que la plupart des artistes connus aujourd’hui ont fait leurs débuts » (“That’s where most of today’s famous artists started out”)."
+  },
+  {
+   "level": "B2",
+   "type": "Article",
+   "title": "Le travail des enfants dans la mode",
+   "text": "Plusieurs marques de vêtements affirment contrôler toute leur chaîne de production. Une enquête récente montre cependant que les vérifications s’arrêtent souvent aux usines principales : les ateliers sous-traitants, où les conditions de travail sont les plus difficiles, échappent largement à toute surveillance.",
+   "prompt": "Que révèle l’enquête ?",
+   "options": [
+    "Les marques contrôlent parfaitement leur production.",
+    "Les ateliers sous-traitants sont peu surveillés.",
+    "Les usines principales ont fermé.",
+    "Les vêtements sont fabriqués localement."
+   ],
+   "answer": 1,
+   "explanation": "Les ateliers sous-traitants « échappent largement à toute surveillance ».",
+   "highlight": "les ateliers sous-traitants, où les conditions de travail sont les plus difficiles, échappent largement à toute surveillance",
+   "vocab": [
+    [
+     "un sous-traitant",
+     "une entreprise qui travaille pour une autre",
+     "a subcontractor"
+    ],
+    [
+     "échapper à",
+     "ne pas être touché par",
+     "to escape"
+    ]
+   ],
+   "explanation_en": "Subcontracted workshops « échappent largement à toute surveillance » (“largely escape any oversight”)."
+  },
+  {
+   "level": "C1",
+   "type": "Essai",
+   "title": "Le temps libre",
+   "text": "Nous n’avons jamais eu autant de temps libre, et pourtant nous nous plaignons d’en manquer. C’est que ce temps, nous l’avons rempli d’obligations déguisées en loisirs : activités programmées, objectifs sportifs, séries à « rattraper ». Le loisir, devenu une liste de tâches, a perdu ce qui le définissait : la liberté de ne rien prévoir.",
+   "prompt": "Selon l’auteur, pourquoi avons-nous l’impression de manquer de temps ?",
+   "options": [
+    "Parce que nous travaillons plus qu’avant.",
+    "Parce que les transports sont plus longs.",
+    "Parce que nous dormons trop.",
+    "Parce que nos loisirs sont devenus des obligations."
+   ],
+   "answer": 3,
+   "explanation": "Nous avons rempli notre temps « d’obligations déguisées en loisirs » ; le loisir est devenu « une liste de tâches ».",
+   "highlight": "nous l’avons rempli d’obligations déguisées en loisirs",
+   "vocab": [
+    [
+     "déguisé en",
+     "qui a l’apparence de",
+     "disguised as"
+    ],
+    [
+     "rattraper",
+     "regagner le retard",
+     "to catch up on"
+    ]
+   ],
+   "explanation_en": "We filled our time « d’obligations déguisées en loisirs » (“with obligations disguised as leisure”); leisure became « une liste de tâches » (“a to-do list”)."
+  },
+  {
+   "level": "C1",
+   "type": "Article",
+   "title": "La gentrification",
+   "text": "La rénovation des anciens quartiers ouvriers est souvent saluée comme une renaissance : nouveaux commerces, rues plus sûres, façades restaurées. Mais pour les habitants de longue date, ce renouveau a un prix. L’augmentation des loyers les pousse peu à peu vers la périphérie, si bien que ceux qui ont fait vivre le quartier ne profitent pas de sa transformation.",
+   "prompt": "Quel paradoxe l’article met-il en évidence ?",
+   "options": [
+    "Les anciens habitants sont exclus des bénéfices de la rénovation.",
+    "Les quartiers rénovés deviennent plus dangereux.",
+    "Les nouveaux commerces ferment rapidement.",
+    "Les loyers baissent après la rénovation."
+   ],
+   "answer": 0,
+   "explanation": "« Ceux qui ont fait vivre le quartier ne profitent pas de sa transformation. »",
+   "highlight": "ceux qui ont fait vivre le quartier ne profitent pas de sa transformation",
+   "vocab": [
+    [
+     "saluer",
+     "accueillir favorablement",
+     "to welcome, to praise"
+    ],
+    [
+     "de longue date",
+     "depuis longtemps",
+     "long-standing"
+    ]
+   ],
+   "explanation_en": "« Ceux qui ont fait vivre le quartier ne profitent pas de sa transformation » (“Those who brought the area to life don’t benefit from its transformation”)."
+  },
+  {
+   "level": "C1",
+   "type": "Critique",
+   "title": "Une pièce de théâtre",
+   "text": "La mise en scène de cette nouvelle adaptation impressionne par son ambition : décors mobiles, projections vidéo, musique jouée en direct. Mais à force d’effets, le spectacle finit par étouffer le texte lui-même. On sort ébloui, certes, mais sans avoir vraiment entendu ce que les personnages avaient à dire.",
+   "prompt": "Que reproche le critique à la mise en scène ?",
+   "options": [
+    "Elle manque d’ambition.",
+    "Les acteurs jouent mal.",
+    "Les effets visuels écrasent le texte.",
+    "La musique est trop discrète."
+   ],
+   "answer": 2,
+   "explanation": "« À force d’effets, le spectacle finit par étouffer le texte lui-même. »",
+   "highlight": "à force d’effets, le spectacle finit par étouffer le texte lui-même",
+   "vocab": [
+    [
+     "étouffer",
+     "empêcher de s’exprimer",
+     "to smother"
+    ],
+    [
+     "ébloui",
+     "très impressionné",
+     "dazzled"
+    ]
+   ],
+   "explanation_en": "« À force d’effets, le spectacle finit par étouffer le texte lui-même » (“With so many effects, the show ends up smothering the text”)."
+  },
+  {
+   "level": "C1",
+   "type": "Article",
+   "title": "Les algorithmes de recommandation",
+   "text": "Les algorithmes de recommandation nous proposent des contenus qui ressemblent à ceux que nous avons déjà aimés. Le service est pratique, mais il a une conséquence moins visible : en nous confortant dans nos goûts et nos opinions, il réduit les occasions de rencontrer l’inattendu, ce qui nous dérange ou nous fait changer d’avis.",
+   "prompt": "Quel effet des algorithmes l’auteur critique-t-il ?",
+   "options": [
+    "Ils proposent des contenus de mauvaise qualité.",
+    "Ils coûtent trop cher aux utilisateurs.",
+    "Ils changent sans cesse nos opinions.",
+    "Ils nous enferment dans ce que nous connaissons déjà."
+   ],
+   "answer": 3,
+   "explanation": "En nous confortant dans nos goûts, ils « réduisent les occasions de rencontrer l’inattendu ».",
+   "highlight": "il réduit les occasions de rencontrer l’inattendu",
+   "vocab": [
+    [
+     "conforter",
+     "renforcer, rassurer",
+     "to reinforce, to comfort"
+    ],
+    [
+     "l’inattendu",
+     "ce qu’on n’attendait pas",
+     "the unexpected"
+    ]
+   ],
+   "explanation_en": "By reinforcing our tastes, they « réduisent les occasions de rencontrer l’inattendu » (“reduce chances to encounter the unexpected”)."
+  },
+  {
+   "level": "C1",
+   "type": "Tribune",
+   "title": "La médecine et le temps",
+   "text": "On attend du médecin qu’il soit efficace, et l’on mesure son efficacité au nombre de patients reçus. Or une consultation de dix minutes laisse rarement le temps d’écouter ce que le patient ne dit pas d’emblée. Ce n’est pas le savoir médical qui fait défaut, mais le temps de l’attention, sans lequel ce savoir s’applique à l’aveugle.",
+   "prompt": "Selon l’auteur, que manque-t-il le plus à la médecine actuelle ?",
+   "options": [
+    "Le temps nécessaire pour écouter les patients.",
+    "Des connaissances scientifiques.",
+    "Des équipements modernes.",
+    "Des médecins spécialistes."
+   ],
+   "answer": 0,
+   "explanation": "« Ce n’est pas le savoir médical qui fait défaut, mais le temps de l’attention. »",
+   "highlight": "Ce n’est pas le savoir médical qui fait défaut, mais le temps de l’attention",
+   "vocab": [
+    [
+     "d’emblée",
+     "tout de suite",
+     "right away"
+    ],
+    [
+     "faire défaut",
+     "manquer",
+     "to be lacking"
+    ]
+   ],
+   "explanation_en": "« Ce n’est pas le savoir médical qui fait défaut, mais le temps de l’attention » (“It’s not medical knowledge that’s missing, but time to pay attention”)."
+  },
+  {
+   "level": "C1",
+   "type": "Article",
+   "title": "Le tourisme de masse",
+   "text": "Venise, Barcelone, Dubrovnik : plusieurs villes limitent désormais l’accès des touristes. Les habitants dénoncent des centres historiques transformés en décors, où les boulangeries cèdent la place aux boutiques de souvenirs. Les mesures adoptées restent cependant timides, tant l’économie locale dépend de ces mêmes visiteurs qu’on voudrait moins nombreux.",
+   "prompt": "Pourquoi les mesures contre le tourisme restent-elles limitées ?",
+   "options": [
+    "L’économie locale dépend du tourisme.",
+    "Les touristes protestent.",
+    "Les habitants aiment les touristes.",
+    "Les lois l’interdisent."
+   ],
+   "answer": 0,
+   "explanation": "Les mesures sont timides « tant l’économie locale dépend de ces mêmes visiteurs ».",
+   "highlight": "tant l’économie locale dépend de ces mêmes visiteurs qu’on voudrait moins nombreux",
+   "vocab": [
+    [
+     "céder la place à",
+     "être remplacé par",
+     "to give way to"
+    ],
+    [
+     "timide",
+     "ici, peu ambitieux",
+     "here, unambitious"
+    ]
+   ],
+   "explanation_en": "The measures are timid « tant l’économie locale dépend de ces mêmes visiteurs » (“because the local economy depends on those same visitors”)."
+  },
+  {
+   "level": "C2",
+   "type": "Extrait littéraire",
+   "title": "La maison vendue",
+   "text": "Le notaire parlait de mètres carrés, de servitudes, de délais. Lui n’entendait que le grincement de la troisième marche, celle qu’on enjambait enfant pour ne pas réveiller les parents. On lui demandait de signer pour une surface ; il savait qu’il cédait une mémoire, et qu’aucun acte ne mentionnerait la marche.",
+   "prompt": "Que ressent le personnage au moment de la vente ?",
+   "options": [
+    "Il est pressé d’en finir avec les formalités.",
+    "Il conteste le prix proposé.",
+    "Il est attaché aux souvenirs liés à la maison.",
+    "Il ne comprend pas les termes du notaire."
+   ],
+   "answer": 2,
+   "explanation": "Pendant que le notaire parle de chiffres, il pense à la marche de son enfance : « il savait qu’il cédait une mémoire ».",
+   "highlight": "il savait qu’il cédait une mémoire",
+   "vocab": [
+    [
+     "une servitude",
+     "un droit juridique sur un terrain",
+     "an easement (legal right on land)"
+    ],
+    [
+     "enjamber",
+     "passer par-dessus",
+     "to step over"
+    ]
+   ],
+   "explanation_en": "While the notary talks numbers, he thinks of the stair from his childhood: « il savait qu’il cédait une mémoire » (“he knew he was giving up a memory”)."
+  },
+  {
+   "level": "C2",
+   "type": "Essai",
+   "title": "La politesse",
+   "text": "On tient volontiers la politesse pour une hypocrisie : des formules vides, des sourires de façade. C’est méconnaître sa fonction. La politesse ne prétend pas exprimer nos sentiments ; elle crée un espace où des inconnus peuvent coexister sans s’affronter. Elle est moins un mensonge qu’une convention qui rend la vie commune possible.",
+   "prompt": "Quelle thèse l’auteur soutient-il ?",
+   "options": [
+    "La politesse est une forme d’hypocrisie.",
+    "La politesse permet aux gens de vivre ensemble sans conflit.",
+    "La politesse doit exprimer des sentiments sincères.",
+    "La politesse disparaît de la société."
+   ],
+   "answer": 1,
+   "explanation": "La politesse « crée un espace où des inconnus peuvent coexister sans s’affronter » : c’est une convention qui rend la vie commune possible.",
+   "highlight": "elle crée un espace où des inconnus peuvent coexister sans s’affronter",
+   "vocab": [
+    [
+     "de façade",
+     "qui n’est qu’une apparence",
+     "for show, superficial"
+    ],
+    [
+     "une convention",
+     "une règle acceptée par tous",
+     "a convention, a shared rule"
+    ]
+   ],
+   "explanation_en": "Politeness « crée un espace où des inconnus peuvent coexister sans s’affronter » (“creates a space where strangers can coexist without clashing”)."
+  },
+  {
+   "level": "C2",
+   "type": "Chronique",
+   "title": "La nostalgie",
+   "text": "Chaque génération proclame que « c’était mieux avant », et chaque génération se trompe à sa manière. La nostalgie ne regrette pas tant une époque qu’un âge : celui où l’on découvrait le monde, où tout semblait neuf. Ce que nous pleurons, ce n’est pas le passé, c’est la personne que nous étions lorsque nous le vivions.",
+   "prompt": "Selon l’auteur, que regrette-t-on vraiment avec la nostalgie ?",
+   "options": [
+    "La qualité de vie d’autrefois.",
+    "Les objets anciens.",
+    "Les valeurs traditionnelles.",
+    "Sa propre jeunesse et son regard neuf sur le monde."
+   ],
+   "answer": 3,
+   "explanation": "« Ce que nous pleurons, ce n’est pas le passé, c’est la personne que nous étions. »",
+   "highlight": "Ce que nous pleurons, ce n’est pas le passé, c’est la personne que nous étions lorsque nous le vivions",
+   "vocab": [
+    [
+     "proclamer",
+     "affirmer publiquement",
+     "to proclaim"
+    ],
+    [
+     "pleurer",
+     "ici, regretter",
+     "here, to mourn, to miss"
+    ]
+   ],
+   "explanation_en": "« Ce que nous pleurons, ce n’est pas le passé, c’est la personne que nous étions » (“What we mourn isn’t the past, it’s the person we were”)."
+  },
+  {
+   "level": "C2",
+   "type": "Article d’opinion",
+   "title": "L’expertise et le doute",
+   "text": "On confond trop souvent l’expert avec celui qui ne doute pas. C’est l’inverse : la véritable expertise se reconnaît à la précision avec laquelle elle sait délimiter ce qu’elle ignore. Le charlatan, lui, a réponse à tout. Se méfier de quiconque n’avoue jamais d’incertitude est peut-être la première règle d’un esprit critique.",
+   "prompt": "Pour l’auteur, à quoi reconnaît-on un véritable expert ?",
+   "options": [
+    "Il sait reconnaître les limites de ses connaissances.",
+    "Il a toujours une réponse.",
+    "Il parle avec beaucoup d’assurance.",
+    "Il évite les questions difficiles."
+   ],
+   "answer": 0,
+   "explanation": "La véritable expertise « sait délimiter ce qu’elle ignore » ; c’est le charlatan qui « a réponse à tout ».",
+   "highlight": "la véritable expertise se reconnaît à la précision avec laquelle elle sait délimiter ce qu’elle ignore",
+   "vocab": [
+    [
+     "délimiter",
+     "fixer les limites",
+     "to define the limits of"
+    ],
+    [
+     "un charlatan",
+     "une personne qui trompe en prétendant savoir",
+     "a fraud, a quack"
+    ]
+   ],
+   "explanation_en": "True expertise « sait délimiter ce qu’elle ignore » (“knows the limits of what it doesn’t know”); the charlatan « a réponse à tout » (“has an answer for everything”)."
+  }
+ ]
+}

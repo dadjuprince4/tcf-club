@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script>try{var t=localStorage.getItem("tcfclub.theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Connexion · TCF Club</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#174A7E">
+<script src="js/loader.js"></script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#174A7E">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/level-test.css">
+<link rel="stylesheet" href="css/connexion.css">
+<link rel="stylesheet" href="css/dark.css">
+<script>try{var l=localStorage.getItem("tcfclub.lang")||((navigator.language||"fr").toLowerCase().indexOf("fr")===0?"fr":"en");if(l==="en")document.documentElement.className+=" i18n-wait";}catch(e){}</script>
+<style>.i18n-wait body{visibility:hidden}</style>
+<script type="module" src="js/i18n.js"></script>
+<script type="module" src="js/theme.js"></script>
+</head>
+<body class="lt-body cx-body">
+<div class="cx-shell">
+<div class="cx-left">
+<a class="skip-link" href="#cx">Aller au formulaire</a>
+<header class="lt-top">
+  <a class="brand" href="index.html" aria-label="TCF Club : accueil"><img class="brand__logo" src="assets/brand/tcf-club-horizontal-compact.svg" alt="TCF Club" width="152" height="34"><img class="brand__sym" src="assets/brand/tcf-club-symbole.svg" alt="" aria-hidden="true" width="40" height="34"></a>
+  <ol class="lt-steps" id="lt-steps" aria-label="Étapes"></ol>
+  <a class="lt-quit" href="index.html">Accueil</a>
+</header>
+<main class="lt-main" id="cx" tabindex="-1">
+  <noscript><section class="lt-card"><h1>Connexion</h1><p>La connexion a besoin de JavaScript.</p></section></noscript>
+</main>
+</div>
+<aside class="cx-side" aria-label="Pourquoi TCF Club">
+  <svg class="cx-side__mark" viewBox="0 0 220 185" aria-hidden="true"><path d="M52 18H163C181 18 195 32 195 50V108C195 126 181 140 163 140H100L57 169V140H52C34 140 20 126 20 108V50C20 32 34 18 52 18Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/></svg>
+  <div class="cx-side__in">
+    <span class="cx-side__eyebrow"><i></i>Préparation TCF Canada</span>
+    <h2 class="cx-side__title">Votre français, <em>prêt pour le Canada.</em></h2>
+    <div class="cx-chat" id="cx-chat" aria-hidden="true"></div>
+    <ul class="cx-skills">
+      <li><span class="cx-skill__ic">🎧</span>Compréhension orale</li>
+      <li><span class="cx-skill__ic">📖</span>Compréhension écrite</li>
+      <li><span class="cx-skill__ic">✍️</span>Expression écrite</li>
+      <li><span class="cx-skill__ic">🎙️</span>Expression orale</li>
+    </ul>
+    <ul class="cx-trust">
+      <li>Gratuit pour commencer, sans carte bancaire</li>
+      <li>Préparé par un examinateur formé TCF et TEF</li>
+      <li>Connexion sécurisée, sans mot de passe</li>
+    </ul>
+  </div>
+</aside>
+</div>
+<script src="js/cx-side.js" defer></script>
+<script type="module" src="js/app/connexion.js"></script>
+</body>
+</html>

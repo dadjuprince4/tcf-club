@@ -1,0 +1,1126 @@
+{
+ "id": "ce-2",
+ "skill": "ce",
+ "n": 2,
+ "title": "Compréhension écrite · Série 2",
+ "minutes": 60,
+ "source": "Textes et questions rédigés par TCF Club sur le modèle de l’épreuve : à valider par l’équipe pédagogique.",
+ "questions": [
+  {
+   "level": "A1",
+   "type": "Panneau",
+   "title": "Parc du Mont-Royal",
+   "text": "Les chiens doivent être tenus en laisse.\nMerci de ramasser les déchets.\nLe parc ferme à 23 h.",
+   "prompt": "Que doivent faire les propriétaires de chiens ?",
+   "options": [
+    "Laisser le chien libre.",
+    "Tenir le chien en laisse.",
+    "Laisser le chien à l’entrée.",
+    "Payer un ticket."
+   ],
+   "answer": 1,
+   "explanation": "Le panneau dit : « Les chiens doivent être tenus en laisse ».",
+   "highlight": "Les chiens doivent être tenus en laisse",
+   "vocab": [
+    [
+     "une laisse",
+     "la corde ou la sangle pour promener un chien",
+     "a leash"
+    ]
+   ],
+   "explanation_en": "The sign says « Les chiens doivent être tenus en laisse » (“Dogs must be kept on a leash”)."
+  },
+  {
+   "level": "A1",
+   "type": "Texto",
+   "title": "Message d’Ahmed",
+   "text": "Salut ! Le film commence à 20 h au cinéma Beaubien. On se retrouve devant l’entrée à 19 h 45 ? J’ai déjà acheté les billets.",
+   "prompt": "Où Ahmed donne-t-il rendez-vous ?",
+   "options": [
+    "Au restaurant.",
+    "À la gare.",
+    "Devant le cinéma.",
+    "Chez lui."
+   ],
+   "answer": 2,
+   "explanation": "Ahmed propose de se retrouver « devant l’entrée » du cinéma.",
+   "highlight": "On se retrouve devant l’entrée à 19 h 45 ?",
+   "vocab": [
+    [
+     "se retrouver",
+     "se rencontrer à un endroit",
+     "to meet up"
+    ]
+   ],
+   "explanation_en": "Ahmed suggests meeting « devant l’entrée » (“in front of the entrance”) of the cinema."
+  },
+  {
+   "level": "A1",
+   "type": "Étiquette",
+   "title": "Jus d’orange",
+   "text": "Jus d’orange 100 % pur\n1 litre\nÀ conserver au réfrigérateur après ouverture.\nÀ boire dans les 5 jours.",
+   "prompt": "Après l’ouverture, où faut-il mettre la bouteille ?",
+   "options": [
+    "Au réfrigérateur.",
+    "Au soleil.",
+    "Dans le placard.",
+    "Au congélateur."
+   ],
+   "answer": 0,
+   "explanation": "L’étiquette dit « À conserver au réfrigérateur après ouverture ».",
+   "highlight": "À conserver au réfrigérateur après ouverture",
+   "vocab": [
+    [
+     "conserver",
+     "garder",
+     "to keep, to store"
+    ],
+    [
+     "l’ouverture",
+     "le moment où on ouvre",
+     "opening"
+    ]
+   ],
+   "explanation_en": "The label says « À conserver au réfrigérateur après ouverture » (“Keep refrigerated after opening”)."
+  },
+  {
+   "level": "A1",
+   "type": "Affiche",
+   "title": "Cours de français",
+   "text": "COURS DE FRANÇAIS GRATUITS\npour adultes\nTous les mardis et jeudis, de 18 h à 20 h\nCentre communautaire Saint-Michel\nInscription sur place",
+   "prompt": "Quand ont lieu les cours ?",
+   "options": [
+    "Le lundi et le mercredi.",
+    "Le week-end.",
+    "Tous les jours.",
+    "Le mardi et le jeudi."
+   ],
+   "answer": 3,
+   "explanation": "Les cours ont lieu « tous les mardis et jeudis ».",
+   "highlight": "Tous les mardis et jeudis, de 18 h à 20 h",
+   "vocab": [
+    [
+     "gratuit",
+     "qui ne coûte rien",
+     "free of charge"
+    ],
+    [
+     "sur place",
+     "directement à cet endroit",
+     "on site"
+    ]
+   ],
+   "explanation_en": "Classes take place « tous les mardis et jeudis » (“every Tuesday and Thursday”)."
+  },
+  {
+   "level": "A2",
+   "type": "Courriel",
+   "title": "Rendez-vous chez le dentiste",
+   "text": "Bonjour Madame Nguyen,\nNous vous rappelons votre rendez-vous chez le Dr Paquette le lundi 3 février à 14 h 30. Merci d’arriver 10 minutes à l’avance et d’apporter votre carte d’assurance maladie. Pour annuler, appelez-nous au moins 24 heures avant.\nClinique dentaire du Plateau",
+   "prompt": "Qu’est-ce que Mme Nguyen doit apporter ?",
+   "options": [
+    "Une radiographie.",
+    "Une lettre de son médecin.",
+    "De l’argent liquide.",
+    "Sa carte d’assurance maladie."
+   ],
+   "answer": 3,
+   "explanation": "La clinique demande « d’apporter votre carte d’assurance maladie ».",
+   "highlight": "d’apporter votre carte d’assurance maladie",
+   "vocab": [
+    [
+     "rappeler",
+     "faire penser à quelque chose",
+     "to remind"
+    ],
+    [
+     "à l’avance",
+     "avant l’heure prévue",
+     "in advance, early"
+    ]
+   ],
+   "explanation_en": "The clinic asks her « d’apporter votre carte d’assurance maladie » (“to bring your health insurance card”)."
+  },
+  {
+   "level": "A2",
+   "type": "Petite annonce",
+   "title": "Cherche colocataire",
+   "text": "Étudiante en droit cherche colocataire pour grand 5 ½ près de l’université. Chambre meublée, 650 $ par mois, internet inclus. Non-fumeur seulement. Disponible dès le 1er septembre. Écrire à camille.r@courriel.ca",
+   "prompt": "Quelle personne ne peut pas répondre à cette annonce ?",
+   "options": [
+    "Une personne qui travaille.",
+    "Un étudiant étranger.",
+    "Une personne qui fume.",
+    "Une personne sans meubles."
+   ],
+   "answer": 2,
+   "explanation": "L’annonce précise « Non-fumeur seulement ».",
+   "highlight": "Non-fumeur seulement",
+   "vocab": [
+    [
+     "un colocataire",
+     "une personne avec qui on partage un logement",
+     "a roommate"
+    ],
+    [
+     "meublé",
+     "avec des meubles",
+     "furnished"
+    ]
+   ],
+   "explanation_en": "The ad says « Non-fumeur seulement » (“Non-smokers only”)."
+  },
+  {
+   "level": "A2",
+   "type": "Programme",
+   "title": "Fête de quartier",
+   "text": "Fête de quartier — samedi 7 juin\n10 h : marché des producteurs\n12 h : pique-nique géant dans le parc\n15 h : spectacle pour enfants\n20 h : concert en plein air\nEn cas de pluie, les activités ont lieu au gymnase de l’école.",
+   "prompt": "Que se passe-t-il s’il pleut ?",
+   "options": [
+    "La fête est annulée.",
+    "La fête est remise au dimanche.",
+    "Les activités se déroulent dans le gymnase.",
+    "Seul le concert est maintenu."
+   ],
+   "answer": 2,
+   "explanation": "« En cas de pluie, les activités ont lieu au gymnase de l’école. »",
+   "highlight": "En cas de pluie, les activités ont lieu au gymnase de l’école",
+   "vocab": [
+    [
+     "en plein air",
+     "dehors",
+     "outdoors"
+    ],
+    [
+     "en cas de",
+     "si",
+     "in case of, if"
+    ]
+   ],
+   "explanation_en": "« En cas de pluie, les activités ont lieu au gymnase de l’école » (“If it rains, activities take place in the school gym”)."
+  },
+  {
+   "level": "A2",
+   "type": "Note",
+   "title": "Au voisin",
+   "text": "Bonjour,\nNous partons en vacances du 10 au 24 juillet. Pourriez-vous arroser nos plantes deux fois par semaine ? La clé est chez la concierge. Merci beaucoup !\nFamille Rossi, appartement 4",
+   "prompt": "Que demande la famille Rossi au voisin ?",
+   "options": [
+    "De garder leur chat.",
+    "D’arroser les plantes.",
+    "De prendre le courrier.",
+    "De fermer les fenêtres."
+   ],
+   "answer": 1,
+   "explanation": "La famille demande : « Pourriez-vous arroser nos plantes deux fois par semaine ? ».",
+   "highlight": "Pourriez-vous arroser nos plantes deux fois par semaine ?",
+   "vocab": [
+    [
+     "arroser",
+     "donner de l’eau aux plantes",
+     "to water"
+    ],
+    [
+     "la concierge",
+     "la personne qui s’occupe de l’immeuble",
+     "the building manager"
+    ]
+   ],
+   "explanation_en": "The family asks: « Pourriez-vous arroser nos plantes deux fois par semaine ? » (“Could you water our plants twice a week?”)."
+  },
+  {
+   "level": "A2",
+   "type": "Publicité",
+   "title": "Salle de sport FormePlus",
+   "text": "FormePlus : ouvert 24 h sur 24, 7 jours sur 7 !\nCe mois-ci seulement : pas de frais d’inscription et le premier mois à moitié prix. Cours de groupe inclus. Venez avec un ami et gagnez un mois gratuit.",
+   "prompt": "Que gagne-t-on si on vient avec un ami ?",
+   "options": [
+    "Un mois gratuit.",
+    "Un cours privé.",
+    "Un t-shirt.",
+    "Une boisson."
+   ],
+   "answer": 0,
+   "explanation": "« Venez avec un ami et gagnez un mois gratuit. »",
+   "highlight": "Venez avec un ami et gagnez un mois gratuit",
+   "vocab": [
+    [
+     "les frais d’inscription",
+     "l’argent à payer pour s’inscrire",
+     "registration fees"
+    ],
+    [
+     "à moitié prix",
+     "50 % moins cher",
+     "half price"
+    ]
+   ],
+   "explanation_en": "« Venez avec un ami et gagnez un mois gratuit » (“Come with a friend and get a free month”)."
+  },
+  {
+   "level": "A2",
+   "type": "Courriel",
+   "title": "Changement de professeur",
+   "text": "Chers parents,\nÀ partir du lundi 12, Mme Gagnon, l’enseignante de 3e année, sera en congé de maternité. Elle sera remplacée par M. Fortin jusqu’à la fin de l’année scolaire. Les horaires et le programme ne changent pas.\nLa direction",
+   "prompt": "Qu’est-ce qui change pour les élèves ?",
+   "options": [
+    "Les horaires de classe.",
+    "Le programme scolaire.",
+    "La date des vacances.",
+    "La personne qui fait la classe."
+   ],
+   "answer": 3,
+   "explanation": "Mme Gagnon « sera remplacée par M. Fortin » ; les horaires et le programme restent les mêmes.",
+   "highlight": "Elle sera remplacée par M. Fortin jusqu’à la fin de l’année scolaire",
+   "vocab": [
+    [
+     "un congé de maternité",
+     "un arrêt de travail après la naissance d’un bébé",
+     "maternity leave"
+    ],
+    [
+     "remplacer",
+     "prendre la place de quelqu’un",
+     "to replace"
+    ]
+   ],
+   "explanation_en": "Mrs Gagnon « sera remplacée par M. Fortin » (“will be replaced by Mr Fortin”); schedules and curriculum stay the same."
+  },
+  {
+   "level": "B1",
+   "type": "Article",
+   "title": "Les marchés publics",
+   "text": "Les marchés publics de Montréal connaissent une belle saison. Les visiteurs apprécient d’acheter directement aux agriculteurs, qui peuvent expliquer comment leurs produits sont cultivés. Les prix sont parfois un peu plus élevés qu’au supermarché, mais beaucoup de clients disent payer pour la fraîcheur et le contact humain.",
+   "prompt": "Pourquoi les clients acceptent-ils de payer plus cher ?",
+   "options": [
+    "Parce que les marchés sont plus proches.",
+    "Parce qu’il y a plus de choix.",
+    "Pour la fraîcheur et la relation avec les producteurs.",
+    "Pour soutenir les supermarchés."
+   ],
+   "answer": 2,
+   "explanation": "Les clients disent « payer pour la fraîcheur et le contact humain ».",
+   "highlight": "beaucoup de clients disent payer pour la fraîcheur et le contact humain",
+   "vocab": [
+    [
+     "un agriculteur",
+     "une personne qui cultive la terre",
+     "a farmer"
+    ],
+    [
+     "la fraîcheur",
+     "le fait d’être frais, récent",
+     "freshness"
+    ]
+   ],
+   "explanation_en": "Customers say they « payer pour la fraîcheur et le contact humain » (“pay for freshness and human contact”)."
+  },
+  {
+   "level": "B1",
+   "type": "Offre d’emploi",
+   "title": "Serveur ou serveuse",
+   "text": "Le Bistro du Vieux-Port cherche un serveur ou une serveuse pour la saison estivale. Horaire de soir et de fin de semaine. Bilinguisme français-anglais essentiel, car notre clientèle est en grande partie touristique. Pourboires intéressants. Envoyez votre CV par courriel.",
+   "prompt": "Pourquoi faut-il parler deux langues ?",
+   "options": [
+    "Parce que beaucoup de clients sont des touristes.",
+    "Parce que le patron est anglophone.",
+    "Parce que le menu est en anglais.",
+    "Parce que le restaurant est à l’étranger."
+   ],
+   "answer": 0,
+   "explanation": "Le bilinguisme est essentiel « car notre clientèle est en grande partie touristique ».",
+   "highlight": "car notre clientèle est en grande partie touristique",
+   "vocab": [
+    [
+     "estival",
+     "de l’été",
+     "summer (adj.)"
+    ],
+    [
+     "le bilinguisme",
+     "le fait de parler deux langues",
+     "being bilingual"
+    ]
+   ],
+   "explanation_en": "Bilingualism is essential « car notre clientèle est en grande partie touristique » (“because most of our customers are tourists”)."
+  },
+  {
+   "level": "B1",
+   "type": "Courriel",
+   "title": "Retour d’un colis",
+   "text": "Bonjour,\nJ’ai reçu hier les chaussures commandées sur votre site, mais la pointure ne correspond pas : j’ai commandé du 39 et j’ai reçu du 41. Je souhaiterais les échanger contre la bonne taille. Pouvez-vous m’envoyer une étiquette de retour ?\nCordialement,\nInès Belkacem",
+   "prompt": "Que veut Inès ?",
+   "options": [
+    "Échanger les chaussures.",
+    "Être remboursée.",
+    "Commander un autre modèle.",
+    "Annuler sa commande."
+   ],
+   "answer": 0,
+   "explanation": "Inès écrit : « Je souhaiterais les échanger contre la bonne taille ».",
+   "highlight": "Je souhaiterais les échanger contre la bonne taille",
+   "vocab": [
+    [
+     "la pointure",
+     "la taille des chaussures",
+     "shoe size"
+    ],
+    [
+     "une étiquette de retour",
+     "le papier pour renvoyer un colis",
+     "a return label"
+    ]
+   ],
+   "explanation_en": "Inès writes « Je souhaiterais les échanger contre la bonne taille » (“I’d like to exchange them for the right size”)."
+  },
+  {
+   "level": "B1",
+   "type": "Avis",
+   "title": "Déneigement",
+   "text": "Opération de déneigement cette nuit\nLe stationnement sera interdit des deux côtés de la rue de 19 h à 7 h. Les véhicules qui ne seront pas déplacés seront remorqués aux frais du propriétaire. Surveillez les panneaux orange installés dans votre rue.",
+   "prompt": "Que risque un automobiliste qui laisse sa voiture dans la rue ?",
+   "options": [
+    "Que sa voiture soit couverte de neige.",
+    "De recevoir un avertissement.",
+    "Que sa voiture soit emmenée à ses frais.",
+    "De perdre son permis."
+   ],
+   "answer": 2,
+   "explanation": "Les véhicules non déplacés « seront remorqués aux frais du propriétaire ».",
+   "highlight": "seront remorqués aux frais du propriétaire",
+   "vocab": [
+    [
+     "remorquer",
+     "tirer une voiture avec un autre véhicule",
+     "to tow"
+    ],
+    [
+     "aux frais de",
+     "payé par",
+     "at the expense of"
+    ]
+   ],
+   "explanation_en": "Cars not moved « seront remorqués aux frais du propriétaire » (“will be towed at the owner’s expense”)."
+  },
+  {
+   "level": "B1",
+   "type": "Témoignage",
+   "title": "Ma première année au Canada",
+   "text": "Quand je suis arrivé à Québec, ce n’est pas le froid qui m’a le plus surpris, mais la politesse des gens. Dans le bus, tout le monde dit bonjour et merci au chauffeur. Au début, je trouvais ça étrange ; maintenant, je le fais aussi sans y penser.",
+   "prompt": "Qu’est-ce qui a le plus surpris l’auteur ?",
+   "options": [
+    "Le froid de l’hiver.",
+    "La politesse des habitants.",
+    "Le prix des transports.",
+    "La taille de la ville."
+   ],
+   "answer": 1,
+   "explanation": "« Ce n’est pas le froid qui m’a le plus surpris, mais la politesse des gens. »",
+   "highlight": "ce n’est pas le froid qui m’a le plus surpris, mais la politesse des gens",
+   "vocab": [
+    [
+     "la politesse",
+     "le fait d’être poli",
+     "politeness"
+    ]
+   ],
+   "explanation_en": "« Ce n’est pas le froid qui m’a le plus surpris, mais la politesse des gens » (“It wasn’t the cold that surprised me most, but people’s politeness”)."
+  },
+  {
+   "level": "B1",
+   "type": "Règlement",
+   "title": "Piscine de l’hôtel",
+   "text": "La piscine est réservée aux clients de l’hôtel. Elle est ouverte de 7 h à 22 h. Les enfants de moins de 12 ans doivent être accompagnés d’un adulte. Il n’y a pas de surveillant : vous vous baignez sous votre propre responsabilité.",
+   "prompt": "Quelle information est vraie ?",
+   "options": [
+    "Un surveillant est présent toute la journée.",
+    "Les enfants peuvent se baigner seuls.",
+    "Personne ne surveille la baignade.",
+    "La piscine est ouverte au public."
+   ],
+   "answer": 2,
+   "explanation": "Le règlement indique : « Il n’y a pas de surveillant ».",
+   "highlight": "Il n’y a pas de surveillant",
+   "vocab": [
+    [
+     "un surveillant",
+     "une personne qui surveille, qui protège",
+     "a lifeguard, a supervisor"
+    ],
+    [
+     "se baigner",
+     "aller dans l’eau",
+     "to swim, to bathe"
+    ]
+   ],
+   "explanation_en": "The rules state « Il n’y a pas de surveillant » (“There is no lifeguard”)."
+  },
+  {
+   "level": "B1",
+   "type": "Article",
+   "title": "Les livres voyageurs",
+   "text": "Dans plusieurs quartiers, de petites boîtes en bois ont fait leur apparition sur les trottoirs. Le principe est simple : on prend un livre, on en dépose un autre. Aucune inscription, aucun frais. Les initiateurs du projet espèrent ainsi donner le goût de la lecture et créer des liens entre voisins.",
+   "prompt": "Comment fonctionnent ces boîtes ?",
+   "options": [
+    "Il faut payer un petit montant.",
+    "On doit s’inscrire en ligne.",
+    "On échange un livre contre un autre.",
+    "Seuls les enfants peuvent les utiliser."
+   ],
+   "answer": 2,
+   "explanation": "« On prend un livre, on en dépose un autre. »",
+   "highlight": "on prend un livre, on en dépose un autre",
+   "vocab": [
+    [
+     "déposer",
+     "laisser, poser",
+     "to drop off, to leave"
+    ],
+    [
+     "l’initiateur",
+     "la personne qui a eu l’idée",
+     "the person who started it"
+    ]
+   ],
+   "explanation_en": "« On prend un livre, on en dépose un autre » (“You take a book, you leave another one”)."
+  },
+  {
+   "level": "B1",
+   "type": "Courriel",
+   "title": "Invitation à un mariage",
+   "text": "Chers amis,\nNous avons la joie de vous annoncer notre mariage le samedi 16 août à Trois-Rivières. Pour nous aider à organiser le repas, merci de confirmer votre présence avant le 1er juillet et de nous indiquer si vous avez des allergies alimentaires.\nSarah et David",
+   "prompt": "Que demandent Sarah et David ?",
+   "options": [
+    "Un cadeau particulier.",
+    "Une aide pour la décoration.",
+    "Une tenue élégante.",
+    "Une réponse avant une date précise."
+   ],
+   "answer": 3,
+   "explanation": "Ils demandent de « confirmer votre présence avant le 1er juillet ».",
+   "highlight": "merci de confirmer votre présence avant le 1er juillet",
+   "vocab": [
+    [
+     "confirmer",
+     "dire que c’est sûr",
+     "to confirm"
+    ],
+    [
+     "une allergie alimentaire",
+     "une mauvaise réaction à un aliment",
+     "a food allergy"
+    ]
+   ],
+   "explanation_en": "They ask guests to « confirmer votre présence avant le 1er juillet » (“confirm attendance before July 1”)."
+  },
+  {
+   "level": "B1",
+   "type": "Brochure",
+   "title": "Covoiturage",
+   "text": "Pourquoi prendre sa voiture seul ? Avec Covoit’Ville, trouvez en quelques clics des personnes qui font le même trajet que vous. Vous partagez les frais d’essence, vous réduisez la pollution et vous faites de nouvelles rencontres. L’inscription est gratuite.",
+   "prompt": "Selon la brochure, quel est un avantage du covoiturage ?",
+   "options": [
+    "Il est plus rapide que le train.",
+    "Il est obligatoire en ville.",
+    "Il donne droit à un stationnement gratuit.",
+    "Il permet de partager les dépenses."
+   ],
+   "answer": 3,
+   "explanation": "Avec le covoiturage, « vous partagez les frais d’essence ».",
+   "highlight": "Vous partagez les frais d’essence",
+   "vocab": [
+    [
+     "le covoiturage",
+     "le fait de partager une voiture pour un trajet",
+     "carpooling"
+    ],
+    [
+     "un trajet",
+     "le chemin d’un endroit à un autre",
+     "a trip, a route"
+    ]
+   ],
+   "explanation_en": "With carpooling, « vous partagez les frais d’essence » (“you share fuel costs”)."
+  },
+  {
+   "level": "B2",
+   "type": "Article",
+   "title": "Les aînés connectés",
+   "text": "Longtemps considérés comme réfractaires au numérique, les aînés sont de plus en plus nombreux à utiliser une tablette ou un téléphone intelligent. Les bibliothèques proposent des ateliers très populaires. Mais les animateurs constatent que la motivation première n’est pas technique : il s’agit avant tout de garder le contact avec les petits-enfants.",
+   "prompt": "Pourquoi les aînés apprennent-ils à utiliser ces appareils ?",
+   "options": [
+    "Pour rester en contact avec leur famille.",
+    "Pour trouver un emploi.",
+    "Pour faire leurs achats en ligne.",
+    "Pour suivre l’actualité."
+   ],
+   "answer": 0,
+   "explanation": "La motivation est « avant tout de garder le contact avec les petits-enfants ».",
+   "highlight": "il s’agit avant tout de garder le contact avec les petits-enfants",
+   "vocab": [
+    [
+     "réfractaire",
+     "qui refuse, qui résiste",
+     "resistant"
+    ],
+    [
+     "le numérique",
+     "les technologies informatiques",
+     "digital technology"
+    ]
+   ],
+   "explanation_en": "The main motivation is « garder le contact avec les petits-enfants » (“keeping in touch with grandchildren”)."
+  },
+  {
+   "level": "B2",
+   "type": "Éditorial",
+   "title": "Les devoirs à la maison",
+   "text": "Faut-il supprimer les devoirs à l’école primaire ? Leurs défenseurs y voient un moyen d’apprendre l’autonomie. Mais les études montrent que leur efficacité est faible avant douze ans, et qu’ils creusent les inégalités : l’enfant dont les parents peuvent l’aider avance, celui qui est seul décroche. L’école devrait garder ce travail en classe, où chacun a les mêmes chances.",
+   "prompt": "Quel argument l’auteur utilise-t-il contre les devoirs ?",
+   "options": [
+    "Ils prennent trop de temps aux parents.",
+    "Ils augmentent les écarts entre les élèves.",
+    "Ils fatiguent les enseignants.",
+    "Ils sont trop faciles."
+   ],
+   "answer": 1,
+   "explanation": "L’auteur dit qu’ils « creusent les inégalités » entre les enfants aidés et ceux qui sont seuls.",
+   "highlight": "et qu’ils creusent les inégalités",
+   "vocab": [
+    [
+     "creuser les inégalités",
+     "augmenter les différences",
+     "to widen inequalities"
+    ],
+    [
+     "décrocher",
+     "abandonner, ne plus suivre",
+     "to fall behind, to drop out"
+    ]
+   ],
+   "explanation_en": "The author says homework « creusent les inégalités » (“widens inequalities”) between helped children and those on their own."
+  },
+  {
+   "level": "B2",
+   "type": "Article",
+   "title": "Le prix des fruits et légumes",
+   "text": "La hausse du prix des fruits et légumes pousse de nombreux ménages à modifier leurs habitudes. Les ventes de légumes surgelés ont bondi de 20 % en un an. Les nutritionnistes rassurent : congelés juste après la récolte, ces produits conservent l’essentiel de leurs vitamines et constituent une solution économique et saine.",
+   "prompt": "Que disent les nutritionnistes des légumes surgelés ?",
+   "options": [
+    "Ils gardent la plupart de leurs qualités nutritives.",
+    "Ils sont moins bons pour la santé.",
+    "Ils coûtent plus cher que les légumes frais.",
+    "Ils doivent être mangés rapidement."
+   ],
+   "answer": 0,
+   "explanation": "Selon eux, ces produits « conservent l’essentiel de leurs vitamines ».",
+   "highlight": "ces produits conservent l’essentiel de leurs vitamines",
+   "vocab": [
+    [
+     "surgelé",
+     "congelé très rapidement",
+     "frozen"
+    ],
+    [
+     "bondir",
+     "augmenter brusquement",
+     "to jump, to soar"
+    ]
+   ],
+   "explanation_en": "According to them, these products « conservent l’essentiel de leurs vitamines » (“keep most of their vitamins”)."
+  },
+  {
+   "level": "B2",
+   "type": "Courriel professionnel",
+   "title": "Réorganisation du service",
+   "text": "Chers collègues,\nÀ la suite du départ à la retraite de Pierre, ses dossiers seront répartis entre Amina et Luc à partir du 1er mars. Afin d’assurer une transition harmonieuse, Pierre restera disponible deux jours par semaine jusqu’à la fin du mois pour leur transmettre ses connaissances.\nLa direction",
+   "prompt": "Quel rôle Pierre jouera-t-il en mars ?",
+   "options": [
+    "Il dirigera le service.",
+    "Il recrutera un remplaçant.",
+    "Il prendra des vacances.",
+    "Il formera ses successeurs."
+   ],
+   "answer": 3,
+   "explanation": "Pierre restera disponible « pour leur transmettre ses connaissances ».",
+   "highlight": "pour leur transmettre ses connaissances",
+   "vocab": [
+    [
+     "répartir",
+     "partager entre plusieurs personnes",
+     "to divide up"
+    ],
+    [
+     "harmonieux",
+     "sans problème, équilibré",
+     "smooth"
+    ]
+   ],
+   "explanation_en": "Pierre will stay available « pour leur transmettre ses connaissances » (“to pass on his knowledge to them”)."
+  },
+  {
+   "level": "B2",
+   "type": "Chronique",
+   "title": "Le silence en voyage",
+   "text": "Les retraites silencieuses attirent un public de plus en plus jeune. Pendant quelques jours, les participants renoncent à parler, à lire et à consulter leur téléphone. Beaucoup avouent que les premières heures sont difficiles, presque angoissantes. Puis, disent-ils, une forme de calme s’installe, et ils redécouvrent le plaisir d’observer sans commenter.",
+   "prompt": "Comment les participants vivent-ils le début de la retraite ?",
+   "options": [
+    "Ils se sentent immédiatement détendus.",
+    "Ils s’ennuient pendant tout le séjour.",
+    "Ils trouvent les premières heures pénibles.",
+    "Ils refusent de laisser leur téléphone."
+   ],
+   "answer": 2,
+   "explanation": "Ils avouent que « les premières heures sont difficiles, presque angoissantes ».",
+   "highlight": "les premières heures sont difficiles, presque angoissantes",
+   "vocab": [
+    [
+     "une retraite",
+     "ici, un séjour pour se retirer du monde",
+     "a retreat"
+    ],
+    [
+     "angoissant",
+     "qui fait peur, qui inquiète",
+     "distressing"
+    ]
+   ],
+   "explanation_en": "They admit « les premières heures sont difficiles, presque angoissantes » (“the first hours are hard, almost distressing”)."
+  },
+  {
+   "level": "B2",
+   "type": "Article",
+   "title": "Les vélos électriques",
+   "text": "Les ventes de vélos à assistance électrique explosent. Pour les municipalités, c’est une bonne nouvelle, car ces vélos permettent à des personnes moins sportives de renoncer à la voiture. Le revers de la médaille : les pistes cyclables, conçues pour des vélos plus lents, deviennent le théâtre de dépassements dangereux.",
+   "prompt": "Quel problème pose le succès des vélos électriques ?",
+   "options": [
+    "Les pistes cyclables ne sont pas adaptées à leur vitesse.",
+    "Ils polluent autant que les voitures.",
+    "Ils sont trop chers pour les familles.",
+    "Ils manquent de bornes de recharge."
+   ],
+   "answer": 0,
+   "explanation": "Les pistes, « conçues pour des vélos plus lents », deviennent le lieu de « dépassements dangereux ».",
+   "highlight": "les pistes cyclables, conçues pour des vélos plus lents, deviennent le théâtre de dépassements dangereux",
+   "vocab": [
+    [
+     "le revers de la médaille",
+     "l’aspect négatif",
+     "the downside"
+    ],
+    [
+     "un dépassement",
+     "le fait de passer devant un autre véhicule",
+     "overtaking, passing"
+    ]
+   ],
+   "explanation_en": "The paths, « conçues pour des vélos plus lents » (“designed for slower bikes”), now see « dépassements dangereux » (“dangerous overtaking”)."
+  },
+  {
+   "level": "B2",
+   "type": "Lettre ouverte",
+   "title": "Sauvons notre piscine",
+   "text": "Madame la conseillère,\nLa fermeture annoncée de la piscine Saint-Denis priverait des centaines d’enfants d’un lieu où ils apprennent à nager. Dans un pays où les lacs et les rivières sont partout, savoir nager n’est pas un loisir : c’est une question de sécurité. Nous demandons que d’autres économies soient étudiées avant de sacrifier ce service.\nLe comité des parents",
+   "prompt": "Pour le comité, apprendre à nager est surtout…",
+   "options": [
+    "une activité de loisir.",
+    "une question de sécurité.",
+    "un sport de compétition.",
+    "une tradition familiale."
+   ],
+   "answer": 1,
+   "explanation": "Le comité écrit : « savoir nager n’est pas un loisir : c’est une question de sécurité ».",
+   "highlight": "savoir nager n’est pas un loisir : c’est une question de sécurité",
+   "vocab": [
+    [
+     "priver de",
+     "enlever, retirer à quelqu’un",
+     "to deprive of"
+    ],
+    [
+     "sacrifier",
+     "abandonner quelque chose d’important",
+     "to sacrifice"
+    ]
+   ],
+   "explanation_en": "The committee writes « savoir nager n’est pas un loisir : c’est une question de sécurité » (“swimming isn’t a hobby: it’s a safety issue”)."
+  },
+  {
+   "level": "B2",
+   "type": "Article",
+   "title": "Le retour des trains de nuit",
+   "text": "Abandonnés pendant des décennies, les trains de nuit reviennent en Europe. Les voyageurs y voient une alternative à l’avion pour des raisons écologiques, mais aussi pratiques : on s’endort dans une ville et on se réveille au centre d’une autre, sans perdre de temps dans les aéroports. Reste un obstacle de taille : le prix des billets, souvent supérieur à celui d’un vol.",
+   "prompt": "Quel frein au développement des trains de nuit l’article mentionne-t-il ?",
+   "options": [
+    "Le manque de confort.",
+    "La durée du voyage.",
+    "Le tarif élevé des billets.",
+    "Le nombre limité de destinations."
+   ],
+   "answer": 2,
+   "explanation": "« Reste un obstacle de taille : le prix des billets, souvent supérieur à celui d’un vol. »",
+   "highlight": "le prix des billets, souvent supérieur à celui d’un vol",
+   "vocab": [
+    [
+     "une décennie",
+     "une période de dix ans",
+     "a decade"
+    ],
+    [
+     "de taille",
+     "important",
+     "major, significant"
+    ]
+   ],
+   "explanation_en": "« Reste un obstacle de taille : le prix des billets » (“A major obstacle remains: ticket prices”), often higher than a flight."
+  },
+  {
+   "level": "B2",
+   "type": "Article",
+   "title": "Apprendre en jouant",
+   "text": "De plus en plus d’enseignants utilisent des jeux de société en classe. Loin d’être une simple récréation, ces jeux obligent les élèves à respecter des règles, à argumenter et à accepter de perdre. Selon une enseignante de Laval, ce sont souvent les élèves les plus discrets qui révèlent alors des talents insoupçonnés.",
+   "prompt": "Qu’observe l’enseignante de Laval ?",
+   "options": [
+    "Les élèves perdent leur concentration.",
+    "Les élèves timides montrent des capacités inattendues.",
+    "Les jeux remplacent les cours de mathématiques.",
+    "Les élèves bruyants deviennent plus calmes."
+   ],
+   "answer": 1,
+   "explanation": "Elle remarque que « les élèves les plus discrets » révèlent « des talents insoupçonnés ».",
+   "highlight": "ce sont souvent les élèves les plus discrets qui révèlent alors des talents insoupçonnés",
+   "vocab": [
+    [
+     "discret",
+     "qui ne se fait pas remarquer",
+     "quiet, reserved"
+    ],
+    [
+     "insoupçonné",
+     "qu’on n’imaginait pas",
+     "unsuspected"
+    ]
+   ],
+   "explanation_en": "She notes that « les élèves les plus discrets » (“the quietest students”) reveal « des talents insoupçonnés » (“unexpected talents”)."
+  },
+  {
+   "level": "B2",
+   "type": "Article",
+   "title": "Réparer plutôt que jeter",
+   "text": "Dans les « cafés réparation », des bénévoles aident gratuitement les visiteurs à réparer grille-pain, vêtements ou ordinateurs. L’objectif n’est pas seulement de réduire les déchets. Les organisateurs insistent sur la transmission : chacun repart avec l’objet réparé, mais aussi avec le savoir-faire pour s’en occuper la prochaine fois.",
+   "prompt": "Sur quel aspect les organisateurs insistent-ils ?",
+   "options": [
+    "Le prix des réparations.",
+    "L’apprentissage des participants.",
+    "La vente d’objets d’occasion.",
+    "Le recyclage des appareils."
+   ],
+   "answer": 1,
+   "explanation": "Ils insistent sur la transmission : chacun repart « avec le savoir-faire pour s’en occuper la prochaine fois ».",
+   "highlight": "Les organisateurs insistent sur la transmission",
+   "vocab": [
+    [
+     "le savoir-faire",
+     "la compétence pratique",
+     "know-how"
+    ],
+    [
+     "un grille-pain",
+     "un appareil pour griller le pain",
+     "a toaster"
+    ]
+   ],
+   "explanation_en": "They stress passing on skills: everyone leaves « avec le savoir-faire pour s’en occuper la prochaine fois » (“with the know-how to fix it next time”)."
+  },
+  {
+   "level": "C1",
+   "type": "Essai",
+   "title": "La valeur de l’ennui",
+   "text": "Nous avons déclaré la guerre à l’ennui : le moindre temps mort est aussitôt comblé par un écran. Pourtant, nombre de créateurs témoignent que leurs meilleures idées sont nées dans ces moments vides, lorsque l’esprit, privé de stimulation, se met à vagabonder. Supprimer l’ennui, c’est peut-être tarir la source même de l’imagination.",
+   "prompt": "Quelle idée l’auteur défend-il ?",
+   "options": [
+    "L’ennui favorise la créativité.",
+    "L’ennui est un danger pour la santé mentale.",
+    "Les écrans stimulent l’imagination.",
+    "Les créateurs s’ennuient plus que les autres."
+   ],
+   "answer": 0,
+   "explanation": "Pour l’auteur, les meilleures idées naissent dans les moments vides ; supprimer l’ennui risque de « tarir la source même de l’imagination ».",
+   "highlight": "Supprimer l’ennui, c’est peut-être tarir la source même de l’imagination",
+   "vocab": [
+    [
+     "combler",
+     "remplir",
+     "to fill"
+    ],
+    [
+     "tarir",
+     "faire disparaître une source",
+     "to dry up"
+    ]
+   ],
+   "explanation_en": "For the author, the best ideas come in empty moments; removing boredom may « tarir la source même de l’imagination » (“dry up the very source of imagination”)."
+  },
+  {
+   "level": "C1",
+   "type": "Article",
+   "title": "L’économie du partage",
+   "text": "Plateformes de location de logements, de voitures ou d’outils : l’économie du partage s’est d’abord présentée comme une alternative solidaire à la consommation de masse. Force est de constater qu’elle a souvent pris une autre direction. Dans plusieurs villes, des investisseurs achètent des immeubles entiers pour les louer aux touristes, retirant ainsi des logements du marché locatif.",
+   "prompt": "Que constate l’auteur à propos de l’économie du partage ?",
+   "options": [
+    "Elle a réalisé son idéal solidaire.",
+    "Elle a parfois été détournée à des fins commerciales.",
+    "Elle a disparu dans la plupart des villes.",
+    "Elle concerne surtout les outils."
+   ],
+   "answer": 1,
+   "explanation": "Elle « a souvent pris une autre direction » : des investisseurs achètent des immeubles pour les louer aux touristes.",
+   "highlight": "Force est de constater qu’elle a souvent pris une autre direction",
+   "vocab": [
+    [
+     "force est de constater",
+     "on est obligé de reconnaître",
+     "one has to admit"
+    ],
+    [
+     "le marché locatif",
+     "les logements à louer",
+     "the rental market"
+    ]
+   ],
+   "explanation_en": "It « a souvent pris une autre direction » (“often went a different way”): investors buy whole buildings to rent to tourists."
+  },
+  {
+   "level": "C1",
+   "type": "Critique",
+   "title": "Une exposition",
+   "text": "L’exposition consacrée à la photographe Sophie Lavoie réunit plus de deux cents tirages. Si la qualité des œuvres ne fait aucun doute, on peut regretter un accrochage trop dense, qui ne laisse aucune image respirer. Le visiteur, submergé, finit par passer d’un cadre à l’autre sans vraiment regarder.",
+   "prompt": "Que reproche le critique à l’exposition ?",
+   "options": [
+    "La faible qualité des photographies.",
+    "Le prix élevé de l’entrée.",
+    "L’absence d’explications.",
+    "Le trop grand nombre d’œuvres serrées les unes contre les autres."
+   ],
+   "answer": 3,
+   "explanation": "Il regrette « un accrochage trop dense, qui ne laisse aucune image respirer ».",
+   "highlight": "on peut regretter un accrochage trop dense, qui ne laisse aucune image respirer",
+   "vocab": [
+    [
+     "l’accrochage",
+     "la manière d’installer les œuvres au mur",
+     "the way works are hung"
+    ],
+    [
+     "submergé",
+     "dépassé par la quantité",
+     "overwhelmed"
+    ]
+   ],
+   "explanation_en": "He regrets « un accrochage trop dense, qui ne laisse aucune image respirer » (“an overcrowded hanging that lets no picture breathe”)."
+  },
+  {
+   "level": "C1",
+   "type": "Article",
+   "title": "La confiance dans les experts",
+   "text": "Jamais l’information scientifique n’a été aussi accessible ; jamais pourtant la parole des experts n’a été autant contestée. Les sociologues y voient moins un rejet de la science qu’une méfiance envers les institutions : quand l’expert semble parler au nom du pouvoir, sa compétence technique ne suffit plus à le rendre crédible.",
+   "prompt": "Selon les sociologues, d’où vient la contestation des experts ?",
+   "options": [
+    "D’un rejet général de la science.",
+    "D’un manque d’accès à l’information.",
+    "D’une baisse du niveau d’études.",
+    "D’une méfiance à l’égard des institutions."
+   ],
+   "answer": 3,
+   "explanation": "Ils y voient « moins un rejet de la science qu’une méfiance envers les institutions ».",
+   "highlight": "moins un rejet de la science qu’une méfiance envers les institutions",
+   "vocab": [
+    [
+     "contester",
+     "mettre en doute",
+     "to challenge, to dispute"
+    ],
+    [
+     "crédible",
+     "qu’on peut croire",
+     "believable"
+    ]
+   ],
+   "explanation_en": "They see it as « moins un rejet de la science qu’une méfiance envers les institutions » (“less a rejection of science than distrust of institutions”)."
+  },
+  {
+   "level": "C1",
+   "type": "Tribune",
+   "title": "Le français au travail",
+   "text": "Exiger le français comme langue de travail n’est pas un repli identitaire, contrairement à ce qu’affirment certains. C’est au contraire la condition pour que les nouveaux arrivants participent pleinement à la vie collective : une langue commune permet de se comprendre, de défendre ses droits et de progresser dans sa carrière. L’enjeu, dès lors, est de multiplier les cours gratuits plutôt que d’assouplir l’exigence.",
+   "prompt": "Que propose l’auteur ?",
+   "options": [
+    "Assouplir l’obligation du français.",
+    "Imposer l’anglais dans les entreprises.",
+    "Développer l’offre de cours gratuits.",
+    "Limiter l’immigration."
+   ],
+   "answer": 2,
+   "explanation": "Selon l’auteur, l’enjeu est « de multiplier les cours gratuits plutôt que d’assouplir l’exigence ».",
+   "highlight": "L’enjeu, dès lors, est de multiplier les cours gratuits plutôt que d’assouplir l’exigence",
+   "vocab": [
+    [
+     "un repli identitaire",
+     "le fait de se fermer aux autres cultures",
+     "closing oneself off"
+    ],
+    [
+     "assouplir",
+     "rendre moins strict",
+     "to relax, to loosen"
+    ]
+   ],
+   "explanation_en": "The author says the goal is « de multiplier les cours gratuits plutôt que d’assouplir l’exigence » (“more free classes rather than lowering the requirement”)."
+  },
+  {
+   "level": "C1",
+   "type": "Article",
+   "title": "Les forêts urbaines",
+   "text": "Planter des arbres en ville est devenu un argument électoral. Encore faut-il qu’ils survivent : dans les rues étroites, faute d’espace pour leurs racines et d’arrosage régulier, une part importante des jeunes arbres meurt dans les cinq premières années. Les spécialistes plaident donc pour moins d’annonces spectaculaires et davantage d’entretien.",
+   "prompt": "Que recommandent les spécialistes ?",
+   "options": [
+    "Mieux entretenir les arbres déjà plantés.",
+    "Planter beaucoup plus d’arbres.",
+    "Remplacer les arbres par des plantes.",
+    "Élargir toutes les rues."
+   ],
+   "answer": 0,
+   "explanation": "Ils plaident pour « moins d’annonces spectaculaires et davantage d’entretien ».",
+   "highlight": "Les spécialistes plaident donc pour moins d’annonces spectaculaires et davantage d’entretien",
+   "vocab": [
+    [
+     "faute de",
+     "par manque de",
+     "for lack of"
+    ],
+    [
+     "l’entretien",
+     "les soins réguliers",
+     "maintenance, care"
+    ]
+   ],
+   "explanation_en": "They call for « moins d’annonces spectaculaires et davantage d’entretien » (“fewer flashy announcements and more maintenance”)."
+  },
+  {
+   "level": "C2",
+   "type": "Extrait littéraire",
+   "title": "La lettre",
+   "text": "Elle relut la lettre trois fois, non pour en saisir le sens — il était d’une clarté cruelle — mais pour retarder le moment où il faudrait la replier et admettre qu’elle avait été écrite. Tant que ses yeux couraient sur les lignes, quelque chose restait suspendu ; le papier une fois rangé, la nouvelle deviendrait un fait.",
+   "prompt": "Pourquoi le personnage relit-il la lettre ?",
+   "options": [
+    "Parce qu’elle ne comprend pas le message.",
+    "Pour chercher une erreur dans le texte.",
+    "Parce qu’elle veut la recopier.",
+    "Pour repousser l’acceptation de la nouvelle."
+   ],
+   "answer": 3,
+   "explanation": "Elle relit « pour retarder le moment » où il faudrait admettre la réalité : tant qu’elle lit, la nouvelle n’est pas encore un fait.",
+   "highlight": "mais pour retarder le moment où il faudrait la replier et admettre qu’elle avait été écrite",
+   "vocab": [
+    [
+     "saisir",
+     "comprendre",
+     "to grasp, to understand"
+    ],
+    [
+     "suspendu",
+     "en attente, pas encore décidé",
+     "on hold, suspended"
+    ]
+   ],
+   "explanation_en": "She rereads « pour retarder le moment » (“to delay the moment”) of accepting reality: while she reads, the news isn’t yet a fact."
+  },
+  {
+   "level": "C2",
+   "type": "Essai",
+   "title": "Le progrès",
+   "text": "L’idée de progrès suppose une direction : on ne progresse que vers quelque chose. Or nos sociétés ont conservé le mot tout en perdant la destination. Nous accumulons des innovations sans plus savoir à quelle fin ; la vitesse a remplacé le sens, et l’on mesure l’avancée au rythme du changement plutôt qu’à sa valeur.",
+   "prompt": "Que reproche l’auteur à nos sociétés ?",
+   "options": [
+    "De refuser toute innovation.",
+    "D’avoir perdu de vue le but du progrès.",
+    "De progresser trop lentement.",
+    "De mal mesurer la vitesse."
+   ],
+   "answer": 1,
+   "explanation": "Nos sociétés « ont conservé le mot tout en perdant la destination » : elles innovent « sans plus savoir à quelle fin ».",
+   "highlight": "nos sociétés ont conservé le mot tout en perdant la destination",
+   "vocab": [
+    [
+     "à quelle fin",
+     "dans quel but",
+     "for what purpose"
+    ],
+    [
+     "accumuler",
+     "entasser, ajouter sans cesse",
+     "to pile up"
+    ]
+   ],
+   "explanation_en": "Our societies « ont conservé le mot tout en perdant la destination » (“kept the word but lost the destination”): they innovate « sans plus savoir à quelle fin » (“without knowing what for”)."
+  },
+  {
+   "level": "C2",
+   "type": "Chronique",
+   "title": "L’authenticité",
+   "text": "On nous somme d’être « authentiques », de nous montrer tels que nous sommes. Mais l’authenticité affichée sur les réseaux sociaux est elle-même une mise en scène : on choisit soigneusement les imperfections qu’on dévoile. Ainsi le naturel devient une esthétique parmi d’autres, aussi travaillée que la pose qu’elle prétend rejeter.",
+   "prompt": "Quelle est l’idée principale de l’auteur ?",
+   "options": [
+    "Les réseaux sociaux favorisent la sincérité.",
+    "L’authenticité montrée en ligne est elle aussi construite.",
+    "Il faut cacher ses imperfections.",
+    "Les gens sont plus naturels qu’avant."
+   ],
+   "answer": 1,
+   "explanation": "Selon l’auteur, l’authenticité affichée « est elle-même une mise en scène », aussi travaillée que la pose.",
+   "highlight": "l’authenticité affichée sur les réseaux sociaux est elle-même une mise en scène",
+   "vocab": [
+    [
+     "sommer",
+     "ordonner fermement",
+     "to command"
+    ],
+    [
+     "une mise en scène",
+     "une présentation organisée, préparée",
+     "staging, a show"
+    ]
+   ],
+   "explanation_en": "The author says displayed authenticity « est elle-même une mise en scène » (“is itself staged”), as crafted as the pose it rejects."
+  },
+  {
+   "level": "C2",
+   "type": "Article d’opinion",
+   "title": "Le droit à l’erreur",
+   "text": "Une société qui ne tolère plus l’erreur se condamne à l’immobilisme. Chacun, craignant d’être exposé au moindre faux pas, préfère ne rien tenter. On croit ainsi se prémunir contre l’échec ; on ne fait que renoncer à ce qui, précisément, rend possible toute réussite : l’essai, avec sa part inévitable de ratés.",
+   "prompt": "Selon l’auteur, que produit le refus de l’erreur ?",
+   "options": [
+    "Une paralysie par peur d’échouer.",
+    "Une société plus efficace.",
+    "Une baisse du nombre d’échecs.",
+    "Une meilleure réussite collective."
+   ],
+   "answer": 0,
+   "explanation": "Une telle société « se condamne à l’immobilisme » : chacun préfère « ne rien tenter ».",
+   "highlight": "Une société qui ne tolère plus l’erreur se condamne à l’immobilisme",
+   "vocab": [
+    [
+     "l’immobilisme",
+     "le refus de bouger, de changer",
+     "standstill, inertia"
+    ],
+    [
+     "se prémunir contre",
+     "se protéger de",
+     "to protect oneself against"
+    ]
+   ],
+   "explanation_en": "Such a society « se condamne à l’immobilisme » (“condemns itself to standing still”): everyone prefers « ne rien tenter » (“not to try anything”)."
+  }
+ ]
+}

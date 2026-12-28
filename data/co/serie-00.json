@@ -1,0 +1,66 @@
+{
+ "id": "co-0",
+ "skill": "co",
+ "n": 0,
+ "demo": true,
+ "title": "Compréhension orale · Démo",
+ "minutes": 35,
+ "audio": null,
+ "questions": [
+  {
+   "n": 1,
+   "level": "B1",
+   "type": "Service à la clientèle",
+   "audio": "assets/audio/question-du-jour.mp3",
+   "start": null,
+   "end": null,
+   "image": null,
+   "prompt": "Que choisit l’homme ?",
+   "options": [
+    "Un remboursement.",
+    "Un autre modèle.",
+    "Un bon d’achat.",
+    "La livraison express."
+   ],
+   "answer": 3,
+   "explanation": "« Je préfère l’avoir rapidement » : l’homme veut recevoir son téléphone vite, il choisit donc la livraison express.",
+   "transcript": [
+    {
+     "who": "Homme",
+     "start": 0.6,
+     "end": 5.0,
+     "t": "J’ai commandé un téléphone en ligne il y a deux semaines et je ne l’ai toujours pas reçu.",
+     "en": "I ordered a phone online two weeks ago and I still haven’t received it."
+    },
+    {
+     "who": "Femme",
+     "start": 5.8,
+     "end": 14.1,
+     "t": "Je suis désolée, monsieur. Il y a un retard chez notre transporteur. Je peux vous rembourser ou vous l’envoyer en livraison express, sans frais.",
+     "en": "I’m sorry, sir. There’s a delay with our carrier. I can refund you or send it to you by express delivery, free of charge."
+    },
+    {
+     "who": "Homme",
+     "start": 14.8,
+     "end": 16.4,
+     "t": "Je préfère l’avoir rapidement.",
+     "en": "I’d rather get it quickly."
+    }
+   ],
+   "highlight": "Je préfère l’avoir rapidement",
+   "vocab": [
+    [
+     "le transporteur",
+     "l’entreprise qui livre",
+     "the carrier, the delivery company"
+    ],
+    [
+     "sans frais",
+     "gratuitement",
+     "free of charge"
+    ]
+   ],
+   "explanation_en": "« Je préfère l’avoir rapidement » (“I’d rather get it quickly”): the man wants his phone fast, so he chooses express delivery."
+  }
+ ]
+}

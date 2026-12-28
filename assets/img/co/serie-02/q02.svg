@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="Dans la rue en hiver, sous la neige, une mère tend un bonnet à son petit garçon tête nue">
+  <title>Question 2 : dans la rue, en hiver</title>
+  <rect width="480" height="360" fill="#F4F3F0"/>
+  <g stroke="#2B2B2B" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.2">
+    <!-- immeubles au fond -->
+    <path d="M0 250V70h110v180M110 250V40h120v210M360 250V60h120v190" fill="#E2E2E2"/>
+    <g fill="#fff" stroke-width="1.8"><rect x="18" y="90" width="22" height="28"/><rect x="62" y="90" width="22" height="28"/><rect x="18" y="140" width="22" height="28"/><rect x="62" y="140" width="22" height="28"/><rect x="132" y="62" width="24" height="30"/><rect x="180" y="62" width="24" height="30"/><rect x="132" y="116" width="24" height="30"/><rect x="180" y="116" width="24" height="30"/><rect x="380" y="82" width="22" height="28"/><rect x="430" y="82" width="22" height="28"/><rect x="380" y="132" width="22" height="28"/><rect x="430" y="132" width="22" height="28"/></g>
+    <!-- arbre nu -->
+    <path d="M430 250V150M430 190l-24 -30M430 176l22 -32M430 164l-14 -26M452 144l10 -10M406 160l-12 -6" stroke-width="3"/>
+    <!-- trottoir couvert de neige -->
+    <path d="M0 250q120 -10 240 0t240 0v110H0z" fill="#fff"/>
+    <path d="M0 300h480" stroke="#BDBDBD"/>
+    <!-- MÈRE -->
+    <path d="M186 348l4 -70M214 348l-2 -70" stroke-width="7"/>
+    <path d="M180 348h16M206 348h18" stroke-width="6"/>
+    <path d="M170 282q2 -70 10 -100q14 -14 34 -12q18 6 20 24q6 44 6 88z" fill="#6E6E6E"/>
+    <path d="M200 178v100" stroke-width="1.5"/><circle cx="206" cy="210" r="2" fill="#2B2B2B"/><circle cx="206" cy="232" r="2" fill="#2B2B2B"/>
+    <!-- écharpe -->
+    <path d="M186 172q18 10 34 0" stroke-width="9" stroke="#A8A8A8"/><path d="M216 176l6 30" stroke-width="7" stroke="#A8A8A8"/>
+    <!-- tête de la mère, de profil vers la droite -->
+    <ellipse cx="204" cy="144" rx="19" ry="22" fill="#F1E6DC"/>
+    <path d="M186 150q-6 -36 18 -38q24 -2 22 26q-10 -16 -24 -14q-6 10 -10 30z" fill="#3A3A3A"/>
+    <path d="M186 150q-4 18 4 26" stroke-width="6" stroke="#3A3A3A"/>
+    <circle cx="213" cy="142" r="1.8" fill="#2B2B2B"/>
+    <path d="M222 144l4 6h-4M214 158q4 2 7 -1"/>
+    <!-- bras tendu avec le bonnet -->
+    <path d="M226 196q22 16 46 10" stroke-width="10" stroke="#6E6E6E"/>
+    <path d="M272 206q6 -2 8 -6" stroke-width="3"/>
+    <!-- bonnet tricoté avec pompon -->
+    <path d="M268 204q4 -26 22 -26q18 0 22 26z" fill="#fff"/>
+    <path d="M266 204h48v8h-48z" fill="#D0D0D0"/>
+    <path d="M276 196q14 -6 28 0M274 188q16 -8 32 0" stroke="#9a9a9a" stroke-width="1.5"/>
+    <circle cx="290" cy="174" r="7" fill="#D0D0D0"/>
+    <!-- ENFANT, tête nue, regarde vers la mère -->
+    <path d="M318 348l2 -38M338 348l-1 -38" stroke-width="6"/>
+    <path d="M312 348h12M332 348h13" stroke-width="5"/>
+    <path d="M306 312q0 -44 8 -60q10 -8 22 -6q12 4 14 16q4 28 2 50z" fill="#8C8C8C"/>
+    <path d="M316 250q12 8 26 0" stroke-width="7" stroke="#C4C4C4"/>
+    <path d="M310 266q-8 18 -4 34M348 268q8 16 4 32" stroke-width="7" stroke="#8C8C8C"/>
+    <circle cx="330" cy="226" r="17" fill="#F1E6DC"/>
+    <path d="M314 222q2 -18 16 -18q16 0 17 16q-6 -6 -10 -4q-4 -6 -12 -2q-6 4 -11 8z" fill="#3A3A3A"/>
+    <circle cx="322" cy="228" r="1.8" fill="#2B2B2B"/><circle cx="334" cy="228" r="1.8" fill="#2B2B2B"/>
+    <path d="M324 237q4 -3 8 0"/>
+    <!-- oreilles rouges de froid -->
+    <path d="M346 226q4 0 3 5" />
+    <!-- flocons de neige -->
+    <g fill="#fff" stroke="#9a9a9a" stroke-width="1.2">
+      <circle cx="40" cy="30" r="4"/><circle cx="96" cy="60" r="3"/><circle cx="150" cy="24" r="4"/><circle cx="250" cy="44" r="3.5"/><circle cx="330" cy="20" r="4"/><circle cx="420" cy="40" r="3"/><circle cx="460" cy="110" r="4"/><circle cx="270" cy="120" r="3"/><circle cx="60" cy="200" r="3.5"/><circle cx="130" cy="180" r="3"/><circle cx="380" cy="190" r="4"/><circle cx="440" cy="230" r="3"/><circle cx="250" cy="230" r="3"/><circle cx="350" cy="120" r="3"/><circle cx="20" cy="140" r="3"/>
+    </g>
+  </g>
+</svg>
