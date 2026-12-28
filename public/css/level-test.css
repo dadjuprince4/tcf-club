@@ -106,3 +106,17 @@
 .cx-date { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
 .cx-date .lt-date { flex: 1; min-width: 150px; }
 .cx-opt { font-weight: 600; color: var(--grey-500); }
+/* Petits téléphones : langue + thème + Quitter doivent tenir sur une ligne */
+.lt-top { min-width: 0; }
+.lt-top .theme-btn { margin-right: 0; }
+@media (max-width: 400px) {
+  .lt-top { gap: 8px; }
+  .lt-top .brand__logo { max-width: 104px; height: auto; }
+  .lt-top .theme-btn { width: 32px; height: 32px; }
+  .lt-quit { font-size: 13px; }
+}
+@media (max-width: 359px) {
+  .lt-steps li.is-active { font-size: 0; gap: 0; }
+  .lt-steps li.is-active span { font-size: 12px; }
+  .lt-steps li + li::before { width: 8px; }
+}
