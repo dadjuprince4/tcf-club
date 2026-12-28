@@ -5,825 +5,11128 @@
  "title": "Compréhension orale · Série 5",
  "minutes": 35,
  "audio": null,
+ "source": "Contenu original TCF Club. Voix de synthèse Piper (voix « siwis » CC-BY 4.0 ; voix « upmc » CC-BY-SA 4.0). Corrigés à valider par l’équipe pédagogique.",
  "questions": [
   {
    "n": 1,
    "level": "A1",
-   "type": "Image",
    "audio": "assets/audio/co/serie-05/q01.mp3",
    "start": null,
    "end": null,
-   "image": null,
-   "prompt": "",
+   "image": "assets/img/co/serie-05/q01.svg",
+   "verified": false,
+   "vocab": [],
+   "type": "Image",
+   "prompt": "Regardez l’image, écoutez et choisissez ce qui correspond.",
    "options": [
     "",
     "",
     "",
     ""
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 2,
+   "alt": "Dans un supermarché, une femme pousse un chariot rempli devant des rayons",
+   "transcript": [
+    {
+     "who": "",
+     "t": "A. Elle nage à la piscine.",
+     "en": "A. She is swimming at the pool.",
+     "start": 0.4,
+     "end": 2.23,
+     "words": [
+      [
+       "A.",
+       0.4,
+       0.6
+      ],
+      [
+       "Elle",
+       0.62,
+       0.93
+      ],
+      [
+       "nage",
+       0.95,
+       1.27
+      ],
+      [
+       "à",
+       1.29,
+       1.43
+      ],
+      [
+       "la",
+       1.45,
+       1.65
+      ],
+      [
+       "piscine.",
+       1.67,
+       2.21
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "B. Elle travaille au bureau.",
+     "en": "B. She is working at the office.",
+     "start": 3.53,
+     "end": 5.28,
+     "words": [
+      [
+       "B.",
+       3.53,
+       3.71
+      ],
+      [
+       "Elle",
+       3.73,
+       4.02
+      ],
+      [
+       "travaille",
+       4.04,
+       4.59
+      ],
+      [
+       "au",
+       4.61,
+       4.79
+      ],
+      [
+       "bureau.",
+       4.81,
+       5.26
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "C. Elle pousse un chariot au supermarché.",
+     "en": "C. She is pushing a trolley at the supermarket.",
+     "start": 6.58,
+     "end": 9.33,
+     "words": [
+      [
+       "C.",
+       6.58,
+       6.78
+      ],
+      [
+       "Elle",
+       6.8,
+       7.12
+      ],
+      [
+       "pousse",
+       7.14,
+       7.57
+      ],
+      [
+       "un",
+       7.59,
+       7.79
+      ],
+      [
+       "chariot",
+       7.81,
+       8.3
+      ],
+      [
+       "au",
+       8.32,
+       8.53
+      ],
+      [
+       "supermarché.",
+       8.55,
+       9.31
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "D. Elle joue du piano.",
+     "en": "D. She is playing the piano.",
+     "start": 10.63,
+     "end": 12.28,
+     "words": [
+      [
+       "D.",
+       10.63,
+       10.85
+      ],
+      [
+       "Elle",
+       10.87,
+       11.2
+      ],
+      [
+       "joue",
+       11.22,
+       11.56
+      ],
+      [
+       "du",
+       11.58,
+       11.79
+      ],
+      [
+       "piano.",
+       11.81,
+       12.26
+      ]
+     ]
+    }
+   ],
+   "duration": 13.6,
+   "highlight": "Elle pousse un chariot au supermarché",
+   "explanation": "Le passage clé : « Elle pousse un chariot au supermarché ». La bonne réponse est C.",
+   "explanation_en": "Key passage (highlighted in the transcript): « Elle pousse un chariot au supermarché » (“C. She is pushing a trolley at the supermarket.”). The correct answer is C."
   },
   {
    "n": 2,
    "level": "A1",
-   "type": "Image",
    "audio": "assets/audio/co/serie-05/q02.mp3",
    "start": null,
    "end": null,
-   "image": null,
-   "prompt": "",
+   "image": "assets/img/co/serie-05/q02.svg",
+   "verified": false,
+   "vocab": [],
+   "type": "Image",
+   "prompt": "Regardez l’image, écoutez et choisissez ce qui correspond.",
    "options": [
     "",
     "",
     "",
     ""
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 0,
+   "alt": "Sur une route, un homme avec un casque roule à vélo",
+   "transcript": [
+    {
+     "who": "",
+     "t": "A. L'homme fait du vélo.",
+     "en": "A. The man is riding a bike.",
+     "start": 0.4,
+     "end": 2.17,
+     "words": [
+      [
+       "A.",
+       0.4,
+       0.62
+      ],
+      [
+       "L'homme",
+       0.64,
+       1.15
+      ],
+      [
+       "fait",
+       1.17,
+       1.5
+      ],
+      [
+       "du",
+       1.52,
+       1.74
+      ],
+      [
+       "vélo.",
+       1.76,
+       2.15
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "B. L'homme prend le métro.",
+     "en": "B. The man is taking the metro.",
+     "start": 3.47,
+     "end": 5.21,
+     "words": [
+      [
+       "B.",
+       3.47,
+       3.67
+      ],
+      [
+       "L'homme",
+       3.69,
+       4.16
+      ],
+      [
+       "prend",
+       4.18,
+       4.54
+      ],
+      [
+       "le",
+       4.56,
+       4.76
+      ],
+      [
+       "métro.",
+       4.78,
+       5.19
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "C. L'homme mange une pomme.",
+     "en": "C. The man is eating an apple.",
+     "start": 6.51,
+     "end": 8.32,
+     "words": [
+      [
+       "C.",
+       6.51,
+       6.71
+      ],
+      [
+       "L'homme",
+       6.73,
+       7.2
+      ],
+      [
+       "mange",
+       7.22,
+       7.59
+      ],
+      [
+       "une",
+       7.61,
+       7.86
+      ],
+      [
+       "pomme.",
+       7.88,
+       8.3
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "D. L'homme écrit une lettre.",
+     "en": "D. The man is writing a letter.",
+     "start": 9.62,
+     "end": 11.97,
+     "words": [
+      [
+       "D.",
+       9.62,
+       9.87
+      ],
+      [
+       "L'homme",
+       9.89,
+       10.5
+      ],
+      [
+       "écrit",
+       10.52,
+       10.98
+      ],
+      [
+       "une",
+       11.0,
+       11.33
+      ],
+      [
+       "lettre.",
+       11.35,
+       11.95
+      ]
+     ]
+    }
+   ],
+   "duration": 13.3,
+   "highlight": "L'homme fait du vélo",
+   "explanation": "Le passage clé : « L'homme fait du vélo ». La bonne réponse est A.",
+   "explanation_en": "Key passage (highlighted in the transcript): « L'homme fait du vélo » (“A. The man is riding a bike.”). The correct answer is A."
   },
   {
    "n": 3,
    "level": "A1",
-   "type": "Image",
    "audio": "assets/audio/co/serie-05/q03.mp3",
    "start": null,
    "end": null,
-   "image": null,
-   "prompt": "",
+   "image": "assets/img/co/serie-05/q03.svg",
+   "verified": false,
+   "vocab": [],
+   "type": "Image",
+   "prompt": "Regardez l’image, écoutez et choisissez ce qui correspond.",
    "options": [
     "",
     "",
     "",
     ""
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 3,
+   "alt": "Autour d'une table, des amis regardent un gâteau avec des bougies et des ballons",
+   "transcript": [
+    {
+     "who": "",
+     "t": "A. C'est une réunion de travail.",
+     "en": "A. It's a work meeting.",
+     "start": 0.4,
+     "end": 2.58,
+     "words": [
+      [
+       "A.",
+       0.4,
+       0.6
+      ],
+      [
+       "C'est",
+       0.62,
+       1.0
+      ],
+      [
+       "une",
+       1.02,
+       1.28
+      ],
+      [
+       "réunion",
+       1.3,
+       1.78
+      ],
+      [
+       "de",
+       1.8,
+       2.0
+      ],
+      [
+       "travail.",
+       2.02,
+       2.56
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "B. Ils font du ski.",
+     "en": "B. They are skiing.",
+     "start": 3.88,
+     "end": 5.51,
+     "words": [
+      [
+       "B.",
+       3.88,
+       4.12
+      ],
+      [
+       "Ils",
+       4.14,
+       4.45
+      ],
+      [
+       "font",
+       4.47,
+       4.84
+      ],
+      [
+       "du",
+       4.86,
+       5.1
+      ],
+      [
+       "ski.",
+       5.12,
+       5.49
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "C. Ils sont à l'hôpital.",
+     "en": "C. They are at the hospital.",
+     "start": 6.81,
+     "end": 8.48,
+     "words": [
+      [
+       "C.",
+       6.81,
+       7.01
+      ],
+      [
+       "Ils",
+       7.03,
+       7.29
+      ],
+      [
+       "sont",
+       7.31,
+       7.62
+      ],
+      [
+       "à",
+       7.64,
+       7.79
+      ],
+      [
+       "l'hôpital.",
+       7.81,
+       8.46
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "D. C'est une fête d'anniversaire.",
+     "en": "D. It's a birthday party.",
+     "start": 9.78,
+     "end": 11.78,
+     "words": [
+      [
+       "D.",
+       9.78,
+       9.97
+      ],
+      [
+       "C'est",
+       9.99,
+       10.32
+      ],
+      [
+       "une",
+       10.34,
+       10.58
+      ],
+      [
+       "fête",
+       10.6,
+       10.89
+      ],
+      [
+       "d'anniversaire.",
+       10.91,
+       11.76
+      ]
+     ]
+    }
+   ],
+   "duration": 13.1,
+   "highlight": "C'est une fête d'anniversaire",
+   "explanation": "Le passage clé : « C'est une fête d'anniversaire ». La bonne réponse est D.",
+   "explanation_en": "Key passage (highlighted in the transcript): « C'est une fête d'anniversaire » (“D. It's a birthday party.”). The correct answer is D."
   },
   {
    "n": 4,
    "level": "A1",
-   "type": "Image",
    "audio": "assets/audio/co/serie-05/q04.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Question-réponse",
+   "prompt": "Écoutez et choisissez la bonne réponse.",
    "options": [
     "",
     "",
     "",
     ""
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 1,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Comment tu t'appelles ?",
+     "en": "What's your name?",
+     "start": 0.4,
+     "end": 1.39,
+     "words": [
+      [
+       "Comment",
+       0.4,
+       0.7
+      ],
+      [
+       "tu",
+       0.72,
+       0.84
+      ],
+      [
+       "t'appelles",
+       0.86,
+       1.27
+      ],
+      [
+       "?",
+       1.29,
+       1.37
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "A. J'ai trente ans.",
+     "en": "A. I'm thirty.",
+     "start": 2.59,
+     "end": 3.93,
+     "words": [
+      [
+       "A.",
+       2.59,
+       2.79
+      ],
+      [
+       "J'ai",
+       2.81,
+       3.13
+      ],
+      [
+       "trente",
+       3.15,
+       3.58
+      ],
+      [
+       "ans.",
+       3.6,
+       3.91
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "B. Je m'appelle Antoine.",
+     "en": "B. My name is Antoine.",
+     "start": 5.13,
+     "end": 6.91,
+     "words": [
+      [
+       "B.",
+       5.13,
+       5.36
+      ],
+      [
+       "Je",
+       5.38,
+       5.6
+      ],
+      [
+       "m'appelle",
+       5.62,
+       6.28
+      ],
+      [
+       "Antoine.",
+       6.3,
+       6.89
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "C. Je vais bien, merci.",
+     "en": "C. I'm fine, thanks.",
+     "start": 8.11,
+     "end": 10.47,
+     "words": [
+      [
+       "C.",
+       8.11,
+       8.42
+      ],
+      [
+       "Je",
+       8.44,
+       8.74
+      ],
+      [
+       "vais",
+       8.76,
+       9.23
+      ],
+      [
+       "bien,",
+       9.25,
+       9.8
+      ],
+      [
+       "merci.",
+       9.82,
+       10.45
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "D. Je suis canadien.",
+     "en": "D. I'm Canadian.",
+     "start": 11.67,
+     "end": 13.28,
+     "words": [
+      [
+       "D.",
+       11.67,
+       11.91
+      ],
+      [
+       "Je",
+       11.93,
+       12.17
+      ],
+      [
+       "suis",
+       12.19,
+       12.55
+      ],
+      [
+       "canadien.",
+       12.57,
+       13.26
+      ]
+     ]
+    }
+   ],
+   "duration": 14.5,
+   "highlight": "Je m'appelle Antoine",
+   "explanation": "Le passage clé : « Je m'appelle Antoine ». La bonne réponse est B.",
+   "explanation_en": "Key passage (highlighted in the transcript): « Je m'appelle Antoine » (“B. My name is Antoine.”). The correct answer is B."
   },
   {
    "n": 5,
    "level": "A2",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q05.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Question-réponse",
+   "prompt": "Écoutez et choisissez la bonne réponse.",
    "options": [
     "",
     "",
     "",
     ""
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 0,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Tu prends le bus ou tu viens à pied ?",
+     "en": "Are you taking the bus or walking?",
+     "start": 0.4,
+     "end": 2.33,
+     "words": [
+      [
+       "Tu",
+       0.4,
+       0.54
+      ],
+      [
+       "prends",
+       0.56,
+       0.86
+      ],
+      [
+       "le",
+       0.88,
+       1.02
+      ],
+      [
+       "bus",
+       1.04,
+       1.23
+      ],
+      [
+       "ou",
+       1.25,
+       1.39
+      ],
+      [
+       "tu",
+       1.41,
+       1.55
+      ],
+      [
+       "viens",
+       1.57,
+       1.83
+      ],
+      [
+       "à",
+       1.85,
+       1.95
+      ],
+      [
+       "pied",
+       1.97,
+       2.19
+      ],
+      [
+       "?",
+       2.21,
+       2.31
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "A. Je viens à pied, il fait beau aujourd'hui.",
+     "en": "A. I'm walking, the weather's nice today.",
+     "start": 3.53,
+     "end": 6.3,
+     "words": [
+      [
+       "A.",
+       3.53,
+       3.71
+      ],
+      [
+       "Je",
+       3.73,
+       3.92
+      ],
+      [
+       "viens",
+       3.94,
+       4.27
+      ],
+      [
+       "à",
+       4.29,
+       4.42
+      ],
+      [
+       "pied,",
+       4.44,
+       4.77
+      ],
+      [
+       "il",
+       4.79,
+       4.97
+      ],
+      [
+       "fait",
+       4.99,
+       5.28
+      ],
+      [
+       "beau",
+       5.3,
+       5.58
+      ],
+      [
+       "aujourd'hui.",
+       5.6,
+       6.28
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "B. Le bus est bleu.",
+     "en": "B. The bus is blue.",
+     "start": 7.5,
+     "end": 9.12,
+     "words": [
+      [
+       "B.",
+       7.5,
+       7.74
+      ],
+      [
+       "Le",
+       7.76,
+       8.0
+      ],
+      [
+       "bus",
+       8.02,
+       8.33
+      ],
+      [
+       "est",
+       8.35,
+       8.65
+      ],
+      [
+       "bleu.",
+       8.67,
+       9.1
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "C. J'ai eu mal aux pieds hier.",
+     "en": "C. My feet hurt yesterday.",
+     "start": 10.32,
+     "end": 12.44,
+     "words": [
+      [
+       "C.",
+       10.32,
+       10.52
+      ],
+      [
+       "J'ai",
+       10.54,
+       10.86
+      ],
+      [
+       "eu",
+       10.88,
+       11.08
+      ],
+      [
+       "mal",
+       11.1,
+       11.36
+      ],
+      [
+       "aux",
+       11.38,
+       11.64
+      ],
+      [
+       "pieds",
+       11.66,
+       12.03
+      ],
+      [
+       "hier.",
+       12.05,
+       12.42
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "D. Je viens de Montréal.",
+     "en": "D. I come from Montreal.",
+     "start": 13.64,
+     "end": 15.57,
+     "words": [
+      [
+       "D.",
+       13.64,
+       13.87
+      ],
+      [
+       "Je",
+       13.89,
+       14.13
+      ],
+      [
+       "viens",
+       14.15,
+       14.58
+      ],
+      [
+       "de",
+       14.6,
+       14.84
+      ],
+      [
+       "Montréal.",
+       14.86,
+       15.55
+      ]
+     ]
+    }
+   ],
+   "duration": 16.8,
+   "highlight": "Je viens à pied, il fait beau aujourd'hui",
+   "explanation": "Le passage clé : « Je viens à pied, il fait beau aujourd'hui ». La bonne réponse est A.",
+   "explanation_en": "Key passage (highlighted in the transcript): « Je viens à pied, il fait beau aujourd'hui » (“A. I'm walking, the weather's nice today.”). The correct answer is A."
   },
   {
    "n": 6,
    "level": "A2",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q06.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Question-réponse",
+   "prompt": "Écoutez et choisissez la bonne réponse.",
    "options": [
     "",
     "",
     "",
     ""
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 2,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Ce restaurant est vraiment bon. On revient la semaine prochaine ?",
+     "en": "This restaurant is really good. Shall we come back next week?",
+     "start": 0.4,
+     "end": 3.67,
+     "words": [
+      [
+       "Ce",
+       0.4,
+       0.55
+      ],
+      [
+       "restaurant",
+       0.57,
+       1.06
+      ],
+      [
+       "est",
+       1.08,
+       1.27
+      ],
+      [
+       "vraiment",
+       1.29,
+       1.7
+      ],
+      [
+       "bon.",
+       1.72,
+       1.95
+      ],
+      [
+       "On",
+       1.97,
+       2.12
+      ],
+      [
+       "revient",
+       2.14,
+       2.5
+      ],
+      [
+       "la",
+       2.52,
+       2.67
+      ],
+      [
+       "semaine",
+       2.69,
+       3.05
+      ],
+      [
+       "prochaine",
+       3.07,
+       3.52
+      ],
+      [
+       "?",
+       3.54,
+       3.65
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "A. Non, je n'ai pas de voiture.",
+     "en": "A. No, I don't have a car.",
+     "start": 4.87,
+     "end": 7.24,
+     "words": [
+      [
+       "A.",
+       4.87,
+       5.09
+      ],
+      [
+       "Non,",
+       5.11,
+       5.46
+      ],
+      [
+       "je",
+       5.48,
+       5.7
+      ],
+      [
+       "n'ai",
+       5.72,
+       6.06
+      ],
+      [
+       "pas",
+       6.08,
+       6.37
+      ],
+      [
+       "de",
+       6.39,
+       6.61
+      ],
+      [
+       "voiture.",
+       6.63,
+       7.22
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "B. Il est loin de la gare.",
+     "en": "B. It's far from the station.",
+     "start": 8.44,
+     "end": 10.03,
+     "words": [
+      [
+       "B.",
+       8.44,
+       8.6
+      ],
+      [
+       "Il",
+       8.62,
+       8.79
+      ],
+      [
+       "est",
+       8.81,
+       9.02
+      ],
+      [
+       "loin",
+       9.04,
+       9.31
+      ],
+      [
+       "de",
+       9.33,
+       9.49
+      ],
+      [
+       "la",
+       9.51,
+       9.68
+      ],
+      [
+       "gare.",
+       9.7,
+       10.01
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "C. Bonne idée, mais réservons, il y a beaucoup de monde.",
+     "en": "C. Good idea, but let's book, it's very busy.",
+     "start": 11.23,
+     "end": 15.2,
+     "words": [
+      [
+       "C.",
+       11.23,
+       11.44
+      ],
+      [
+       "Bonne",
+       11.46,
+       11.85
+      ],
+      [
+       "idée,",
+       11.87,
+       12.26
+      ],
+      [
+       "mais",
+       12.28,
+       12.61
+      ],
+      [
+       "réservons,",
+       12.63,
+       13.31
+      ],
+      [
+       "il",
+       13.33,
+       13.55
+      ],
+      [
+       "y",
+       13.57,
+       13.72
+      ],
+      [
+       "a",
+       13.74,
+       13.9
+      ],
+      [
+       "beaucoup",
+       13.92,
+       14.48
+      ],
+      [
+       "de",
+       14.5,
+       14.72
+      ],
+      [
+       "monde.",
+       14.74,
+       15.18
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "D. J'ai pris le poisson.",
+     "en": "D. I had the fish.",
+     "start": 16.4,
+     "end": 18.23,
+     "words": [
+      [
+       "D.",
+       16.4,
+       16.63
+      ],
+      [
+       "J'ai",
+       16.65,
+       16.99
+      ],
+      [
+       "pris",
+       17.01,
+       17.36
+      ],
+      [
+       "le",
+       17.38,
+       17.6
+      ],
+      [
+       "poisson.",
+       17.62,
+       18.21
+      ]
+     ]
+    }
+   ],
+   "duration": 19.4,
+   "highlight": "Bonne idée, mais réservons, il y a beaucoup de monde",
+   "explanation": "Le passage clé : « Bonne idée, mais réservons, il y a beaucoup de monde ». La bonne réponse est C.",
+   "explanation_en": "Key passage (highlighted in the transcript): « Bonne idée, mais réservons, il y a beaucoup de monde » (“C. Good idea, but let's book, it's very busy.”). The correct answer is C."
   },
   {
    "n": 7,
    "level": "A2",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q07.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Question-réponse",
+   "prompt": "Écoutez et choisissez la bonne réponse.",
    "options": [
     "",
     "",
     "",
     ""
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 3,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Allô ? Je voudrais parler à Madame Côté, s'il vous plaît.",
+     "en": "Hello? I'd like to speak to Mrs Côté, please.",
+     "start": 0.4,
+     "end": 3.78,
+     "words": [
+      [
+       "Allô",
+       0.4,
+       0.67
+      ],
+      [
+       "?",
+       0.69,
+       0.82
+      ],
+      [
+       "Je",
+       0.84,
+       1.02
+      ],
+      [
+       "voudrais",
+       1.04,
+       1.51
+      ],
+      [
+       "parler",
+       1.53,
+       1.9
+      ],
+      [
+       "à",
+       1.92,
+       2.05
+      ],
+      [
+       "Madame",
+       2.07,
+       2.44
+      ],
+      [
+       "Côté,",
+       2.46,
+       2.78
+      ],
+      [
+       "s'il",
+       2.8,
+       3.07
+      ],
+      [
+       "vous",
+       3.09,
+       3.37
+      ],
+      [
+       "plaît.",
+       3.39,
+       3.76
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "A. Elle a quarante ans.",
+     "en": "A. She's forty.",
+     "start": 4.98,
+     "end": 6.3,
+     "words": [
+      [
+       "A.",
+       4.98,
+       5.14
+      ],
+      [
+       "Elle",
+       5.16,
+       5.42
+      ],
+      [
+       "a",
+       5.44,
+       5.55
+      ],
+      [
+       "quarante",
+       5.57,
+       6.01
+      ],
+      [
+       "ans.",
+       6.03,
+       6.28
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "B. Merci beaucoup, au revoir.",
+     "en": "B. Thank you very much, goodbye.",
+     "start": 7.5,
+     "end": 9.73,
+     "words": [
+      [
+       "B.",
+       7.5,
+       7.74
+      ],
+      [
+       "Merci",
+       7.76,
+       8.18
+      ],
+      [
+       "beaucoup,",
+       8.2,
+       8.88
+      ],
+      [
+       "au",
+       8.9,
+       9.14
+      ],
+      [
+       "revoir.",
+       9.16,
+       9.71
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "C. Elle habite au troisième étage.",
+     "en": "C. She lives on the third floor.",
+     "start": 10.93,
+     "end": 12.97,
+     "words": [
+      [
+       "C.",
+       10.93,
+       11.11
+      ],
+      [
+       "Elle",
+       11.13,
+       11.41
+      ],
+      [
+       "habite",
+       11.43,
+       11.81
+      ],
+      [
+       "au",
+       11.83,
+       12.01
+      ],
+      [
+       "troisième",
+       12.03,
+       12.56
+      ],
+      [
+       "étage.",
+       12.58,
+       12.95
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "D. Un instant, je vous la passe.",
+     "en": "D. One moment, I'll put you through.",
+     "start": 14.17,
+     "end": 16.21,
+     "words": [
+      [
+       "D.",
+       14.17,
+       14.36
+      ],
+      [
+       "Un",
+       14.38,
+       14.56
+      ],
+      [
+       "instant,",
+       14.58,
+       15.07
+      ],
+      [
+       "je",
+       15.09,
+       15.27
+      ],
+      [
+       "vous",
+       15.29,
+       15.58
+      ],
+      [
+       "la",
+       15.6,
+       15.78
+      ],
+      [
+       "passe.",
+       15.8,
+       16.19
+      ]
+     ]
+    }
+   ],
+   "duration": 17.4,
+   "highlight": "Un instant, je vous la passe",
+   "explanation": "Le passage clé : « Un instant, je vous la passe ». La bonne réponse est D.",
+   "explanation_en": "Key passage (highlighted in the transcript): « Un instant, je vous la passe » (“D. One moment, I'll put you through.”). The correct answer is D."
   },
   {
    "n": 8,
    "level": "A2",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q08.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Question-réponse",
+   "prompt": "Écoutez et choisissez la bonne réponse.",
    "options": [
     "",
     "",
     "",
     ""
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 1,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Il fait froid ici. Tu peux fermer la fenêtre ?",
+     "en": "It's cold in here. Can you close the window?",
+     "start": 0.4,
+     "end": 3.13,
+     "words": [
+      [
+       "Il",
+       0.4,
+       0.57
+      ],
+      [
+       "fait",
+       0.59,
+       0.86
+      ],
+      [
+       "froid",
+       0.88,
+       1.2
+      ],
+      [
+       "ici.",
+       1.22,
+       1.48
+      ],
+      [
+       "Tu",
+       1.5,
+       1.67
+      ],
+      [
+       "peux",
+       1.69,
+       1.96
+      ],
+      [
+       "fermer",
+       1.98,
+       2.35
+      ],
+      [
+       "la",
+       2.37,
+       2.54
+      ],
+      [
+       "fenêtre",
+       2.56,
+       2.97
+      ],
+      [
+       "?",
+       2.99,
+       3.11
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "A. Oui, il fait très chaud.",
+     "en": "A. Yes, it's very hot.",
+     "start": 4.33,
+     "end": 6.35,
+     "words": [
+      [
+       "A.",
+       4.33,
+       4.55
+      ],
+      [
+       "Oui,",
+       4.57,
+       4.91
+      ],
+      [
+       "il",
+       4.93,
+       5.14
+      ],
+      [
+       "fait",
+       5.16,
+       5.5
+      ],
+      [
+       "très",
+       5.52,
+       5.85
+      ],
+      [
+       "chaud.",
+       5.87,
+       6.33
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "B. Bien sûr, tout de suite.",
+     "en": "B. Of course, right away.",
+     "start": 7.55,
+     "end": 9.81,
+     "words": [
+      [
+       "B.",
+       7.55,
+       7.79
+      ],
+      [
+       "Bien",
+       7.81,
+       8.19
+      ],
+      [
+       "sûr,",
+       8.21,
+       8.59
+      ],
+      [
+       "tout",
+       8.61,
+       8.99
+      ],
+      [
+       "de",
+       9.01,
+       9.26
+      ],
+      [
+       "suite.",
+       9.28,
+       9.79
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "C. La fenêtre est grande.",
+     "en": "C. The window is big.",
+     "start": 11.01,
+     "end": 12.75,
+     "words": [
+      [
+       "C.",
+       11.01,
+       11.22
+      ],
+      [
+       "La",
+       11.24,
+       11.44
+      ],
+      [
+       "fenêtre",
+       11.46,
+       11.95
+      ],
+      [
+       "est",
+       11.97,
+       12.23
+      ],
+      [
+       "grande.",
+       12.25,
+       12.73
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "D. J'ai froid aux mains.",
+     "en": "D. My hands are cold.",
+     "start": 13.95,
+     "end": 15.47,
+     "words": [
+      [
+       "D.",
+       13.95,
+       14.13
+      ],
+      [
+       "J'ai",
+       14.15,
+       14.44
+      ],
+      [
+       "froid",
+       14.46,
+       14.79
+      ],
+      [
+       "aux",
+       14.81,
+       15.04
+      ],
+      [
+       "mains.",
+       15.06,
+       15.45
+      ]
+     ]
+    }
+   ],
+   "duration": 16.7,
+   "highlight": "Bien sûr, tout de suite",
+   "explanation": "Le passage clé : « Bien sûr, tout de suite ». La bonne réponse est B.",
+   "explanation_en": "Key passage (highlighted in the transcript): « Bien sûr, tout de suite » (“B. Of course, right away.”). The correct answer is B."
   },
   {
    "n": 9,
    "level": "A2",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q09.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Question-réponse",
+   "prompt": "Écoutez et choisissez la bonne réponse.",
    "options": [
     "",
     "",
     "",
     ""
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 0,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Félicitations ! J'ai appris que tu as eu ton permis de conduire.",
+     "en": "Congratulations! I heard you passed your driving test.",
+     "start": 0.4,
+     "end": 3.67,
+     "words": [
+      [
+       "Félicitations",
+       0.4,
+       1.02
+      ],
+      [
+       "!",
+       1.04,
+       1.15
+      ],
+      [
+       "J'ai",
+       1.17,
+       1.4
+      ],
+      [
+       "appris",
+       1.42,
+       1.74
+      ],
+      [
+       "que",
+       1.76,
+       1.95
+      ],
+      [
+       "tu",
+       1.97,
+       2.12
+      ],
+      [
+       "as",
+       2.14,
+       2.29
+      ],
+      [
+       "eu",
+       2.31,
+       2.46
+      ],
+      [
+       "ton",
+       2.48,
+       2.68
+      ],
+      [
+       "permis",
+       2.7,
+       3.02
+      ],
+      [
+       "de",
+       3.04,
+       3.19
+      ],
+      [
+       "conduire.",
+       3.21,
+       3.65
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "A. Merci ! J'ai réussi du premier coup.",
+     "en": "A. Thanks! I passed first time.",
+     "start": 4.87,
+     "end": 7.5,
+     "words": [
+      [
+       "A.",
+       4.87,
+       5.07
+      ],
+      [
+       "Merci",
+       5.09,
+       5.46
+      ],
+      [
+       "!",
+       5.48,
+       5.62
+      ],
+      [
+       "J'ai",
+       5.64,
+       5.95
+      ],
+      [
+       "réussi",
+       5.97,
+       6.39
+      ],
+      [
+       "du",
+       6.41,
+       6.61
+      ],
+      [
+       "premier",
+       6.63,
+       7.1
+      ],
+      [
+       "coup.",
+       7.12,
+       7.48
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "B. Non, je ne bois pas d'alcool.",
+     "en": "B. No, I don't drink alcohol.",
+     "start": 8.7,
+     "end": 10.93,
+     "words": [
+      [
+       "B.",
+       8.7,
+       8.91
+      ],
+      [
+       "Non,",
+       8.93,
+       9.24
+      ],
+      [
+       "je",
+       9.26,
+       9.46
+      ],
+      [
+       "ne",
+       9.48,
+       9.68
+      ],
+      [
+       "bois",
+       9.7,
+       10.02
+      ],
+      [
+       "pas",
+       10.04,
+       10.29
+      ],
+      [
+       "d'alcool.",
+       10.31,
+       10.91
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "C. Ma voiture est en panne.",
+     "en": "C. My car has broken down.",
+     "start": 12.13,
+     "end": 14.14,
+     "words": [
+      [
+       "C.",
+       12.13,
+       12.34
+      ],
+      [
+       "Ma",
+       12.36,
+       12.58
+      ],
+      [
+       "voiture",
+       12.6,
+       13.11
+      ],
+      [
+       "est",
+       13.13,
+       13.41
+      ],
+      [
+       "en",
+       13.43,
+       13.64
+      ],
+      [
+       "panne.",
+       13.66,
+       14.12
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "D. Je préfère le train.",
+     "en": "D. I prefer the train.",
+     "start": 15.34,
+     "end": 17.13,
+     "words": [
+      [
+       "D.",
+       15.34,
+       15.56
+      ],
+      [
+       "Je",
+       15.58,
+       15.81
+      ],
+      [
+       "préfère",
+       15.83,
+       16.37
+      ],
+      [
+       "le",
+       16.39,
+       16.62
+      ],
+      [
+       "train.",
+       16.64,
+       17.11
+      ]
+     ]
+    }
+   ],
+   "duration": 18.3,
+   "highlight": "Merci ! J'ai réussi du premier coup",
+   "explanation": "Le passage clé : « Merci ! J'ai réussi du premier coup ». La bonne réponse est A.",
+   "explanation_en": "Key passage (highlighted in the transcript): « Merci ! J'ai réussi du premier coup » (“A. Thanks! I passed first time.”). The correct answer is A."
   },
   {
    "n": 10,
    "level": "A2",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q10.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "À quelle heure ferme le magasin ?",
+   "prompt_en": "What time does the store close?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "À huit heures.",
+    "À vingt heures quarante-cinq.",
+    "À vingt et une heures.",
+    "À vingt et une heures quinze."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 2,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Chers clients, notre magasin fermera ses portes dans quinze minutes, à vingt et une heures.",
+     "en": "Dear customers, our store will close in fifteen minutes, at 9 p.m.",
+     "start": 0.4,
+     "end": 5.91,
+     "words": [
+      [
+       "Chers",
+       0.4,
+       0.74
+      ],
+      [
+       "clients,",
+       0.76,
+       1.26
+      ],
+      [
+       "notre",
+       1.28,
+       1.62
+      ],
+      [
+       "magasin",
+       1.64,
+       2.08
+      ],
+      [
+       "fermera",
+       2.1,
+       2.54
+      ],
+      [
+       "ses",
+       2.56,
+       2.8
+      ],
+      [
+       "portes",
+       2.82,
+       3.21
+      ],
+      [
+       "dans",
+       3.23,
+       3.52
+      ],
+      [
+       "quinze",
+       3.54,
+       3.93
+      ],
+      [
+       "minutes,",
+       3.95,
+       4.45
+      ],
+      [
+       "à",
+       4.47,
+       4.6
+      ],
+      [
+       "vingt",
+       4.62,
+       4.96
+      ],
+      [
+       "et",
+       4.98,
+       5.17
+      ],
+      [
+       "une",
+       5.19,
+       5.42
+      ],
+      [
+       "heures.",
+       5.44,
+       5.89
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Merci de vous diriger vers les caisses. Demain, nous serons ouverts dès huit heures.",
+     "en": "Please make your way to the checkouts. Tomorrow, we'll be open from 8 a.m.",
+     "start": 6.16,
+     "end": 10.48,
+     "words": [
+      [
+       "Merci",
+       6.16,
+       6.44
+      ],
+      [
+       "de",
+       6.46,
+       6.62
+      ],
+      [
+       "vous",
+       6.64,
+       6.88
+      ],
+      [
+       "diriger",
+       6.9,
+       7.27
+      ],
+      [
+       "vers",
+       7.29,
+       7.54
+      ],
+      [
+       "les",
+       7.56,
+       7.75
+      ],
+      [
+       "caisses.",
+       7.77,
+       8.19
+      ],
+      [
+       "Demain,",
+       8.21,
+       8.58
+      ],
+      [
+       "nous",
+       8.6,
+       8.85
+      ],
+      [
+       "serons",
+       8.87,
+       9.19
+      ],
+      [
+       "ouverts",
+       9.21,
+       9.59
+      ],
+      [
+       "dès",
+       9.61,
+       9.81
+      ],
+      [
+       "huit",
+       9.83,
+       10.07
+      ],
+      [
+       "heures.",
+       10.09,
+       10.46
+      ]
+     ]
+    }
+   ],
+   "duration": 11.0,
+   "highlight": "notre magasin fermera ses portes dans quinze minutes, à vingt et une heures",
+   "explanation": "Le passage clé : « notre magasin fermera ses portes dans quinze minutes, à vingt et une heures ». La bonne réponse est C : « À vingt et une heures. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « notre magasin fermera ses portes dans quinze minutes, à vingt et une heures » (“Dear customers, our store will close in fifteen minutes, at 9 p.m.”). The correct answer is C."
   },
   {
    "n": 11,
    "level": "B1",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q11.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Que propose le garage ?",
+   "prompt_en": "What does the garage suggest?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "De vendre la voiture.",
+    "De changer les pneus.",
+    "De revenir dans un mois.",
+    "De réparer les freins demain."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 3,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Bonjour Monsieur Tremblay, c'est le garage Lapointe.",
+     "en": "Hello Mr Tremblay, it's Lapointe garage.",
+     "start": 0.4,
+     "end": 3.43,
+     "words": [
+      [
+       "Bonjour",
+       0.4,
+       0.83
+      ],
+      [
+       "Monsieur",
+       0.85,
+       1.34
+      ],
+      [
+       "Tremblay,",
+       1.36,
+       1.89
+      ],
+      [
+       "c'est",
+       1.91,
+       2.25
+      ],
+      [
+       "le",
+       2.27,
+       2.45
+      ],
+      [
+       "garage",
+       2.47,
+       2.85
+      ],
+      [
+       "Lapointe.",
+       2.87,
+       3.41
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Nous avons vérifié votre voiture : il faut changer les freins avant, ce n'est pas prudent de rouler comme ça.",
+     "en": "We've checked your car: the front brakes need changing, it isn't safe to drive like that.",
+     "start": 3.68,
+     "end": 9.27,
+     "words": [
+      [
+       "Nous",
+       3.68,
+       3.92
+      ],
+      [
+       "avons",
+       3.94,
+       4.22
+      ],
+      [
+       "vérifié",
+       4.24,
+       4.6
+      ],
+      [
+       "votre",
+       4.62,
+       4.91
+      ],
+      [
+       "voiture",
+       4.93,
+       5.29
+      ],
+      [
+       ":",
+       5.31,
+       5.42
+      ],
+      [
+       "il",
+       5.44,
+       5.59
+      ],
+      [
+       "faut",
+       5.61,
+       5.85
+      ],
+      [
+       "changer",
+       5.87,
+       6.24
+      ],
+      [
+       "les",
+       6.26,
+       6.45
+      ],
+      [
+       "freins",
+       6.47,
+       6.8
+      ],
+      [
+       "avant,",
+       6.82,
+       7.14
+      ],
+      [
+       "ce",
+       7.16,
+       7.32
+      ],
+      [
+       "n'est",
+       7.34,
+       7.62
+      ],
+      [
+       "pas",
+       7.64,
+       7.83
+      ],
+      [
+       "prudent",
+       7.85,
+       8.22
+      ],
+      [
+       "de",
+       8.24,
+       8.39
+      ],
+      [
+       "rouler",
+       8.41,
+       8.74
+      ],
+      [
+       "comme",
+       8.76,
+       9.04
+      ],
+      [
+       "ça.",
+       9.06,
+       9.25
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Nous pouvons faire la réparation demain matin. Rappelez-nous pour nous donner votre accord.",
+     "en": "We can do the repair tomorrow morning. Call us back to give us your approval.",
+     "start": 9.52,
+     "end": 14.02,
+     "words": [
+      [
+       "Nous",
+       9.52,
+       9.76
+      ],
+      [
+       "pouvons",
+       9.78,
+       10.15
+      ],
+      [
+       "faire",
+       10.17,
+       10.45
+      ],
+      [
+       "la",
+       10.47,
+       10.62
+      ],
+      [
+       "réparation",
+       10.64,
+       11.13
+      ],
+      [
+       "demain",
+       11.15,
+       11.47
+      ],
+      [
+       "matin.",
+       11.49,
+       11.82
+      ],
+      [
+       "Rappelez-nous",
+       11.84,
+       12.46
+      ],
+      [
+       "pour",
+       12.48,
+       12.72
+      ],
+      [
+       "nous",
+       12.74,
+       12.97
+      ],
+      [
+       "donner",
+       12.99,
+       13.32
+      ],
+      [
+       "votre",
+       13.34,
+       13.62
+      ],
+      [
+       "accord.",
+       13.64,
+       14.0
+      ]
+     ]
+    }
+   ],
+   "duration": 14.6,
+   "highlight": "Nous pouvons faire la réparation demain matin",
+   "explanation": "Le passage clé : « Nous pouvons faire la réparation demain matin ». La bonne réponse est D : « De réparer les freins demain. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « Nous pouvons faire la réparation demain matin » (“We can do the repair tomorrow morning. Call us back to give us your approval.”). The correct answer is D."
   },
   {
    "n": 12,
    "level": "B1",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q12.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Pourquoi Emma est-elle contente ?",
+   "prompt_en": "Why is Emma happy?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Elle a trouvé un travail.",
+    "Elle a été admise à l'université.",
+    "Elle part en vacances.",
+    "Elle a gagné un concours."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 1,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Tu as l'air de bonne humeur, Emma !",
+     "en": "You seem in a good mood, Emma!",
+     "start": 0.4,
+     "end": 2.38,
+     "words": [
+      [
+       "Tu",
+       0.4,
+       0.56
+      ],
+      [
+       "as",
+       0.58,
+       0.74
+      ],
+      [
+       "l'air",
+       0.76,
+       1.05
+      ],
+      [
+       "de",
+       1.07,
+       1.23
+      ],
+      [
+       "bonne",
+       1.25,
+       1.55
+      ],
+      [
+       "humeur,",
+       1.57,
+       1.95
+      ],
+      [
+       "Emma",
+       1.97,
+       2.22
+      ],
+      [
+       "!",
+       2.24,
+       2.36
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Oui ! J'ai reçu la lettre de l'université ce matin : je suis acceptée en médecine !",
+     "en": "Yes! I got the letter from the university this morning: I've been accepted into medicine!",
+     "start": 2.93,
+     "end": 7.4,
+     "words": [
+      [
+       "Oui",
+       2.93,
+       3.13
+      ],
+      [
+       "!",
+       3.15,
+       3.26
+      ],
+      [
+       "J'ai",
+       3.28,
+       3.53
+      ],
+      [
+       "reçu",
+       3.55,
+       3.79
+      ],
+      [
+       "la",
+       3.81,
+       3.97
+      ],
+      [
+       "lettre",
+       3.99,
+       4.32
+      ],
+      [
+       "de",
+       4.34,
+       4.5
+      ],
+      [
+       "l'université",
+       4.52,
+       5.12
+      ],
+      [
+       "ce",
+       5.14,
+       5.3
+      ],
+      [
+       "matin",
+       5.32,
+       5.61
+      ],
+      [
+       ":",
+       5.63,
+       5.74
+      ],
+      [
+       "je",
+       5.76,
+       5.92
+      ],
+      [
+       "suis",
+       5.94,
+       6.19
+      ],
+      [
+       "acceptée",
+       6.21,
+       6.63
+      ],
+      [
+       "en",
+       6.65,
+       6.81
+      ],
+      [
+       "médecine",
+       6.83,
+       7.25
+      ],
+      [
+       "!",
+       7.27,
+       7.38
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Bravo ! Après tout ce travail, tu le mérites.",
+     "en": "Well done! After all that work, you deserve it.",
+     "start": 7.95,
+     "end": 10.91,
+     "words": [
+      [
+       "Bravo",
+       7.95,
+       8.31
+      ],
+      [
+       "!",
+       8.33,
+       8.47
+      ],
+      [
+       "Après",
+       8.49,
+       8.85
+      ],
+      [
+       "tout",
+       8.87,
+       9.17
+      ],
+      [
+       "ce",
+       9.19,
+       9.39
+      ],
+      [
+       "travail,",
+       9.41,
+       9.92
+      ],
+      [
+       "tu",
+       9.94,
+       10.14
+      ],
+      [
+       "le",
+       10.16,
+       10.36
+      ],
+      [
+       "mérites.",
+       10.38,
+       10.89
+      ]
+     ]
+    }
+   ],
+   "duration": 11.5,
+   "highlight": "je suis acceptée en médecine",
+   "explanation": "Le passage clé : « je suis acceptée en médecine ». La bonne réponse est B : « Elle a été admise à l'université. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « je suis acceptée en médecine » (“Yes! I got the letter from the university this morning: I've been accepted into medicine!”). The correct answer is B."
   },
   {
    "n": 13,
    "level": "B1",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q13.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Quel temps fera-t-il demain après-midi ?",
+   "prompt_en": "What will the weather be like tomorrow afternoon?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Ensoleillé et doux.",
+    "Pluvieux et froid.",
+    "Nuageux avec des averses.",
+    "Neigeux."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 0,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Voici la météo pour demain.",
+     "en": "Here's the weather for tomorrow.",
+     "start": 0.4,
+     "end": 1.82,
+     "words": [
+      [
+       "Voici",
+       0.4,
+       0.68
+      ],
+      [
+       "la",
+       0.7,
+       0.85
+      ],
+      [
+       "météo",
+       0.87,
+       1.15
+      ],
+      [
+       "pour",
+       1.17,
+       1.41
+      ],
+      [
+       "demain.",
+       1.43,
+       1.8
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Le matin, le ciel sera nuageux avec quelques averses.",
+     "en": "In the morning, the sky will be cloudy with a few showers.",
+     "start": 2.07,
+     "end": 5.12,
+     "words": [
+      [
+       "Le",
+       2.07,
+       2.24
+      ],
+      [
+       "matin,",
+       2.26,
+       2.63
+      ],
+      [
+       "le",
+       2.65,
+       2.82
+      ],
+      [
+       "ciel",
+       2.84,
+       3.11
+      ],
+      [
+       "sera",
+       3.13,
+       3.41
+      ],
+      [
+       "nuageux",
+       3.43,
+       3.84
+      ],
+      [
+       "avec",
+       3.86,
+       4.13
+      ],
+      [
+       "quelques",
+       4.15,
+       4.62
+      ],
+      [
+       "averses.",
+       4.64,
+       5.1
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "L'après-midi, le soleil reviendra sur l'ensemble de la région, avec des températures autour de vingt-deux degrés.",
+     "en": "In the afternoon, the sun will return across the whole region, with temperatures around twenty-two degrees.",
+     "start": 5.37,
+     "end": 11.18,
+     "words": [
+      [
+       "L'après-midi,",
+       5.37,
+       6.02
+      ],
+      [
+       "le",
+       6.04,
+       6.2
+      ],
+      [
+       "soleil",
+       6.22,
+       6.56
+      ],
+      [
+       "reviendra",
+       6.58,
+       7.05
+      ],
+      [
+       "sur",
+       7.07,
+       7.27
+      ],
+      [
+       "l'ensemble",
+       7.29,
+       7.81
+      ],
+      [
+       "de",
+       7.83,
+       7.99
+      ],
+      [
+       "la",
+       8.01,
+       8.17
+      ],
+      [
+       "région,",
+       8.19,
+       8.57
+      ],
+      [
+       "avec",
+       8.59,
+       8.83
+      ],
+      [
+       "des",
+       8.85,
+       9.06
+      ],
+      [
+       "températures",
+       9.08,
+       9.68
+      ],
+      [
+       "autour",
+       9.7,
+       10.04
+      ],
+      [
+       "de",
+       10.06,
+       10.22
+      ],
+      [
+       "vingt-deux",
+       10.24,
+       10.75
+      ],
+      [
+       "degrés.",
+       10.77,
+       11.16
+      ]
+     ]
+    }
+   ],
+   "duration": 11.7,
+   "highlight": "L'après-midi, le soleil reviendra sur l'ensemble de la région",
+   "explanation": "Le passage clé : « L'après-midi, le soleil reviendra sur l'ensemble de la région ». La bonne réponse est A : « Ensoleillé et doux. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « L'après-midi, le soleil reviendra sur l'ensemble de la région » (“In the afternoon, the sun will return across the whole region, with temperatures around twenty-two degrees.”). The correct answer is A."
   },
   {
    "n": 14,
    "level": "B1",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q14.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Qu'est-ce que Lina aime dans son quartier ?",
+   "prompt_en": "What does Lina like about her neighbourhood?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Les loyers bas.",
+    "Le calme.",
+    "La possibilité de tout faire à pied.",
+    "Les grands parcs."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 2,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Lina, vous habitez dans le quartier Saint-Roch à Québec. Pourquoi ce choix ?",
+     "en": "Lina, you live in the Saint-Roch neighbourhood in Quebec City. Why this choice?",
+     "start": 0.4,
+     "end": 4.87,
+     "words": [
+      [
+       "Lina,",
+       0.4,
+       0.73
+      ],
+      [
+       "vous",
+       0.75,
+       1.03
+      ],
+      [
+       "habitez",
+       1.05,
+       1.47
+      ],
+      [
+       "dans",
+       1.49,
+       1.77
+      ],
+      [
+       "le",
+       1.79,
+       1.97
+      ],
+      [
+       "quartier",
+       1.99,
+       2.47
+      ],
+      [
+       "Saint-Roch",
+       2.49,
+       3.06
+      ],
+      [
+       "à",
+       3.08,
+       3.21
+      ],
+      [
+       "Québec.",
+       3.23,
+       3.66
+      ],
+      [
+       "Pourquoi",
+       3.68,
+       4.15
+      ],
+      [
+       "ce",
+       4.17,
+       4.35
+      ],
+      [
+       "choix",
+       4.37,
+       4.7
+      ],
+      [
+       "?",
+       4.72,
+       4.85
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Les loyers ont beaucoup augmenté, donc ce n'est pas pour le prix !",
+     "en": "Rents have gone up a lot, so it's not for the price!",
+     "start": 5.42,
+     "end": 8.97,
+     "words": [
+      [
+       "Les",
+       5.42,
+       5.62
+      ],
+      [
+       "loyers",
+       5.64,
+       5.98
+      ],
+      [
+       "ont",
+       6.0,
+       6.2
+      ],
+      [
+       "beaucoup",
+       6.22,
+       6.64
+      ],
+      [
+       "augmenté,",
+       6.66,
+       7.13
+      ],
+      [
+       "donc",
+       7.15,
+       7.39
+      ],
+      [
+       "ce",
+       7.41,
+       7.57
+      ],
+      [
+       "n'est",
+       7.59,
+       7.88
+      ],
+      [
+       "pas",
+       7.9,
+       8.1
+      ],
+      [
+       "pour",
+       8.12,
+       8.37
+      ],
+      [
+       "le",
+       8.39,
+       8.55
+      ],
+      [
+       "prix",
+       8.57,
+       8.81
+      ],
+      [
+       "!",
+       8.83,
+       8.95
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "J'adore surtout pouvoir tout faire à pied : le marché, la bibliothèque, les cafés, mon travail. Je n'ai même plus de voiture.",
+     "en": "Above all, I love being able to do everything on foot: the market, the library, cafés, my work. I don't even have a car any more.",
+     "start": 9.22,
+     "end": 16.25,
+     "words": [
+      [
+       "J'adore",
+       9.22,
+       9.62
+      ],
+      [
+       "surtout",
+       9.64,
+       10.05
+      ],
+      [
+       "pouvoir",
+       10.07,
+       10.48
+      ],
+      [
+       "tout",
+       10.5,
+       10.76
+      ],
+      [
+       "faire",
+       10.78,
+       11.1
+      ],
+      [
+       "à",
+       11.12,
+       11.24
+      ],
+      [
+       "pied",
+       11.26,
+       11.52
+      ],
+      [
+       ":",
+       11.54,
+       11.67
+      ],
+      [
+       "le",
+       11.69,
+       11.86
+      ],
+      [
+       "marché,",
+       11.88,
+       12.29
+      ],
+      [
+       "la",
+       12.31,
+       12.48
+      ],
+      [
+       "bibliothèque,",
+       12.5,
+       13.19
+      ],
+      [
+       "les",
+       13.21,
+       13.43
+      ],
+      [
+       "cafés,",
+       13.45,
+       13.81
+      ],
+      [
+       "mon",
+       13.83,
+       14.04
+      ],
+      [
+       "travail.",
+       14.06,
+       14.52
+      ],
+      [
+       "Je",
+       14.54,
+       14.71
+      ],
+      [
+       "n'ai",
+       14.73,
+       14.99
+      ],
+      [
+       "même",
+       15.01,
+       15.28
+      ],
+      [
+       "plus",
+       15.3,
+       15.56
+      ],
+      [
+       "de",
+       15.58,
+       15.75
+      ],
+      [
+       "voiture.",
+       15.77,
+       16.23
+      ]
+     ]
+    }
+   ],
+   "duration": 16.8,
+   "highlight": "J'adore surtout pouvoir tout faire à pied",
+   "explanation": "Le passage clé : « J'adore surtout pouvoir tout faire à pied ». La bonne réponse est C : « La possibilité de tout faire à pied. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « J'adore surtout pouvoir tout faire à pied » (“Above all, I love being able to do everything on foot: the market, the library, cafés, my work. I don't even have a car any more.”). The correct answer is C."
   },
   {
    "n": 15,
    "level": "B1",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q15.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Que faut-il faire pour participer ?",
+   "prompt_en": "What do you have to do to take part?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Apporter ses propres gants.",
+    "S'inscrire en ligne avant jeudi.",
+    "Téléphoner à la mairie samedi.",
+    "Payer une petite participation."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 1,
+   "transcript": [
+    {
+     "who": "",
+     "t": "La ville organise un grand nettoyage des berges de la rivière samedi prochain.",
+     "en": "The city is organising a big riverbank clean-up next Saturday.",
+     "start": 0.4,
+     "end": 4.41,
+     "words": [
+      [
+       "La",
+       0.4,
+       0.55
+      ],
+      [
+       "ville",
+       0.57,
+       0.86
+      ],
+      [
+       "organise",
+       0.88,
+       1.3
+      ],
+      [
+       "un",
+       1.32,
+       1.47
+      ],
+      [
+       "grand",
+       1.49,
+       1.78
+      ],
+      [
+       "nettoyage",
+       1.8,
+       2.26
+      ],
+      [
+       "des",
+       2.28,
+       2.47
+      ],
+      [
+       "berges",
+       2.49,
+       2.82
+      ],
+      [
+       "de",
+       2.84,
+       3.0
+      ],
+      [
+       "la",
+       3.02,
+       3.17
+      ],
+      [
+       "rivière",
+       3.19,
+       3.56
+      ],
+      [
+       "samedi",
+       3.58,
+       3.91
+      ],
+      [
+       "prochain.",
+       3.93,
+       4.39
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Gants et sacs seront fournis sur place.",
+     "en": "Gloves and bags will be provided on site.",
+     "start": 4.66,
+     "end": 6.9,
+     "words": [
+      [
+       "Gants",
+       4.66,
+       4.98
+      ],
+      [
+       "et",
+       5.0,
+       5.17
+      ],
+      [
+       "sacs",
+       5.19,
+       5.45
+      ],
+      [
+       "seront",
+       5.47,
+       5.83
+      ],
+      [
+       "fournis",
+       5.85,
+       6.26
+      ],
+      [
+       "sur",
+       6.28,
+       6.5
+      ],
+      [
+       "place.",
+       6.52,
+       6.88
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Pour participer, il suffit de s'inscrire avant jeudi sur le site de la mairie.",
+     "en": "To take part, just register before Thursday on the city hall website.",
+     "start": 7.15,
+     "end": 11.54,
+     "words": [
+      [
+       "Pour",
+       7.15,
+       7.41
+      ],
+      [
+       "participer,",
+       7.43,
+       8.03
+      ],
+      [
+       "il",
+       8.05,
+       8.22
+      ],
+      [
+       "suffit",
+       8.24,
+       8.59
+      ],
+      [
+       "de",
+       8.61,
+       8.78
+      ],
+      [
+       "s'inscrire",
+       8.8,
+       9.35
+      ],
+      [
+       "avant",
+       9.37,
+       9.68
+      ],
+      [
+       "jeudi",
+       9.7,
+       10.01
+      ],
+      [
+       "sur",
+       10.03,
+       10.24
+      ],
+      [
+       "le",
+       10.26,
+       10.43
+      ],
+      [
+       "site",
+       10.45,
+       10.72
+      ],
+      [
+       "de",
+       10.74,
+       10.91
+      ],
+      [
+       "la",
+       10.93,
+       11.09
+      ],
+      [
+       "mairie.",
+       11.11,
+       11.52
+      ]
+     ]
+    }
+   ],
+   "duration": 12.1,
+   "highlight": "il suffit de s'inscrire avant jeudi sur le site de la mairie",
+   "explanation": "Le passage clé : « il suffit de s'inscrire avant jeudi sur le site de la mairie ». La bonne réponse est B : « S'inscrire en ligne avant jeudi. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « il suffit de s'inscrire avant jeudi sur le site de la mairie » (“To take part, just register before Thursday on the city hall website.”). The correct answer is B."
   },
   {
    "n": 16,
    "level": "B1",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q16.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Que reproche le client ?",
+   "prompt_en": "What is the customer complaining about?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Le plat est trop salé.",
+    "Le service est trop lent.",
+    "La viande n'est pas assez cuite.",
+    "L'addition est trop élevée."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 2,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Excusez-moi, j'ai commandé un steak bien cuit, et il est presque cru.",
+     "en": "Excuse me, I ordered a well-done steak, and it's almost raw.",
+     "start": 0.4,
+     "end": 4.86,
+     "words": [
+      [
+       "Excusez-moi,",
+       0.4,
+       1.14
+      ],
+      [
+       "j'ai",
+       1.16,
+       1.47
+      ],
+      [
+       "commandé",
+       1.49,
+       2.01
+      ],
+      [
+       "un",
+       2.03,
+       2.23
+      ],
+      [
+       "steak",
+       2.25,
+       2.61
+      ],
+      [
+       "bien",
+       2.63,
+       2.93
+      ],
+      [
+       "cuit,",
+       2.95,
+       3.31
+      ],
+      [
+       "et",
+       3.33,
+       3.53
+      ],
+      [
+       "il",
+       3.55,
+       3.75
+      ],
+      [
+       "est",
+       3.77,
+       4.02
+      ],
+      [
+       "presque",
+       4.04,
+       4.51
+      ],
+      [
+       "cru.",
+       4.53,
+       4.84
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Oh, je suis vraiment désolée, monsieur. Je le rapporte tout de suite en cuisine.",
+     "en": "Oh, I'm really sorry, sir. I'll take it back to the kitchen right away.",
+     "start": 5.41,
+     "end": 9.98,
+     "words": [
+      [
+       "Oh,",
+       5.41,
+       5.63
+      ],
+      [
+       "je",
+       5.65,
+       5.82
+      ],
+      [
+       "suis",
+       5.84,
+       6.11
+      ],
+      [
+       "vraiment",
+       6.13,
+       6.59
+      ],
+      [
+       "désolée,",
+       6.61,
+       7.07
+      ],
+      [
+       "monsieur.",
+       7.09,
+       7.6
+      ],
+      [
+       "Je",
+       7.62,
+       7.79
+      ],
+      [
+       "le",
+       7.81,
+       7.98
+      ],
+      [
+       "rapporte",
+       8.0,
+       8.46
+      ],
+      [
+       "tout",
+       8.48,
+       8.75
+      ],
+      [
+       "de",
+       8.77,
+       8.95
+      ],
+      [
+       "suite",
+       8.97,
+       9.28
+      ],
+      [
+       "en",
+       9.3,
+       9.47
+      ],
+      [
+       "cuisine.",
+       9.49,
+       9.96
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Le dessert vous sera offert.",
+     "en": "Dessert will be on the house.",
+     "start": 10.23,
+     "end": 11.59,
+     "words": [
+      [
+       "Le",
+       10.23,
+       10.37
+      ],
+      [
+       "dessert",
+       10.39,
+       10.73
+      ],
+      [
+       "vous",
+       10.75,
+       10.97
+      ],
+      [
+       "sera",
+       10.99,
+       11.21
+      ],
+      [
+       "offert.",
+       11.23,
+       11.57
+      ]
+     ]
+    }
+   ],
+   "duration": 12.1,
+   "highlight": "j'ai commandé un steak bien cuit, et il est presque cru",
+   "explanation": "Le passage clé : « j'ai commandé un steak bien cuit, et il est presque cru ». La bonne réponse est C : « La viande n'est pas assez cuite. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « j'ai commandé un steak bien cuit, et il est presque cru » (“Excuse me, I ordered a well-done steak, and it's almost raw.”). The correct answer is C."
   },
   {
    "n": 17,
    "level": "B1",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q17.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Quel est l'avantage de cette carte ?",
+   "prompt_en": "What is the advantage of this card?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Des réductions dans les hôtels.",
+    "La gratuité du train pour les jeunes enfants.",
+    "Des repas gratuits à bord.",
+    "Des billets d'avion moins chers."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 1,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Avec la carte Famille Plus, vos enfants de moins de douze ans voyagent gratuitement en train, partout au Québec.",
+     "en": "With the Famille Plus card, your children under twelve travel free by train, anywhere in Quebec.",
+     "start": 0.4,
+     "end": 6.59,
+     "words": [
+      [
+       "Avec",
+       0.4,
+       0.66
+      ],
+      [
+       "la",
+       0.68,
+       0.85
+      ],
+      [
+       "carte",
+       0.87,
+       1.18
+      ],
+      [
+       "Famille",
+       1.2,
+       1.6
+      ],
+      [
+       "Plus,",
+       1.62,
+       1.93
+      ],
+      [
+       "vos",
+       1.95,
+       2.16
+      ],
+      [
+       "enfants",
+       2.18,
+       2.58
+      ],
+      [
+       "de",
+       2.6,
+       2.77
+      ],
+      [
+       "moins",
+       2.79,
+       3.1
+      ],
+      [
+       "de",
+       3.12,
+       3.29
+      ],
+      [
+       "douze",
+       3.31,
+       3.62
+      ],
+      [
+       "ans",
+       3.64,
+       3.85
+      ],
+      [
+       "voyagent",
+       3.87,
+       4.32
+      ],
+      [
+       "gratuitement",
+       4.34,
+       4.98
+      ],
+      [
+       "en",
+       5.0,
+       5.16
+      ],
+      [
+       "train,",
+       5.18,
+       5.54
+      ],
+      [
+       "partout",
+       5.56,
+       5.96
+      ],
+      [
+       "au",
+       5.98,
+       6.15
+      ],
+      [
+       "Québec.",
+       6.17,
+       6.57
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "La carte coûte cinquante dollars par an et elle est valable pour toute la famille.",
+     "en": "The card costs fifty dollars a year and is valid for the whole family.",
+     "start": 6.84,
+     "end": 11.13,
+     "words": [
+      [
+       "La",
+       6.84,
+       7.0
+      ],
+      [
+       "carte",
+       7.02,
+       7.3
+      ],
+      [
+       "coûte",
+       7.32,
+       7.61
+      ],
+      [
+       "cinquante",
+       7.63,
+       8.09
+      ],
+      [
+       "dollars",
+       8.11,
+       8.48
+      ],
+      [
+       "par",
+       8.5,
+       8.7
+      ],
+      [
+       "an",
+       8.72,
+       8.88
+      ],
+      [
+       "et",
+       8.9,
+       9.05
+      ],
+      [
+       "elle",
+       9.07,
+       9.31
+      ],
+      [
+       "est",
+       9.33,
+       9.53
+      ],
+      [
+       "valable",
+       9.55,
+       9.93
+      ],
+      [
+       "pour",
+       9.95,
+       10.19
+      ],
+      [
+       "toute",
+       10.21,
+       10.5
+      ],
+      [
+       "la",
+       10.52,
+       10.67
+      ],
+      [
+       "famille.",
+       10.69,
+       11.11
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Demandez-la dès aujourd'hui en gare.",
+     "en": "Ask for it at the station today.",
+     "start": 11.38,
+     "end": 12.75,
+     "words": [
+      [
+       "Demandez-la",
+       11.38,
+       11.78
+      ],
+      [
+       "dès",
+       11.8,
+       11.95
+      ],
+      [
+       "aujourd'hui",
+       11.97,
+       12.37
+      ],
+      [
+       "en",
+       12.39,
+       12.5
+      ],
+      [
+       "gare.",
+       12.52,
+       12.73
+      ]
+     ]
+    }
+   ],
+   "duration": 13.3,
+   "highlight": "vos enfants de moins de douze ans voyagent gratuitement en train",
+   "explanation": "Le passage clé : « vos enfants de moins de douze ans voyagent gratuitement en train ». La bonne réponse est B : « La gratuité du train pour les jeunes enfants. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « vos enfants de moins de douze ans voyagent gratuitement en train » (“With the Famille Plus card, your children under twelve travel free by train, anywhere in Quebec.”). The correct answer is B."
   },
   {
    "n": 18,
    "level": "B1",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q18.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Pourquoi Clara appelle-t-elle Julien ?",
+   "prompt_en": "Why is Clara calling Julien?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Elle est en retard.",
+    "Elle a oublié les billets.",
+    "Elle est malade.",
+    "La séance prévue est complète."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 3,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Julien, c'est Clara. Je suis devant le cinéma, mais il n'y a plus de places pour la séance de vingt heures.",
+     "en": "Julien, it's Clara. I'm outside the cinema, but there are no seats left for the 8 p.m. showing.",
+     "start": 0.4,
+     "end": 5.91,
+     "words": [
+      [
+       "Julien,",
+       0.4,
+       0.76
+      ],
+      [
+       "c'est",
+       0.78,
+       1.06
+      ],
+      [
+       "Clara.",
+       1.08,
+       1.4
+      ],
+      [
+       "Je",
+       1.42,
+       1.58
+      ],
+      [
+       "suis",
+       1.6,
+       1.83
+      ],
+      [
+       "devant",
+       1.85,
+       2.17
+      ],
+      [
+       "le",
+       2.19,
+       2.34
+      ],
+      [
+       "cinéma,",
+       2.36,
+       2.73
+      ],
+      [
+       "mais",
+       2.75,
+       2.98
+      ],
+      [
+       "il",
+       3.0,
+       3.15
+      ],
+      [
+       "n'y",
+       3.17,
+       3.37
+      ],
+      [
+       "a",
+       3.39,
+       3.5
+      ],
+      [
+       "plus",
+       3.52,
+       3.75
+      ],
+      [
+       "de",
+       3.77,
+       3.92
+      ],
+      [
+       "places",
+       3.94,
+       4.26
+      ],
+      [
+       "pour",
+       4.28,
+       4.52
+      ],
+      [
+       "la",
+       4.54,
+       4.69
+      ],
+      [
+       "séance",
+       4.71,
+       5.03
+      ],
+      [
+       "de",
+       5.05,
+       5.2
+      ],
+      [
+       "vingt",
+       5.22,
+       5.5
+      ],
+      [
+       "heures.",
+       5.52,
+       5.89
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Je te propose la séance de vingt-deux heures, ou bien on va boire un verre et on voit le film demain. Dis-moi vite !",
+     "en": "I suggest the 10 p.m. showing, or we go for a drink and see the film tomorrow. Let me know quickly!",
+     "start": 6.16,
+     "end": 12.51,
+     "words": [
+      [
+       "Je",
+       6.16,
+       6.32
+      ],
+      [
+       "te",
+       6.34,
+       6.5
+      ],
+      [
+       "propose",
+       6.52,
+       6.9
+      ],
+      [
+       "la",
+       6.92,
+       7.08
+      ],
+      [
+       "séance",
+       7.1,
+       7.44
+      ],
+      [
+       "de",
+       7.46,
+       7.62
+      ],
+      [
+       "vingt-deux",
+       7.64,
+       8.16
+      ],
+      [
+       "heures,",
+       8.18,
+       8.57
+      ],
+      [
+       "ou",
+       8.59,
+       8.75
+      ],
+      [
+       "bien",
+       8.77,
+       9.02
+      ],
+      [
+       "on",
+       9.04,
+       9.2
+      ],
+      [
+       "va",
+       9.22,
+       9.38
+      ],
+      [
+       "boire",
+       9.4,
+       9.7
+      ],
+      [
+       "un",
+       9.72,
+       9.88
+      ],
+      [
+       "verre",
+       9.9,
+       10.19
+      ],
+      [
+       "et",
+       10.21,
+       10.37
+      ],
+      [
+       "on",
+       10.39,
+       10.55
+      ],
+      [
+       "voit",
+       10.57,
+       10.82
+      ],
+      [
+       "le",
+       10.84,
+       11.0
+      ],
+      [
+       "film",
+       11.02,
+       11.27
+      ],
+      [
+       "demain.",
+       11.29,
+       11.68
+      ],
+      [
+       "Dis-moi",
+       11.7,
+       12.08
+      ],
+      [
+       "vite",
+       12.1,
+       12.35
+      ],
+      [
+       "!",
+       12.37,
+       12.49
+      ]
+     ]
+    }
+   ],
+   "duration": 13.1,
+   "highlight": "il n'y a plus de places pour la séance de vingt heures",
+   "explanation": "Le passage clé : « il n'y a plus de places pour la séance de vingt heures ». La bonne réponse est D : « La séance prévue est complète. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « il n'y a plus de places pour la séance de vingt heures » (“Julien, it's Clara. I'm outside the cinema, but there are no seats left for the 8 p.m. showing.”). The correct answer is D."
   },
   {
    "n": 19,
    "level": "B1",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q19.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Quel cadeau vont-ils offrir à leur collègue ?",
+   "prompt_en": "What gift will they give their colleague?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Un bon d'achat pour le jardinage.",
+    "Une montre.",
+    "Un voyage.",
+    "Un livre de cuisine."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 0,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Pour le départ à la retraite de Gérard, on lui offre quoi ? Une montre ?",
+     "en": "For Gérard's retirement, what shall we give him? A watch?",
+     "start": 0.4,
+     "end": 4.49,
+     "words": [
+      [
+       "Pour",
+       0.4,
+       0.66
+      ],
+      [
+       "le",
+       0.68,
+       0.84
+      ],
+      [
+       "départ",
+       0.86,
+       1.21
+      ],
+      [
+       "à",
+       1.23,
+       1.34
+      ],
+      [
+       "la",
+       1.36,
+       1.53
+      ],
+      [
+       "retraite",
+       1.55,
+       1.99
+      ],
+      [
+       "de",
+       2.01,
+       2.17
+      ],
+      [
+       "Gérard,",
+       2.19,
+       2.58
+      ],
+      [
+       "on",
+       2.6,
+       2.77
+      ],
+      [
+       "lui",
+       2.79,
+       3.0
+      ],
+      [
+       "offre",
+       3.02,
+       3.32
+      ],
+      [
+       "quoi",
+       3.34,
+       3.59
+      ],
+      [
+       "?",
+       3.61,
+       3.73
+      ],
+      [
+       "Une",
+       3.75,
+       3.96
+      ],
+      [
+       "montre",
+       3.98,
+       4.33
+      ],
+      [
+       "?",
+       4.35,
+       4.47
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Il n'en porte jamais. Par contre, il parle tout le temps de son jardin.",
+     "en": "He never wears one. On the other hand, he talks about his garden all the time.",
+     "start": 5.04,
+     "end": 8.91,
+     "words": [
+      [
+       "Il",
+       5.04,
+       5.2
+      ],
+      [
+       "n'en",
+       5.22,
+       5.47
+      ],
+      [
+       "porte",
+       5.49,
+       5.78
+      ],
+      [
+       "jamais.",
+       5.8,
+       6.19
+      ],
+      [
+       "Par",
+       6.21,
+       6.41
+      ],
+      [
+       "contre,",
+       6.43,
+       6.82
+      ],
+      [
+       "il",
+       6.84,
+       7.0
+      ],
+      [
+       "parle",
+       7.02,
+       7.31
+      ],
+      [
+       "tout",
+       7.33,
+       7.58
+      ],
+      [
+       "le",
+       7.6,
+       7.76
+      ],
+      [
+       "temps",
+       7.78,
+       8.08
+      ],
+      [
+       "de",
+       8.1,
+       8.26
+      ],
+      [
+       "son",
+       8.28,
+       8.48
+      ],
+      [
+       "jardin.",
+       8.5,
+       8.89
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Bonne idée : on lui offre un bon d'achat dans une jardinerie !",
+     "en": "Good idea: let's give him a voucher for a garden centre!",
+     "start": 9.46,
+     "end": 12.9,
+     "words": [
+      [
+       "Bonne",
+       9.46,
+       9.76
+      ],
+      [
+       "idée",
+       9.78,
+       10.03
+      ],
+      [
+       ":",
+       10.05,
+       10.16
+      ],
+      [
+       "on",
+       10.18,
+       10.34
+      ],
+      [
+       "lui",
+       10.36,
+       10.57
+      ],
+      [
+       "offre",
+       10.59,
+       10.89
+      ],
+      [
+       "un",
+       10.91,
+       11.07
+      ],
+      [
+       "bon",
+       11.09,
+       11.29
+      ],
+      [
+       "d'achat",
+       11.31,
+       11.7
+      ],
+      [
+       "dans",
+       11.72,
+       11.97
+      ],
+      [
+       "une",
+       11.99,
+       12.2
+      ],
+      [
+       "jardinerie",
+       12.22,
+       12.74
+      ],
+      [
+       "!",
+       12.76,
+       12.88
+      ]
+     ]
+    }
+   ],
+   "duration": 13.4,
+   "highlight": "on lui offre un bon d'achat dans une jardinerie",
+   "explanation": "Le passage clé : « on lui offre un bon d'achat dans une jardinerie ». La bonne réponse est A : « Un bon d'achat pour le jardinage. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « on lui offre un bon d'achat dans une jardinerie » (“Good idea: let's give him a voucher for a garden centre!”). The correct answer is A."
   },
   {
    "n": 20,
    "level": "B2",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q20.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Pourquoi ces jeunes choisissent-ils les métiers manuels ?",
+   "prompt_en": "Why are these young people choosing manual trades?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Parce qu'ils n'ont pas trouvé d'emploi dans leur domaine.",
+    "Pour voir le résultat concret de leur travail.",
+    "Parce que leurs parents le leur demandent.",
+    "Pour travailler moins d'heures."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 1,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Électricien, plombier, menuisier : ces métiers attirent de plus en plus de jeunes diplômés universitaires.",
+     "en": "Electrician, plumber, carpenter: these trades are attracting more and more young university graduates.",
+     "start": 0.4,
+     "end": 5.94,
+     "words": [
+      [
+       "Électricien,",
+       0.4,
+       1.02
+      ],
+      [
+       "plombier,",
+       1.04,
+       1.51
+      ],
+      [
+       "menuisier",
+       1.53,
+       2.01
+      ],
+      [
+       ":",
+       2.03,
+       2.15
+      ],
+      [
+       "ces",
+       2.17,
+       2.38
+      ],
+      [
+       "métiers",
+       2.4,
+       2.79
+      ],
+      [
+       "attirent",
+       2.81,
+       3.24
+      ],
+      [
+       "de",
+       3.26,
+       3.42
+      ],
+      [
+       "plus",
+       3.44,
+       3.69
+      ],
+      [
+       "en",
+       3.71,
+       3.87
+      ],
+      [
+       "plus",
+       3.89,
+       4.15
+      ],
+      [
+       "de",
+       4.17,
+       4.33
+      ],
+      [
+       "jeunes",
+       4.35,
+       4.69
+      ],
+      [
+       "diplômés",
+       4.71,
+       5.15
+      ],
+      [
+       "universitaires.",
+       5.17,
+       5.92
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "J'ai un diplôme en communication, mais je passais mes journées devant un écran sans voir le résultat de mon travail.",
+     "en": "I have a degree in communications, but I spent my days in front of a screen without seeing the result of my work.",
+     "start": 6.49,
+     "end": 11.71,
+     "words": [
+      [
+       "J'ai",
+       6.49,
+       6.7
+      ],
+      [
+       "un",
+       6.72,
+       6.85
+      ],
+      [
+       "diplôme",
+       6.87,
+       7.19
+      ],
+      [
+       "en",
+       7.21,
+       7.34
+      ],
+      [
+       "communication,",
+       7.36,
+       7.95
+      ],
+      [
+       "mais",
+       7.97,
+       8.18
+      ],
+      [
+       "je",
+       8.2,
+       8.34
+      ],
+      [
+       "passais",
+       8.36,
+       8.68
+      ],
+      [
+       "mes",
+       8.7,
+       8.87
+      ],
+      [
+       "journées",
+       8.89,
+       9.25
+      ],
+      [
+       "devant",
+       9.27,
+       9.56
+      ],
+      [
+       "un",
+       9.58,
+       9.71
+      ],
+      [
+       "écran",
+       9.73,
+       9.97
+      ],
+      [
+       "sans",
+       9.99,
+       10.2
+      ],
+      [
+       "voir",
+       10.22,
+       10.43
+      ],
+      [
+       "le",
+       10.45,
+       10.58
+      ],
+      [
+       "résultat",
+       10.6,
+       10.97
+      ],
+      [
+       "de",
+       10.99,
+       11.12
+      ],
+      [
+       "mon",
+       11.14,
+       11.31
+      ],
+      [
+       "travail.",
+       11.33,
+       11.69
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Aujourd'hui, quand je termine une cuisine, je la vois, je la touche. C'est une satisfaction immense. Et je gagne mieux ma vie.",
+     "en": "Today, when I finish a kitchen, I can see it, touch it. It's immensely satisfying. And I earn a better living.",
+     "start": 11.96,
+     "end": 19.23,
+     "words": [
+      [
+       "Aujourd'hui,",
+       11.96,
+       12.62
+      ],
+      [
+       "quand",
+       12.64,
+       12.96
+      ],
+      [
+       "je",
+       12.98,
+       13.16
+      ],
+      [
+       "termine",
+       13.18,
+       13.6
+      ],
+      [
+       "une",
+       13.62,
+       13.84
+      ],
+      [
+       "cuisine,",
+       13.86,
+       14.33
+      ],
+      [
+       "je",
+       14.35,
+       14.53
+      ],
+      [
+       "la",
+       14.55,
+       14.72
+      ],
+      [
+       "vois,",
+       14.74,
+       15.06
+      ],
+      [
+       "je",
+       15.08,
+       15.26
+      ],
+      [
+       "la",
+       15.28,
+       15.45
+      ],
+      [
+       "touche.",
+       15.47,
+       15.89
+      ],
+      [
+       "C'est",
+       15.91,
+       16.23
+      ],
+      [
+       "une",
+       16.25,
+       16.48
+      ],
+      [
+       "satisfaction",
+       16.5,
+       17.16
+      ],
+      [
+       "immense.",
+       17.18,
+       17.65
+      ],
+      [
+       "Et",
+       17.67,
+       17.84
+      ],
+      [
+       "je",
+       17.86,
+       18.04
+      ],
+      [
+       "gagne",
+       18.06,
+       18.38
+      ],
+      [
+       "mieux",
+       18.4,
+       18.72
+      ],
+      [
+       "ma",
+       18.74,
+       18.92
+      ],
+      [
+       "vie.",
+       18.94,
+       19.21
+      ]
+     ]
+    }
+   ],
+   "duration": 19.8,
+   "highlight": "quand je termine une cuisine, je la vois, je la touche",
+   "explanation": "Le passage clé : « quand je termine une cuisine, je la vois, je la touche ». La bonne réponse est B : « Pour voir le résultat concret de leur travail. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « quand je termine une cuisine, je la vois, je la touche » (“Today, when I finish a kitchen, I can see it, touch it. It's immensely satisfying. And I earn a better living.”). The correct answer is B."
   },
   {
    "n": 21,
    "level": "B2",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q21.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Quelle est la position de l'invité sur les écrans à l'école ?",
+   "prompt_en": "What is the guest's position on screens at school?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Il faut interdire les tablettes à l'école.",
+    "Les tablettes doivent remplacer les cahiers.",
+    "Leur intérêt dépend de la façon dont on les utilise.",
+    "Les enseignants sont déjà bien formés."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 2,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Faut-il équiper chaque élève d'une tablette ? Monsieur Bélanger, vous êtes chercheur en éducation.",
+     "en": "Should every student have a tablet? Mr Bélanger, you're an education researcher.",
+     "start": 0.4,
+     "end": 6.0,
+     "words": [
+      [
+       "Faut-il",
+       0.4,
+       0.83
+      ],
+      [
+       "équiper",
+       0.85,
+       1.27
+      ],
+      [
+       "chaque",
+       1.29,
+       1.67
+      ],
+      [
+       "élève",
+       1.69,
+       2.02
+      ],
+      [
+       "d'une",
+       2.04,
+       2.36
+      ],
+      [
+       "tablette",
+       2.38,
+       2.86
+      ],
+      [
+       "?",
+       2.88,
+       3.01
+      ],
+      [
+       "Monsieur",
+       3.03,
+       3.5
+      ],
+      [
+       "Bélanger,",
+       3.52,
+       4.05
+      ],
+      [
+       "vous",
+       4.07,
+       4.35
+      ],
+      [
+       "êtes",
+       4.37,
+       4.65
+      ],
+      [
+       "chercheur",
+       4.67,
+       5.19
+      ],
+      [
+       "en",
+       5.21,
+       5.39
+      ],
+      [
+       "éducation.",
+       5.41,
+       5.98
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "L'outil n'est ni bon ni mauvais en soi. Tout dépend de l'usage qu'on en fait.",
+     "en": "The tool is neither good nor bad in itself. It all depends on how it's used.",
+     "start": 6.55,
+     "end": 10.34,
+     "words": [
+      [
+       "L'outil",
+       6.55,
+       6.9
+      ],
+      [
+       "n'est",
+       6.92,
+       7.19
+      ],
+      [
+       "ni",
+       7.21,
+       7.35
+      ],
+      [
+       "bon",
+       7.37,
+       7.55
+      ],
+      [
+       "ni",
+       7.57,
+       7.72
+      ],
+      [
+       "mauvais",
+       7.74,
+       8.08
+      ],
+      [
+       "en",
+       8.1,
+       8.25
+      ],
+      [
+       "soi.",
+       8.27,
+       8.49
+      ],
+      [
+       "Tout",
+       8.51,
+       8.73
+      ],
+      [
+       "dépend",
+       8.75,
+       9.06
+      ],
+      [
+       "de",
+       9.08,
+       9.22
+      ],
+      [
+       "l'usage",
+       9.24,
+       9.59
+      ],
+      [
+       "qu'on",
+       9.61,
+       9.87
+      ],
+      [
+       "en",
+       9.89,
+       10.04
+      ],
+      [
+       "fait.",
+       10.06,
+       10.32
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Une tablette qui remplace le cahier n'apporte rien. Une tablette qui permet de créer, de programmer, de chercher de l'information, oui.",
+     "en": "A tablet that replaces the notebook brings nothing. A tablet that lets you create, code and search for information does.",
+     "start": 10.59,
+     "end": 18.47,
+     "words": [
+      [
+       "Une",
+       10.59,
+       10.82
+      ],
+      [
+       "tablette",
+       10.84,
+       11.33
+      ],
+      [
+       "qui",
+       11.35,
+       11.58
+      ],
+      [
+       "remplace",
+       11.6,
+       12.08
+      ],
+      [
+       "le",
+       12.1,
+       12.28
+      ],
+      [
+       "cahier",
+       12.3,
+       12.68
+      ],
+      [
+       "n'apporte",
+       12.7,
+       13.23
+      ],
+      [
+       "rien.",
+       13.25,
+       13.58
+      ],
+      [
+       "Une",
+       13.6,
+       13.83
+      ],
+      [
+       "tablette",
+       13.85,
+       14.34
+      ],
+      [
+       "qui",
+       14.36,
+       14.59
+      ],
+      [
+       "permet",
+       14.61,
+       14.99
+      ],
+      [
+       "de",
+       15.01,
+       15.19
+      ],
+      [
+       "créer,",
+       15.21,
+       15.59
+      ],
+      [
+       "de",
+       15.61,
+       15.79
+      ],
+      [
+       "programmer,",
+       15.81,
+       16.44
+      ],
+      [
+       "de",
+       16.46,
+       16.64
+      ],
+      [
+       "chercher",
+       16.66,
+       17.15
+      ],
+      [
+       "de",
+       17.17,
+       17.35
+      ],
+      [
+       "l'information,",
+       17.37,
+       18.15
+      ],
+      [
+       "oui.",
+       18.17,
+       18.45
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Et surtout, il faut former les enseignants, ce qu'on oublie souvent.",
+     "en": "And above all, teachers must be trained, which is often forgotten.",
+     "start": 18.72,
+     "end": 22.39,
+     "words": [
+      [
+       "Et",
+       18.72,
+       18.88
+      ],
+      [
+       "surtout,",
+       18.9,
+       19.34
+      ],
+      [
+       "il",
+       19.36,
+       19.53
+      ],
+      [
+       "faut",
+       19.55,
+       19.8
+      ],
+      [
+       "former",
+       19.82,
+       20.17
+      ],
+      [
+       "les",
+       20.19,
+       20.4
+      ],
+      [
+       "enseignants,",
+       20.42,
+       21.04
+      ],
+      [
+       "ce",
+       21.06,
+       21.23
+      ],
+      [
+       "qu'on",
+       21.25,
+       21.55
+      ],
+      [
+       "oublie",
+       21.57,
+       21.91
+      ],
+      [
+       "souvent.",
+       21.93,
+       22.37
+      ]
+     ]
+    }
+   ],
+   "duration": 22.9,
+   "highlight": "Tout dépend de l'usage qu'on en fait",
+   "explanation": "Le passage clé : « Tout dépend de l'usage qu'on en fait ». La bonne réponse est C : « Leur intérêt dépend de la façon dont on les utilise. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « Tout dépend de l'usage qu'on en fait » (“The tool is neither good nor bad in itself. It all depends on how it's used.”). The correct answer is C."
   },
   {
    "n": 22,
    "level": "B2",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q22.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Qu'est-ce qui a poussé Yasmine à créer son association ?",
+   "prompt_en": "What led Yasmine to create her association?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Ses propres difficultés à se loger à son arrivée.",
+    "Une demande du gouvernement.",
+    "Son travail dans une banque.",
+    "Le manque de logements sociaux."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 0,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Yasmine, votre association aide les nouveaux arrivants à trouver un logement. D'où vient cette idée ?",
+     "en": "Yasmine, your association helps newcomers find housing. Where did this idea come from?",
+     "start": 0.4,
+     "end": 5.97,
+     "words": [
+      [
+       "Yasmine,",
+       0.4,
+       0.85
+      ],
+      [
+       "votre",
+       0.87,
+       1.18
+      ],
+      [
+       "association",
+       1.2,
+       1.8
+      ],
+      [
+       "aide",
+       1.82,
+       2.08
+      ],
+      [
+       "les",
+       2.1,
+       2.31
+      ],
+      [
+       "nouveaux",
+       2.33,
+       2.79
+      ],
+      [
+       "arrivants",
+       2.81,
+       3.3
+      ],
+      [
+       "à",
+       3.32,
+       3.45
+      ],
+      [
+       "trouver",
+       3.47,
+       3.87
+      ],
+      [
+       "un",
+       3.89,
+       4.06
+      ],
+      [
+       "logement.",
+       4.08,
+       4.58
+      ],
+      [
+       "D'où",
+       4.6,
+       4.86
+      ],
+      [
+       "vient",
+       4.88,
+       5.19
+      ],
+      [
+       "cette",
+       5.21,
+       5.52
+      ],
+      [
+       "idée",
+       5.54,
+       5.8
+      ],
+      [
+       "?",
+       5.82,
+       5.95
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "De ma propre expérience. En arrivant à Montréal, j'ai visité vingt appartements.",
+     "en": "From my own experience. When I arrived in Montreal, I visited twenty apartments.",
+     "start": 6.52,
+     "end": 11.24,
+     "words": [
+      [
+       "De",
+       6.52,
+       6.7
+      ],
+      [
+       "ma",
+       6.72,
+       6.9
+      ],
+      [
+       "propre",
+       6.92,
+       7.31
+      ],
+      [
+       "expérience.",
+       7.33,
+       7.97
+      ],
+      [
+       "En",
+       7.99,
+       8.17
+      ],
+      [
+       "arrivant",
+       8.19,
+       8.68
+      ],
+      [
+       "à",
+       8.7,
+       8.83
+      ],
+      [
+       "Montréal,",
+       8.85,
+       9.39
+      ],
+      [
+       "j'ai",
+       9.41,
+       9.7
+      ],
+      [
+       "visité",
+       9.72,
+       10.1
+      ],
+      [
+       "vingt",
+       10.12,
+       10.46
+      ],
+      [
+       "appartements.",
+       10.48,
+       11.22
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Les propriétaires me refusaient parce que je n'avais pas d'historique de crédit au Canada.",
+     "en": "Landlords turned me down because I had no credit history in Canada.",
+     "start": 11.49,
+     "end": 15.94,
+     "words": [
+      [
+       "Les",
+       11.49,
+       11.68
+      ],
+      [
+       "propriétaires",
+       11.7,
+       12.32
+      ],
+      [
+       "me",
+       12.34,
+       12.49
+      ],
+      [
+       "refusaient",
+       12.51,
+       13.0
+      ],
+      [
+       "parce",
+       13.02,
+       13.29
+      ],
+      [
+       "que",
+       13.31,
+       13.51
+      ],
+      [
+       "je",
+       13.53,
+       13.68
+      ],
+      [
+       "n'avais",
+       13.7,
+       14.06
+      ],
+      [
+       "pas",
+       14.08,
+       14.27
+      ],
+      [
+       "d'historique",
+       14.29,
+       14.86
+      ],
+      [
+       "de",
+       14.88,
+       15.03
+      ],
+      [
+       "crédit",
+       15.05,
+       15.37
+      ],
+      [
+       "au",
+       15.39,
+       15.54
+      ],
+      [
+       "Canada.",
+       15.56,
+       15.92
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Je me suis dit que personne ne devrait vivre ça seul.",
+     "en": "I told myself nobody should go through that alone.",
+     "start": 16.19,
+     "end": 18.49,
+     "words": [
+      [
+       "Je",
+       16.19,
+       16.31
+      ],
+      [
+       "me",
+       16.33,
+       16.46
+      ],
+      [
+       "suis",
+       16.48,
+       16.67
+      ],
+      [
+       "dit",
+       16.69,
+       16.84
+      ],
+      [
+       "que",
+       16.86,
+       17.02
+      ],
+      [
+       "personne",
+       17.04,
+       17.37
+      ],
+      [
+       "ne",
+       17.39,
+       17.51
+      ],
+      [
+       "devrait",
+       17.53,
+       17.83
+      ],
+      [
+       "vivre",
+       17.85,
+       18.08
+      ],
+      [
+       "ça",
+       18.1,
+       18.22
+      ],
+      [
+       "seul.",
+       18.24,
+       18.47
+      ]
+     ]
+    }
+   ],
+   "duration": 19.0,
+   "highlight": "Les propriétaires me refusaient parce que je n'avais pas d'historique de crédit au Canada",
+   "explanation": "Le passage clé : « Les propriétaires me refusaient parce que je n'avais pas d'historique de crédit au Canada ». La bonne réponse est A : « Ses propres difficultés à se loger à son arrivée. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « Les propriétaires me refusaient parce que je n'avais pas d'historique de crédit au Canada » (“Landlords turned me down because I had no credit history in Canada.”). The correct answer is A."
   },
   {
    "n": 23,
    "level": "B2",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q23.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Que conseille le chroniqueur pour réduire sa facture d'électricité ?",
+   "prompt_en": "What does the columnist advise to reduce your electricity bill?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Acheter un chauffage plus performant.",
+    "Baisser la température à quinze degrés.",
+    "Changer de fournisseur d'électricité.",
+    "Améliorer l'isolation des portes et fenêtres."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 3,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Avec l'hiver qui arrive, beaucoup d'entre vous craignent leur facture d'électricité.",
+     "en": "With winter coming, many of you dread your electricity bill.",
+     "start": 0.4,
+     "end": 4.4,
+     "words": [
+      [
+       "Avec",
+       0.4,
+       0.63
+      ],
+      [
+       "l'hiver",
+       0.65,
+       1.01
+      ],
+      [
+       "qui",
+       1.03,
+       1.21
+      ],
+      [
+       "arrive,",
+       1.23,
+       1.59
+      ],
+      [
+       "beaucoup",
+       1.61,
+       2.01
+      ],
+      [
+       "d'entre",
+       2.03,
+       2.38
+      ],
+      [
+       "vous",
+       2.4,
+       2.63
+      ],
+      [
+       "craignent",
+       2.65,
+       3.09
+      ],
+      [
+       "leur",
+       3.11,
+       3.34
+      ],
+      [
+       "facture",
+       3.36,
+       3.72
+      ],
+      [
+       "d'électricité.",
+       3.74,
+       4.38
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Avant d'acheter un nouveau chauffage coûteux, commencez par le plus simple : vérifiez l'isolation de vos fenêtres et de vos portes.",
+     "en": "Before buying an expensive new heater, start with the simplest thing: check the insulation of your windows and doors.",
+     "start": 4.65,
+     "end": 11.11,
+     "words": [
+      [
+       "Avant",
+       4.65,
+       4.93
+      ],
+      [
+       "d'acheter",
+       4.95,
+       5.39
+      ],
+      [
+       "un",
+       5.41,
+       5.56
+      ],
+      [
+       "nouveau",
+       5.58,
+       5.94
+      ],
+      [
+       "chauffage",
+       5.96,
+       6.41
+      ],
+      [
+       "coûteux,",
+       6.43,
+       6.83
+      ],
+      [
+       "commencez",
+       6.85,
+       7.29
+      ],
+      [
+       "par",
+       7.31,
+       7.5
+      ],
+      [
+       "le",
+       7.52,
+       7.67
+      ],
+      [
+       "plus",
+       7.69,
+       7.93
+      ],
+      [
+       "simple",
+       7.95,
+       8.26
+      ],
+      [
+       ":",
+       8.28,
+       8.39
+      ],
+      [
+       "vérifiez",
+       8.41,
+       8.81
+      ],
+      [
+       "l'isolation",
+       8.83,
+       9.36
+      ],
+      [
+       "de",
+       9.38,
+       9.53
+      ],
+      [
+       "vos",
+       9.55,
+       9.74
+      ],
+      [
+       "fenêtres",
+       9.76,
+       10.16
+      ],
+      [
+       "et",
+       10.18,
+       10.33
+      ],
+      [
+       "de",
+       10.35,
+       10.5
+      ],
+      [
+       "vos",
+       10.52,
+       10.71
+      ],
+      [
+       "portes.",
+       10.73,
+       11.09
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Un peu de joint d'étanchéité peut réduire vos pertes de chaleur de vingt pour cent.",
+     "en": "A little weatherstripping can cut your heat loss by twenty percent.",
+     "start": 11.36,
+     "end": 15.08,
+     "words": [
+      [
+       "Un",
+       11.36,
+       11.49
+      ],
+      [
+       "peu",
+       11.51,
+       11.68
+      ],
+      [
+       "de",
+       11.7,
+       11.83
+      ],
+      [
+       "joint",
+       11.85,
+       12.09
+      ],
+      [
+       "d'étanchéité",
+       12.11,
+       12.62
+      ],
+      [
+       "peut",
+       12.64,
+       12.84
+      ],
+      [
+       "réduire",
+       12.86,
+       13.18
+      ],
+      [
+       "vos",
+       13.2,
+       13.37
+      ],
+      [
+       "pertes",
+       13.39,
+       13.67
+      ],
+      [
+       "de",
+       13.69,
+       13.82
+      ],
+      [
+       "chaleur",
+       13.84,
+       14.16
+      ],
+      [
+       "de",
+       14.18,
+       14.31
+      ],
+      [
+       "vingt",
+       14.33,
+       14.57
+      ],
+      [
+       "pour",
+       14.59,
+       14.79
+      ],
+      [
+       "cent.",
+       14.81,
+       15.06
+      ]
+     ]
+    }
+   ],
+   "duration": 15.6,
+   "highlight": "vérifiez l'isolation de vos fenêtres et de vos portes",
+   "explanation": "Le passage clé : « vérifiez l'isolation de vos fenêtres et de vos portes ». La bonne réponse est D : « Améliorer l'isolation des portes et fenêtres. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « vérifiez l'isolation de vos fenêtres et de vos portes » (“Before buying an expensive new heater, start with the simplest thing: check the insulation of your windows and doors.”). The correct answer is D."
   },
   {
    "n": 24,
    "level": "B2",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q24.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Pourquoi Olivier veut-il changer de poste ?",
+   "prompt_en": "Why does Olivier want to change jobs?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Il ne s'entend pas avec ses collègues.",
+    "Il veut un meilleur salaire.",
+    "Il n'évolue plus dans son travail actuel.",
+    "Il veut déménager."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 2,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Tu cherches un autre emploi ? Pourtant, tu disais que tu aimais ton équipe.",
+     "en": "You're looking for another job? But you said you liked your team.",
+     "start": 0.4,
+     "end": 4.2,
+     "words": [
+      [
+       "Tu",
+       0.4,
+       0.55
+      ],
+      [
+       "cherches",
+       0.57,
+       0.97
+      ],
+      [
+       "un",
+       0.99,
+       1.14
+      ],
+      [
+       "autre",
+       1.16,
+       1.44
+      ],
+      [
+       "emploi",
+       1.46,
+       1.78
+      ],
+      [
+       "?",
+       1.8,
+       1.9
+      ],
+      [
+       "Pourtant,",
+       1.92,
+       2.37
+      ],
+      [
+       "tu",
+       2.39,
+       2.54
+      ],
+      [
+       "disais",
+       2.56,
+       2.87
+      ],
+      [
+       "que",
+       2.89,
+       3.09
+      ],
+      [
+       "tu",
+       3.11,
+       3.25
+      ],
+      [
+       "aimais",
+       3.27,
+       3.59
+      ],
+      [
+       "ton",
+       3.61,
+       3.8
+      ],
+      [
+       "équipe.",
+       3.82,
+       4.18
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "J'adore mon équipe, et le salaire est correct.",
+     "en": "I love my team, and the salary is fine.",
+     "start": 4.75,
+     "end": 7.41,
+     "words": [
+      [
+       "J'adore",
+       4.75,
+       5.17
+      ],
+      [
+       "mon",
+       5.19,
+       5.41
+      ],
+      [
+       "équipe,",
+       5.43,
+       5.84
+      ],
+      [
+       "et",
+       5.86,
+       6.04
+      ],
+      [
+       "le",
+       6.06,
+       6.23
+      ],
+      [
+       "salaire",
+       6.25,
+       6.66
+      ],
+      [
+       "est",
+       6.68,
+       6.9
+      ],
+      [
+       "correct.",
+       6.92,
+       7.39
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Mais ça fait six ans que je fais exactement la même chose. Je n'apprends plus rien, j'ai l'impression de stagner.",
+     "en": "But I've been doing exactly the same thing for six years. I'm not learning anything any more, I feel like I'm stagnating.",
+     "start": 7.66,
+     "end": 13.27,
+     "words": [
+      [
+       "Mais",
+       7.66,
+       7.89
+      ],
+      [
+       "ça",
+       7.91,
+       8.05
+      ],
+      [
+       "fait",
+       8.07,
+       8.31
+      ],
+      [
+       "six",
+       8.33,
+       8.51
+      ],
+      [
+       "ans",
+       8.53,
+       8.72
+      ],
+      [
+       "que",
+       8.74,
+       8.93
+      ],
+      [
+       "je",
+       8.95,
+       9.1
+      ],
+      [
+       "fais",
+       9.12,
+       9.35
+      ],
+      [
+       "exactement",
+       9.37,
+       9.85
+      ],
+      [
+       "la",
+       9.87,
+       10.02
+      ],
+      [
+       "même",
+       10.04,
+       10.27
+      ],
+      [
+       "chose.",
+       10.29,
+       10.61
+      ],
+      [
+       "Je",
+       10.63,
+       10.78
+      ],
+      [
+       "n'apprends",
+       10.8,
+       11.28
+      ],
+      [
+       "plus",
+       11.3,
+       11.53
+      ],
+      [
+       "rien,",
+       11.55,
+       11.82
+      ],
+      [
+       "j'ai",
+       11.84,
+       12.07
+      ],
+      [
+       "l'impression",
+       12.09,
+       12.66
+      ],
+      [
+       "de",
+       12.68,
+       12.83
+      ],
+      [
+       "stagner.",
+       12.85,
+       13.25
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Je comprends. Tu as besoin d'un nouveau défi.",
+     "en": "I understand. You need a new challenge.",
+     "start": 13.82,
+     "end": 16.18,
+     "words": [
+      [
+       "Je",
+       13.82,
+       13.97
+      ],
+      [
+       "comprends.",
+       13.99,
+       14.5
+      ],
+      [
+       "Tu",
+       14.52,
+       14.67
+      ],
+      [
+       "as",
+       14.69,
+       14.85
+      ],
+      [
+       "besoin",
+       14.87,
+       15.2
+      ],
+      [
+       "d'un",
+       15.22,
+       15.46
+      ],
+      [
+       "nouveau",
+       15.48,
+       15.85
+      ],
+      [
+       "défi.",
+       15.87,
+       16.16
+      ]
+     ]
+    }
+   ],
+   "duration": 16.7,
+   "highlight": "Je n'apprends plus rien, j'ai l'impression de stagner",
+   "explanation": "Le passage clé : « Je n'apprends plus rien, j'ai l'impression de stagner ». La bonne réponse est C : « Il n'évolue plus dans son travail actuel. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « Je n'apprends plus rien, j'ai l'impression de stagner » (“But I've been doing exactly the same thing for six years. I'm not learning anything any more, I feel like I'm stagnating.”). The correct answer is C."
   },
   {
    "n": 25,
    "level": "B2",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q25.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Quel est le résultat de cette expérience dans les écoles ?",
+   "prompt_en": "What is the result of this experiment in schools?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Les élèves sont plus calmes et moins absents.",
+    "Les élèves tombent plus souvent malades.",
+    "Les parents ont refusé le projet.",
+    "Les résultats scolaires ont baissé."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 0,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Depuis septembre, dans cinq écoles de Gatineau, les élèves passent une heure par jour dehors, même en hiver.",
+     "en": "Since September, in five schools in Gatineau, students spend an hour a day outdoors, even in winter.",
+     "start": 0.4,
+     "end": 6.33,
+     "words": [
+      [
+       "Depuis",
+       0.4,
+       0.75
+      ],
+      [
+       "septembre,",
+       0.77,
+       1.31
+      ],
+      [
+       "dans",
+       1.33,
+       1.59
+      ],
+      [
+       "cinq",
+       1.61,
+       1.87
+      ],
+      [
+       "écoles",
+       1.89,
+       2.25
+      ],
+      [
+       "de",
+       2.27,
+       2.43
+      ],
+      [
+       "Gatineau,",
+       2.45,
+       2.95
+      ],
+      [
+       "les",
+       2.97,
+       3.18
+      ],
+      [
+       "élèves",
+       3.2,
+       3.56
+      ],
+      [
+       "passent",
+       3.58,
+       3.98
+      ],
+      [
+       "une",
+       4.0,
+       4.21
+      ],
+      [
+       "heure",
+       4.23,
+       4.54
+      ],
+      [
+       "par",
+       4.56,
+       4.77
+      ],
+      [
+       "jour",
+       4.79,
+       5.05
+      ],
+      [
+       "dehors,",
+       5.07,
+       5.47
+      ],
+      [
+       "même",
+       5.49,
+       5.75
+      ],
+      [
+       "en",
+       5.77,
+       5.94
+      ],
+      [
+       "hiver.",
+       5.96,
+       6.31
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Les enseignants observent des élèves plus calmes et plus concentrés en classe.",
+     "en": "Teachers observe calmer, more focused students in class.",
+     "start": 6.58,
+     "end": 10.37,
+     "words": [
+      [
+       "Les",
+       6.58,
+       6.77
+      ],
+      [
+       "enseignants",
+       6.79,
+       7.31
+      ],
+      [
+       "observent",
+       7.33,
+       7.77
+      ],
+      [
+       "des",
+       7.79,
+       7.98
+      ],
+      [
+       "élèves",
+       8.0,
+       8.31
+      ],
+      [
+       "plus",
+       8.33,
+       8.56
+      ],
+      [
+       "calmes",
+       8.58,
+       8.89
+      ],
+      [
+       "et",
+       8.91,
+       9.06
+      ],
+      [
+       "plus",
+       9.08,
+       9.31
+      ],
+      [
+       "concentrés",
+       9.33,
+       9.81
+      ],
+      [
+       "en",
+       9.83,
+       9.98
+      ],
+      [
+       "classe.",
+       10.0,
+       10.35
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Au début, les parents avaient peur que les enfants tombent malades. En réalité, il y a même eu moins d'absences.",
+     "en": "At first, parents feared the children would get sick. In fact, there were even fewer absences.",
+     "start": 10.92,
+     "end": 17.0,
+     "words": [
+      [
+       "Au",
+       10.92,
+       11.08
+      ],
+      [
+       "début,",
+       11.1,
+       11.45
+      ],
+      [
+       "les",
+       11.47,
+       11.68
+      ],
+      [
+       "parents",
+       11.7,
+       12.09
+      ],
+      [
+       "avaient",
+       12.11,
+       12.5
+      ],
+      [
+       "peur",
+       12.52,
+       12.77
+      ],
+      [
+       "que",
+       12.79,
+       13.0
+      ],
+      [
+       "les",
+       13.02,
+       13.23
+      ],
+      [
+       "enfants",
+       13.25,
+       13.64
+      ],
+      [
+       "tombent",
+       13.66,
+       14.05
+      ],
+      [
+       "malades.",
+       14.07,
+       14.51
+      ],
+      [
+       "En",
+       14.53,
+       14.69
+      ],
+      [
+       "réalité,",
+       14.71,
+       15.15
+      ],
+      [
+       "il",
+       15.17,
+       15.33
+      ],
+      [
+       "y",
+       15.35,
+       15.47
+      ],
+      [
+       "a",
+       15.49,
+       15.61
+      ],
+      [
+       "même",
+       15.63,
+       15.88
+      ],
+      [
+       "eu",
+       15.9,
+       16.07
+      ],
+      [
+       "moins",
+       16.09,
+       16.39
+      ],
+      [
+       "d'absences.",
+       16.41,
+       16.98
+      ]
+     ]
+    }
+   ],
+   "duration": 17.6,
+   "highlight": "Les enseignants observent des élèves plus calmes et plus concentrés en classe",
+   "explanation": "Le passage clé : « Les enseignants observent des élèves plus calmes et plus concentrés en classe ». La bonne réponse est A : « Les élèves sont plus calmes et moins absents. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « Les enseignants observent des élèves plus calmes et plus concentrés en classe » (“Teachers observe calmer, more focused students in class.”). The correct answer is A."
   },
   {
    "n": 26,
    "level": "B2",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q26.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Pourquoi le prix des loyers augmente-t-il, selon l'économiste ?",
+   "prompt_en": "Why are rents rising, according to the economist?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Les propriétaires paient plus d'impôts.",
+    "Les taux d'intérêt ont baissé.",
+    "Les logements anciens sont rénovés.",
+    "On ne construit pas assez de logements."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 3,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Les loyers ont augmenté de près de quinze pour cent en un an à Montréal.",
+     "en": "Rents have risen by almost fifteen percent in one year in Montreal.",
+     "start": 0.4,
+     "end": 4.19,
+     "words": [
+      [
+       "Les",
+       0.4,
+       0.6
+      ],
+      [
+       "loyers",
+       0.62,
+       0.94
+      ],
+      [
+       "ont",
+       0.96,
+       1.15
+      ],
+      [
+       "augmenté",
+       1.17,
+       1.59
+      ],
+      [
+       "de",
+       1.61,
+       1.76
+      ],
+      [
+       "près",
+       1.78,
+       2.02
+      ],
+      [
+       "de",
+       2.04,
+       2.19
+      ],
+      [
+       "quinze",
+       2.21,
+       2.53
+      ],
+      [
+       "pour",
+       2.55,
+       2.79
+      ],
+      [
+       "cent",
+       2.81,
+       3.05
+      ],
+      [
+       "en",
+       3.07,
+       3.22
+      ],
+      [
+       "un",
+       3.24,
+       3.39
+      ],
+      [
+       "an",
+       3.41,
+       3.57
+      ],
+      [
+       "à",
+       3.59,
+       3.69
+      ],
+      [
+       "Montréal.",
+       3.71,
+       4.17
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Le problème de fond est simple : on ne construit pas assez de logements pour répondre à la croissance de la population.",
+     "en": "The underlying problem is simple: not enough housing is being built to keep up with population growth.",
+     "start": 4.74,
+     "end": 11.13,
+     "words": [
+      [
+       "Le",
+       4.74,
+       4.9
+      ],
+      [
+       "problème",
+       4.92,
+       5.35
+      ],
+      [
+       "de",
+       5.37,
+       5.53
+      ],
+      [
+       "fond",
+       5.55,
+       5.8
+      ],
+      [
+       "est",
+       5.82,
+       6.02
+      ],
+      [
+       "simple",
+       6.04,
+       6.38
+      ],
+      [
+       ":",
+       6.4,
+       6.52
+      ],
+      [
+       "on",
+       6.54,
+       6.7
+      ],
+      [
+       "ne",
+       6.72,
+       6.88
+      ],
+      [
+       "construit",
+       6.9,
+       7.38
+      ],
+      [
+       "pas",
+       7.4,
+       7.6
+      ],
+      [
+       "assez",
+       7.62,
+       7.92
+      ],
+      [
+       "de",
+       7.94,
+       8.1
+      ],
+      [
+       "logements",
+       8.12,
+       8.59
+      ],
+      [
+       "pour",
+       8.61,
+       8.86
+      ],
+      [
+       "répondre",
+       8.88,
+       9.31
+      ],
+      [
+       "à",
+       9.33,
+       9.45
+      ],
+      [
+       "la",
+       9.47,
+       9.63
+      ],
+      [
+       "croissance",
+       9.65,
+       10.17
+      ],
+      [
+       "de",
+       10.19,
+       10.35
+      ],
+      [
+       "la",
+       10.37,
+       10.53
+      ],
+      [
+       "population.",
+       10.55,
+       11.11
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Tant que l'offre restera inférieure à la demande, les prix continueront de grimper.",
+     "en": "As long as supply remains lower than demand, prices will keep climbing.",
+     "start": 11.38,
+     "end": 15.8,
+     "words": [
+      [
+       "Tant",
+       11.38,
+       11.64
+      ],
+      [
+       "que",
+       11.66,
+       11.86
+      ],
+      [
+       "l'offre",
+       11.88,
+       12.27
+      ],
+      [
+       "restera",
+       12.29,
+       12.68
+      ],
+      [
+       "inférieure",
+       12.7,
+       13.23
+      ],
+      [
+       "à",
+       13.25,
+       13.36
+      ],
+      [
+       "la",
+       13.38,
+       13.55
+      ],
+      [
+       "demande,",
+       13.57,
+       14.0
+      ],
+      [
+       "les",
+       14.02,
+       14.23
+      ],
+      [
+       "prix",
+       14.25,
+       14.5
+      ],
+      [
+       "continueront",
+       14.52,
+       15.14
+      ],
+      [
+       "de",
+       15.16,
+       15.32
+      ],
+      [
+       "grimper.",
+       15.34,
+       15.78
+      ]
+     ]
+    }
+   ],
+   "duration": 16.3,
+   "highlight": "on ne construit pas assez de logements pour répondre à la croissance de la population",
+   "explanation": "Le passage clé : « on ne construit pas assez de logements pour répondre à la croissance de la population ». La bonne réponse est D : « On ne construit pas assez de logements. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « on ne construit pas assez de logements pour répondre à la croissance de la population » (“The underlying problem is simple: not enough housing is being built to keep up with population growth.”). The correct answer is D."
   },
   {
    "n": 27,
    "level": "B2",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q27.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Que retient Mathieu de son année sabbatique ?",
+   "prompt_en": "What does Mathieu take away from his sabbatical year?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Il veut s'installer en Amérique du Sud.",
+    "Le temps compte plus que l'argent.",
+    "Il regrette d'être parti.",
+    "Il a appris l'espagnol."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 1,
+   "transcript": [
+    {
+     "who": "",
+     "t": "À trente-cinq ans, j'ai pris une année sabbatique pour voyager en Amérique du Sud.",
+     "en": "At thirty-five, I took a sabbatical year to travel in South America.",
+     "start": 0.4,
+     "end": 4.77,
+     "words": [
+      [
+       "À",
+       0.4,
+       0.52
+      ],
+      [
+       "trente-cinq",
+       0.54,
+       1.1
+      ],
+      [
+       "ans,",
+       1.12,
+       1.37
+      ],
+      [
+       "j'ai",
+       1.39,
+       1.64
+      ],
+      [
+       "pris",
+       1.66,
+       1.91
+      ],
+      [
+       "une",
+       1.93,
+       2.14
+      ],
+      [
+       "année",
+       2.16,
+       2.45
+      ],
+      [
+       "sabbatique",
+       2.47,
+       2.99
+      ],
+      [
+       "pour",
+       3.01,
+       3.27
+      ],
+      [
+       "voyager",
+       3.29,
+       3.67
+      ],
+      [
+       "en",
+       3.69,
+       3.85
+      ],
+      [
+       "Amérique",
+       3.87,
+       4.3
+      ],
+      [
+       "du",
+       4.32,
+       4.48
+      ],
+      [
+       "Sud.",
+       4.5,
+       4.75
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Je pensais revenir avec des photos et des souvenirs. Je suis surtout revenu avec une autre vision de ma vie.",
+     "en": "I thought I'd come back with photos and memories. Above all, I came back with a different view of my life.",
+     "start": 5.02,
+     "end": 10.73,
+     "words": [
+      [
+       "Je",
+       5.02,
+       5.18
+      ],
+      [
+       "pensais",
+       5.2,
+       5.58
+      ],
+      [
+       "revenir",
+       5.6,
+       5.98
+      ],
+      [
+       "avec",
+       6.0,
+       6.24
+      ],
+      [
+       "des",
+       6.26,
+       6.46
+      ],
+      [
+       "photos",
+       6.48,
+       6.82
+      ],
+      [
+       "et",
+       6.84,
+       6.99
+      ],
+      [
+       "des",
+       7.01,
+       7.22
+      ],
+      [
+       "souvenirs.",
+       7.24,
+       7.75
+      ],
+      [
+       "Je",
+       7.77,
+       7.92
+      ],
+      [
+       "suis",
+       7.94,
+       8.19
+      ],
+      [
+       "surtout",
+       8.21,
+       8.59
+      ],
+      [
+       "revenu",
+       8.61,
+       8.94
+      ],
+      [
+       "avec",
+       8.96,
+       9.21
+      ],
+      [
+       "une",
+       9.23,
+       9.43
+      ],
+      [
+       "autre",
+       9.45,
+       9.74
+      ],
+      [
+       "vision",
+       9.76,
+       10.09
+      ],
+      [
+       "de",
+       10.11,
+       10.27
+      ],
+      [
+       "ma",
+       10.29,
+       10.45
+      ],
+      [
+       "vie.",
+       10.47,
+       10.71
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "J'ai compris que je pouvais vivre avec beaucoup moins de choses, et que le temps était plus précieux que l'argent.",
+     "en": "I realised I could live with far fewer things, and that time was more precious than money.",
+     "start": 10.98,
+     "end": 15.91,
+     "words": [
+      [
+       "J'ai",
+       10.98,
+       11.18
+      ],
+      [
+       "compris",
+       11.2,
+       11.51
+      ],
+      [
+       "que",
+       11.53,
+       11.69
+      ],
+      [
+       "je",
+       11.71,
+       11.84
+      ],
+      [
+       "pouvais",
+       11.86,
+       12.17
+      ],
+      [
+       "vivre",
+       12.19,
+       12.42
+      ],
+      [
+       "avec",
+       12.44,
+       12.64
+      ],
+      [
+       "beaucoup",
+       12.66,
+       13.01
+      ],
+      [
+       "moins",
+       13.03,
+       13.26
+      ],
+      [
+       "de",
+       13.28,
+       13.41
+      ],
+      [
+       "choses,",
+       13.43,
+       13.74
+      ],
+      [
+       "et",
+       13.76,
+       13.88
+      ],
+      [
+       "que",
+       13.9,
+       14.06
+      ],
+      [
+       "le",
+       14.08,
+       14.21
+      ],
+      [
+       "temps",
+       14.23,
+       14.47
+      ],
+      [
+       "était",
+       14.49,
+       14.72
+      ],
+      [
+       "plus",
+       14.74,
+       14.94
+      ],
+      [
+       "précieux",
+       14.96,
+       15.3
+      ],
+      [
+       "que",
+       15.32,
+       15.49
+      ],
+      [
+       "l'argent.",
+       15.51,
+       15.89
+      ]
+     ]
+    }
+   ],
+   "duration": 16.5,
+   "highlight": "le temps était plus précieux que l'argent",
+   "explanation": "Le passage clé : « le temps était plus précieux que l'argent ». La bonne réponse est B : « Le temps compte plus que l'argent. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « le temps était plus précieux que l'argent » (“I realised I could live with far fewer things, and that time was more precious than money.”). The correct answer is B."
   },
   {
    "n": 28,
    "level": "B2",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q28.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Selon la nutritionniste, quelle est l'erreur la plus fréquente ?",
+   "prompt_en": "According to the nutritionist, what is the most common mistake?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Manger trop de fruits.",
+    "Boire trop d'eau.",
+    "Ne pas prendre de repas le matin.",
+    "Manger trop tard le soir."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 2,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Quelle est l'erreur que vous voyez le plus souvent chez vos patients ?",
+     "en": "What mistake do you see most often in your patients?",
+     "start": 0.4,
+     "end": 3.16,
+     "words": [
+      [
+       "Quelle",
+       0.4,
+       0.64
+      ],
+      [
+       "est",
+       0.66,
+       0.81
+      ],
+      [
+       "l'erreur",
+       0.83,
+       1.14
+      ],
+      [
+       "que",
+       1.16,
+       1.3
+      ],
+      [
+       "vous",
+       1.32,
+       1.5
+      ],
+      [
+       "voyez",
+       1.52,
+       1.73
+      ],
+      [
+       "le",
+       1.75,
+       1.86
+      ],
+      [
+       "plus",
+       1.88,
+       2.06
+      ],
+      [
+       "souvent",
+       2.08,
+       2.35
+      ],
+      [
+       "chez",
+       2.37,
+       2.55
+      ],
+      [
+       "vos",
+       2.57,
+       2.71
+      ],
+      [
+       "patients",
+       2.73,
+       3.04
+      ],
+      [
+       "?",
+       3.06,
+       3.14
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Sauter le déjeuner, sans hésiter.",
+     "en": "Skipping breakfast, without a doubt.",
+     "start": 3.71,
+     "end": 5.67,
+     "words": [
+      [
+       "Sauter",
+       3.71,
+       4.09
+      ],
+      [
+       "le",
+       4.11,
+       4.29
+      ],
+      [
+       "déjeuner,",
+       4.31,
+       4.85
+      ],
+      [
+       "sans",
+       4.87,
+       5.15
+      ],
+      [
+       "hésiter.",
+       5.17,
+       5.65
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Beaucoup pensent ainsi manger moins. En réalité, ils arrivent affamés au dîner et grignotent tout l'après-midi.",
+     "en": "Many think that way they'll eat less. In reality, they arrive starving at lunch and snack all afternoon.",
+     "start": 5.92,
+     "end": 11.86,
+     "words": [
+      [
+       "Beaucoup",
+       5.92,
+       6.36
+      ],
+      [
+       "pensent",
+       6.38,
+       6.78
+      ],
+      [
+       "ainsi",
+       6.8,
+       7.11
+      ],
+      [
+       "manger",
+       7.13,
+       7.48
+      ],
+      [
+       "moins.",
+       7.5,
+       7.85
+      ],
+      [
+       "En",
+       7.87,
+       8.04
+      ],
+      [
+       "réalité,",
+       8.06,
+       8.5
+      ],
+      [
+       "ils",
+       8.52,
+       8.73
+      ],
+      [
+       "arrivent",
+       8.75,
+       9.2
+      ],
+      [
+       "affamés",
+       9.22,
+       9.62
+      ],
+      [
+       "au",
+       9.64,
+       9.8
+      ],
+      [
+       "dîner",
+       9.82,
+       10.13
+      ],
+      [
+       "et",
+       10.15,
+       10.31
+      ],
+      [
+       "grignotent",
+       10.33,
+       10.87
+      ],
+      [
+       "tout",
+       10.89,
+       11.15
+      ],
+      [
+       "l'après-midi.",
+       11.17,
+       11.84
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Un vrai repas le matin aide à mieux contrôler son appétit pour le reste de la journée.",
+     "en": "A proper meal in the morning helps control your appetite for the rest of the day.",
+     "start": 12.11,
+     "end": 16.4,
+     "words": [
+      [
+       "Un",
+       12.11,
+       12.26
+      ],
+      [
+       "vrai",
+       12.28,
+       12.51
+      ],
+      [
+       "repas",
+       12.53,
+       12.79
+      ],
+      [
+       "le",
+       12.81,
+       12.96
+      ],
+      [
+       "matin",
+       12.98,
+       13.25
+      ],
+      [
+       "aide",
+       13.27,
+       13.5
+      ],
+      [
+       "à",
+       13.52,
+       13.62
+      ],
+      [
+       "mieux",
+       13.64,
+       13.91
+      ],
+      [
+       "contrôler",
+       13.93,
+       14.36
+      ],
+      [
+       "son",
+       14.38,
+       14.57
+      ],
+      [
+       "appétit",
+       14.59,
+       14.94
+      ],
+      [
+       "pour",
+       14.96,
+       15.18
+      ],
+      [
+       "le",
+       15.2,
+       15.35
+      ],
+      [
+       "reste",
+       15.37,
+       15.64
+      ],
+      [
+       "de",
+       15.66,
+       15.8
+      ],
+      [
+       "la",
+       15.82,
+       15.97
+      ],
+      [
+       "journée.",
+       15.99,
+       16.38
+      ]
+     ]
+    }
+   ],
+   "duration": 16.9,
+   "highlight": "Sauter le déjeuner, sans hésiter",
+   "explanation": "Le passage clé : « Sauter le déjeuner, sans hésiter ». La bonne réponse est C : « Ne pas prendre de repas le matin. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « Sauter le déjeuner, sans hésiter » (“Skipping breakfast, without a doubt.”). The correct answer is C."
   },
   {
    "n": 29,
    "level": "B2",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q29.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Que change cette nouvelle règle pour les locataires ?",
+   "prompt_en": "What does this new rule change for tenants?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Les loyers seront gelés pendant un an.",
+    "Les locataires pourront connaître l'ancien loyer et contester une hausse.",
+    "Les propriétaires devront rénover les logements.",
+    "Les baux dureront dix ans."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 1,
+   "transcript": [
+    {
+     "who": "",
+     "t": "À partir du premier juillet, les propriétaires devront indiquer dans chaque nouveau bail le loyer payé par le locataire précédent.",
+     "en": "From July 1st, landlords will have to state in every new lease the rent paid by the previous tenant.",
+     "start": 0.4,
+     "end": 7.41,
+     "words": [
+      [
+       "À",
+       0.4,
+       0.52
+      ],
+      [
+       "partir",
+       0.54,
+       0.89
+      ],
+      [
+       "du",
+       0.91,
+       1.08
+      ],
+      [
+       "premier",
+       1.1,
+       1.49
+      ],
+      [
+       "juillet,",
+       1.51,
+       1.96
+      ],
+      [
+       "les",
+       1.98,
+       2.19
+      ],
+      [
+       "propriétaires",
+       2.21,
+       2.89
+      ],
+      [
+       "devront",
+       2.91,
+       3.3
+      ],
+      [
+       "indiquer",
+       3.32,
+       3.77
+      ],
+      [
+       "dans",
+       3.79,
+       4.05
+      ],
+      [
+       "chaque",
+       4.07,
+       4.42
+      ],
+      [
+       "nouveau",
+       4.44,
+       4.83
+      ],
+      [
+       "bail",
+       4.85,
+       5.11
+      ],
+      [
+       "le",
+       5.13,
+       5.3
+      ],
+      [
+       "loyer",
+       5.32,
+       5.62
+      ],
+      [
+       "payé",
+       5.64,
+       5.9
+      ],
+      [
+       "par",
+       5.92,
+       6.13
+      ],
+      [
+       "le",
+       6.15,
+       6.32
+      ],
+      [
+       "locataire",
+       6.34,
+       6.83
+      ],
+      [
+       "précédent.",
+       6.85,
+       7.39
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Si l'augmentation vous paraît trop forte, vous pourrez la contester auprès du Tribunal administratif du logement.",
+     "en": "If the increase seems too high to you, you'll be able to challenge it at the housing tribunal.",
+     "start": 7.66,
+     "end": 13.55,
+     "words": [
+      [
+       "Si",
+       7.66,
+       7.82
+      ],
+      [
+       "l'augmentation",
+       7.84,
+       8.54
+      ],
+      [
+       "vous",
+       8.56,
+       8.81
+      ],
+      [
+       "paraît",
+       8.83,
+       9.18
+      ],
+      [
+       "trop",
+       9.2,
+       9.45
+      ],
+      [
+       "forte,",
+       9.47,
+       9.81
+      ],
+      [
+       "vous",
+       9.83,
+       10.09
+      ],
+      [
+       "pourrez",
+       10.11,
+       10.49
+      ],
+      [
+       "la",
+       10.51,
+       10.68
+      ],
+      [
+       "contester",
+       10.7,
+       11.17
+      ],
+      [
+       "auprès",
+       11.19,
+       11.54
+      ],
+      [
+       "du",
+       11.56,
+       11.72
+      ],
+      [
+       "Tribunal",
+       11.74,
+       12.17
+      ],
+      [
+       "administratif",
+       12.19,
+       12.85
+      ],
+      [
+       "du",
+       12.87,
+       13.03
+      ],
+      [
+       "logement.",
+       13.05,
+       13.53
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Vous disposez pour cela d'un délai de dix jours après la signature du bail.",
+     "en": "You have ten days after signing the lease to do so.",
+     "start": 13.8,
+     "end": 17.93,
+     "words": [
+      [
+       "Vous",
+       13.8,
+       14.06
+      ],
+      [
+       "disposez",
+       14.08,
+       14.52
+      ],
+      [
+       "pour",
+       14.54,
+       14.79
+      ],
+      [
+       "cela",
+       14.81,
+       15.07
+      ],
+      [
+       "d'un",
+       15.09,
+       15.34
+      ],
+      [
+       "délai",
+       15.36,
+       15.66
+      ],
+      [
+       "de",
+       15.68,
+       15.85
+      ],
+      [
+       "dix",
+       15.87,
+       16.08
+      ],
+      [
+       "jours",
+       16.1,
+       16.4
+      ],
+      [
+       "après",
+       16.42,
+       16.72
+      ],
+      [
+       "la",
+       16.74,
+       16.9
+      ],
+      [
+       "signature",
+       16.92,
+       17.41
+      ],
+      [
+       "du",
+       17.43,
+       17.59
+      ],
+      [
+       "bail.",
+       17.61,
+       17.91
+      ]
+     ]
+    }
+   ],
+   "duration": 18.5,
+   "highlight": "les propriétaires devront indiquer dans chaque nouveau bail le loyer payé par le locataire précédent",
+   "explanation": "Le passage clé : « les propriétaires devront indiquer dans chaque nouveau bail le loyer payé par le locataire précédent ». La bonne réponse est B : « Les locataires pourront connaître l'ancien loyer et contester une hausse. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « les propriétaires devront indiquer dans chaque nouveau bail le loyer payé par le locataire précédent » (“From July 1st, landlords will have to state in every new lease the rent paid by the previous tenant.”). The correct answer is B."
   },
   {
    "n": 30,
    "level": "C1",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q30.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Comment l'urbaniste explique-t-il l'échec de certains quartiers piétons ?",
+   "prompt_en": "How does the urban planner explain the failure of some pedestrian areas?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Les piétons préfèrent les centres commerciaux.",
+    "Il manque une diversité d'usages pour faire vivre la rue.",
+    "Les voitures sont indispensables au commerce.",
+    "Les rues piétonnes sont trop larges."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 1,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Certaines rues piétonnes sont très animées, d'autres restent désertes. Comment l'expliquer ?",
+     "en": "Some pedestrian streets are very lively, others remain deserted. How can that be explained?",
+     "start": 0.4,
+     "end": 5.16,
+     "words": [
+      [
+       "Certaines",
+       0.4,
+       0.88
+      ],
+      [
+       "rues",
+       0.9,
+       1.15
+      ],
+      [
+       "piétonnes",
+       1.17,
+       1.65
+      ],
+      [
+       "sont",
+       1.67,
+       1.92
+      ],
+      [
+       "très",
+       1.94,
+       2.19
+      ],
+      [
+       "animées,",
+       2.21,
+       2.64
+      ],
+      [
+       "d'autres",
+       2.66,
+       3.1
+      ],
+      [
+       "restent",
+       3.12,
+       3.5
+      ],
+      [
+       "désertes.",
+       3.52,
+       4.0
+      ],
+      [
+       "Comment",
+       4.02,
+       4.41
+      ],
+      [
+       "l'expliquer",
+       4.43,
+       5.0
+      ],
+      [
+       "?",
+       5.02,
+       5.14
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Supprimer les voitures ne suffit pas à créer de la vie.",
+     "en": "Removing cars isn't enough to create life.",
+     "start": 5.71,
+     "end": 8.27,
+     "words": [
+      [
+       "Supprimer",
+       5.71,
+       6.11
+      ],
+      [
+       "les",
+       6.13,
+       6.3
+      ],
+      [
+       "voitures",
+       6.32,
+       6.68
+      ],
+      [
+       "ne",
+       6.7,
+       6.83
+      ],
+      [
+       "suffit",
+       6.85,
+       7.14
+      ],
+      [
+       "pas",
+       7.16,
+       7.33
+      ],
+      [
+       "à",
+       7.35,
+       7.45
+      ],
+      [
+       "créer",
+       7.47,
+       7.71
+      ],
+      [
+       "de",
+       7.73,
+       7.87
+      ],
+      [
+       "la",
+       7.89,
+       8.02
+      ],
+      [
+       "vie.",
+       8.04,
+       8.25
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Une rue fonctionne quand il y a des raisons d'y venir à toute heure : des commerces variés, des logements au-dessus, des bancs, de l'ombre.",
+     "en": "A street works when there are reasons to go there at any hour: varied shops, housing above, benches, shade.",
+     "start": 8.52,
+     "end": 15.64,
+     "words": [
+      [
+       "Une",
+       8.52,
+       8.71
+      ],
+      [
+       "rue",
+       8.73,
+       8.93
+      ],
+      [
+       "fonctionne",
+       8.95,
+       9.45
+      ],
+      [
+       "quand",
+       9.47,
+       9.75
+      ],
+      [
+       "il",
+       9.77,
+       9.92
+      ],
+      [
+       "y",
+       9.94,
+       10.05
+      ],
+      [
+       "a",
+       10.07,
+       10.18
+      ],
+      [
+       "des",
+       10.2,
+       10.4
+      ],
+      [
+       "raisons",
+       10.42,
+       10.79
+      ],
+      [
+       "d'y",
+       10.81,
+       11.0
+      ],
+      [
+       "venir",
+       11.02,
+       11.3
+      ],
+      [
+       "à",
+       11.32,
+       11.43
+      ],
+      [
+       "toute",
+       11.45,
+       11.74
+      ],
+      [
+       "heure",
+       11.76,
+       12.04
+      ],
+      [
+       ":",
+       12.06,
+       12.17
+      ],
+      [
+       "des",
+       12.19,
+       12.38
+      ],
+      [
+       "commerces",
+       12.4,
+       12.86
+      ],
+      [
+       "variés,",
+       12.88,
+       13.25
+      ],
+      [
+       "des",
+       13.27,
+       13.46
+      ],
+      [
+       "logements",
+       13.48,
+       13.94
+      ],
+      [
+       "au-dessus,",
+       13.96,
+       14.46
+      ],
+      [
+       "des",
+       14.48,
+       14.67
+      ],
+      [
+       "bancs,",
+       14.69,
+       15.02
+      ],
+      [
+       "de",
+       15.04,
+       15.19
+      ],
+      [
+       "l'ombre.",
+       15.21,
+       15.62
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Sans cette diversité d'usages, une rue piétonne n'est qu'un couloir vide.",
+     "en": "Without this diversity of uses, a pedestrian street is just an empty corridor.",
+     "start": 15.89,
+     "end": 19.59,
+     "words": [
+      [
+       "Sans",
+       15.89,
+       16.13
+      ],
+      [
+       "cette",
+       16.15,
+       16.44
+      ],
+      [
+       "diversité",
+       16.46,
+       16.92
+      ],
+      [
+       "d'usages,",
+       16.94,
+       17.39
+      ],
+      [
+       "une",
+       17.41,
+       17.61
+      ],
+      [
+       "rue",
+       17.63,
+       17.83
+      ],
+      [
+       "piétonne",
+       17.85,
+       18.26
+      ],
+      [
+       "n'est",
+       18.28,
+       18.57
+      ],
+      [
+       "qu'un",
+       18.59,
+       18.87
+      ],
+      [
+       "couloir",
+       18.89,
+       19.26
+      ],
+      [
+       "vide.",
+       19.28,
+       19.57
+      ]
+     ]
+    }
+   ],
+   "duration": 20.1,
+   "highlight": "Sans cette diversité d'usages, une rue piétonne n'est qu'un couloir vide",
+   "explanation": "Le passage clé : « Sans cette diversité d'usages, une rue piétonne n'est qu'un couloir vide ». La bonne réponse est B : « Il manque une diversité d'usages pour faire vivre la rue. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « Sans cette diversité d'usages, une rue piétonne n'est qu'un couloir vide » (“Without this diversity of uses, a pedestrian street is just an empty corridor.”). The correct answer is B."
   },
   {
    "n": 31,
    "level": "C1",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q31.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Que remet en question la chroniqueuse ?",
+   "prompt_en": "What does the columnist call into question?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "L'origine scientifique de l'objectif des dix mille pas.",
+    "L'intérêt de la marche pour la santé.",
+    "L'efficacité des podomètres.",
+    "Les recherches menées au Japon."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 0,
+   "transcript": [
+    {
+     "who": "",
+     "t": "On répète souvent qu'il faut faire dix mille pas par jour pour rester en bonne santé.",
+     "en": "People often say you need to take ten thousand steps a day to stay healthy.",
+     "start": 0.4,
+     "end": 4.29,
+     "words": [
+      [
+       "On",
+       0.4,
+       0.53
+      ],
+      [
+       "répète",
+       0.55,
+       0.84
+      ],
+      [
+       "souvent",
+       0.86,
+       1.18
+      ],
+      [
+       "qu'il",
+       1.2,
+       1.45
+      ],
+      [
+       "faut",
+       1.47,
+       1.68
+      ],
+      [
+       "faire",
+       1.7,
+       1.94
+      ],
+      [
+       "dix",
+       1.96,
+       2.13
+      ],
+      [
+       "mille",
+       2.15,
+       2.4
+      ],
+      [
+       "pas",
+       2.42,
+       2.59
+      ],
+      [
+       "par",
+       2.61,
+       2.78
+      ],
+      [
+       "jour",
+       2.8,
+       3.01
+      ],
+      [
+       "pour",
+       3.03,
+       3.24
+      ],
+      [
+       "rester",
+       3.26,
+       3.55
+      ],
+      [
+       "en",
+       3.57,
+       3.7
+      ],
+      [
+       "bonne",
+       3.72,
+       3.97
+      ],
+      [
+       "santé.",
+       3.99,
+       4.27
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Ce chiffre, pourtant, ne vient d'aucune étude scientifique : il a été inventé dans les années soixante pour vendre un podomètre au Japon.",
+     "en": "Yet this figure doesn't come from any scientific study: it was invented in the 1960s to sell a pedometer in Japan.",
+     "start": 4.54,
+     "end": 11.35,
+     "words": [
+      [
+       "Ce",
+       4.54,
+       4.69
+      ],
+      [
+       "chiffre,",
+       4.71,
+       5.11
+      ],
+      [
+       "pourtant,",
+       5.13,
+       5.58
+      ],
+      [
+       "ne",
+       5.6,
+       5.75
+      ],
+      [
+       "vient",
+       5.77,
+       6.04
+      ],
+      [
+       "d'aucune",
+       6.06,
+       6.47
+      ],
+      [
+       "étude",
+       6.49,
+       6.76
+      ],
+      [
+       "scientifique",
+       6.78,
+       7.35
+      ],
+      [
+       ":",
+       7.37,
+       7.48
+      ],
+      [
+       "il",
+       7.5,
+       7.65
+      ],
+      [
+       "a",
+       7.67,
+       7.78
+      ],
+      [
+       "été",
+       7.8,
+       7.99
+      ],
+      [
+       "inventé",
+       8.01,
+       8.37
+      ],
+      [
+       "dans",
+       8.39,
+       8.62
+      ],
+      [
+       "les",
+       8.64,
+       8.83
+      ],
+      [
+       "années",
+       8.85,
+       9.17
+      ],
+      [
+       "soixante",
+       9.19,
+       9.59
+      ],
+      [
+       "pour",
+       9.61,
+       9.85
+      ],
+      [
+       "vendre",
+       9.87,
+       10.19
+      ],
+      [
+       "un",
+       10.21,
+       10.35
+      ],
+      [
+       "podomètre",
+       10.37,
+       10.82
+      ],
+      [
+       "au",
+       10.84,
+       10.99
+      ],
+      [
+       "Japon.",
+       11.01,
+       11.33
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Les recherches récentes montrent que les bénéfices apparaissent dès quatre mille pas, et augmentent ensuite progressivement.",
+     "en": "Recent research shows benefits appear from four thousand steps, then increase gradually.",
+     "start": 11.6,
+     "end": 17.24,
+     "words": [
+      [
+       "Les",
+       11.6,
+       11.78
+      ],
+      [
+       "recherches",
+       11.8,
+       12.26
+      ],
+      [
+       "récentes",
+       12.28,
+       12.66
+      ],
+      [
+       "montrent",
+       12.68,
+       13.06
+      ],
+      [
+       "que",
+       13.08,
+       13.26
+      ],
+      [
+       "les",
+       13.28,
+       13.46
+      ],
+      [
+       "bénéfices",
+       13.48,
+       13.9
+      ],
+      [
+       "apparaissent",
+       13.92,
+       14.46
+      ],
+      [
+       "dès",
+       14.48,
+       14.66
+      ],
+      [
+       "quatre",
+       14.68,
+       14.98
+      ],
+      [
+       "mille",
+       15.0,
+       15.26
+      ],
+      [
+       "pas,",
+       15.28,
+       15.5
+      ],
+      [
+       "et",
+       15.52,
+       15.66
+      ],
+      [
+       "augmentent",
+       15.68,
+       16.14
+      ],
+      [
+       "ensuite",
+       16.16,
+       16.5
+      ],
+      [
+       "progressivement.",
+       16.52,
+       17.22
+      ]
+     ]
+    }
+   ],
+   "duration": 17.8,
+   "highlight": "Ce chiffre, pourtant, ne vient d'aucune étude scientifique",
+   "explanation": "Le passage clé : « Ce chiffre, pourtant, ne vient d'aucune étude scientifique ». La bonne réponse est A : « L'origine scientifique de l'objectif des dix mille pas. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « Ce chiffre, pourtant, ne vient d'aucune étude scientifique » (“Yet this figure doesn't come from any scientific study: it was invented in the 1960s to sell a pedometer in Japan.”). The correct answer is A."
   },
   {
    "n": 32,
    "level": "C1",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q32.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Quel est l'argument principal de l'intervenante en faveur du vote obligatoire ?",
+   "prompt_en": "What is the speaker's main argument for compulsory voting?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Il augmenterait les recettes de l'État.",
+    "Il réduirait la durée des campagnes.",
+    "Il obligerait les partis à s'adresser à tous les citoyens.",
+    "Il simplifierait l'organisation des élections."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 2,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Rendre le vote obligatoire, n'est-ce pas contraire à la liberté ?",
+     "en": "Making voting compulsory, isn't that contrary to freedom?",
+     "start": 0.4,
+     "end": 3.84,
+     "words": [
+      [
+       "Rendre",
+       0.4,
+       0.74
+      ],
+      [
+       "le",
+       0.76,
+       0.92
+      ],
+      [
+       "vote",
+       0.94,
+       1.18
+      ],
+      [
+       "obligatoire,",
+       1.2,
+       1.81
+      ],
+      [
+       "n'est-ce",
+       1.83,
+       2.25
+      ],
+      [
+       "pas",
+       2.27,
+       2.48
+      ],
+      [
+       "contraire",
+       2.5,
+       2.97
+      ],
+      [
+       "à",
+       2.99,
+       3.1
+      ],
+      [
+       "la",
+       3.12,
+       3.28
+      ],
+      [
+       "liberté",
+       3.3,
+       3.68
+      ],
+      [
+       "?",
+       3.7,
+       3.82
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "On peut le voir ainsi. Mais regardez qui ne vote plus : ce sont surtout les jeunes et les plus pauvres.",
+     "en": "You can see it that way. But look at who no longer votes: mainly young people and the poorest.",
+     "start": 4.39,
+     "end": 10.21,
+     "words": [
+      [
+       "On",
+       4.39,
+       4.55
+      ],
+      [
+       "peut",
+       4.57,
+       4.83
+      ],
+      [
+       "le",
+       4.85,
+       5.02
+      ],
+      [
+       "voir",
+       5.04,
+       5.3
+      ],
+      [
+       "ainsi.",
+       5.32,
+       5.67
+      ],
+      [
+       "Mais",
+       5.69,
+       5.95
+      ],
+      [
+       "regardez",
+       5.97,
+       6.42
+      ],
+      [
+       "qui",
+       6.44,
+       6.65
+      ],
+      [
+       "ne",
+       6.67,
+       6.84
+      ],
+      [
+       "vote",
+       6.86,
+       7.12
+      ],
+      [
+       "plus",
+       7.14,
+       7.4
+      ],
+      [
+       ":",
+       7.42,
+       7.54
+      ],
+      [
+       "ce",
+       7.56,
+       7.72
+      ],
+      [
+       "sont",
+       7.74,
+       8.0
+      ],
+      [
+       "surtout",
+       8.02,
+       8.42
+      ],
+      [
+       "les",
+       8.44,
+       8.65
+      ],
+      [
+       "jeunes",
+       8.67,
+       9.03
+      ],
+      [
+       "et",
+       9.05,
+       9.21
+      ],
+      [
+       "les",
+       9.23,
+       9.45
+      ],
+      [
+       "plus",
+       9.47,
+       9.73
+      ],
+      [
+       "pauvres.",
+       9.75,
+       10.19
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Résultat, les politiques s'adressent en priorité à ceux qui votent, c'est-à-dire aux plus âgés et aux plus aisés.",
+     "en": "As a result, politicians speak first and foremost to those who vote, that is, the older and better-off.",
+     "start": 10.46,
+     "end": 16.68,
+     "words": [
+      [
+       "Résultat,",
+       10.46,
+       10.96
+      ],
+      [
+       "les",
+       10.98,
+       11.2
+      ],
+      [
+       "politiques",
+       11.22,
+       11.76
+      ],
+      [
+       "s'adressent",
+       11.78,
+       12.37
+      ],
+      [
+       "en",
+       12.39,
+       12.56
+      ],
+      [
+       "priorité",
+       12.58,
+       13.03
+      ],
+      [
+       "à",
+       13.05,
+       13.18
+      ],
+      [
+       "ceux",
+       13.2,
+       13.46
+      ],
+      [
+       "qui",
+       13.48,
+       13.69
+      ],
+      [
+       "votent,",
+       13.71,
+       14.12
+      ],
+      [
+       "c'est-à-dire",
+       14.14,
+       14.78
+      ],
+      [
+       "aux",
+       14.8,
+       15.01
+      ],
+      [
+       "plus",
+       15.03,
+       15.3
+      ],
+      [
+       "âgés",
+       15.32,
+       15.58
+      ],
+      [
+       "et",
+       15.6,
+       15.77
+      ],
+      [
+       "aux",
+       15.79,
+       16.0
+      ],
+      [
+       "plus",
+       16.02,
+       16.29
+      ],
+      [
+       "aisés.",
+       16.31,
+       16.66
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Le vote obligatoire forcerait les partis à tenir compte de toute la population.",
+     "en": "Compulsory voting would force parties to take the whole population into account.",
+     "start": 16.93,
+     "end": 21.29,
+     "words": [
+      [
+       "Le",
+       16.93,
+       17.1
+      ],
+      [
+       "vote",
+       17.12,
+       17.38
+      ],
+      [
+       "obligatoire",
+       17.4,
+       17.99
+      ],
+      [
+       "forcerait",
+       18.01,
+       18.51
+      ],
+      [
+       "les",
+       18.53,
+       18.74
+      ],
+      [
+       "partis",
+       18.76,
+       19.12
+      ],
+      [
+       "à",
+       19.14,
+       19.26
+      ],
+      [
+       "tenir",
+       19.28,
+       19.59
+      ],
+      [
+       "compte",
+       19.61,
+       19.96
+      ],
+      [
+       "de",
+       19.98,
+       20.15
+      ],
+      [
+       "toute",
+       20.17,
+       20.48
+      ],
+      [
+       "la",
+       20.5,
+       20.67
+      ],
+      [
+       "population.",
+       20.69,
+       21.27
+      ]
+     ]
+    }
+   ],
+   "duration": 21.8,
+   "highlight": "Le vote obligatoire forcerait les partis à tenir compte de toute la population",
+   "explanation": "Le passage clé : « Le vote obligatoire forcerait les partis à tenir compte de toute la population ». La bonne réponse est C : « Il obligerait les partis à s'adresser à tous les citoyens. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « Le vote obligatoire forcerait les partis à tenir compte de toute la population » (“Compulsory voting would force parties to take the whole population into account.”). The correct answer is C."
   },
   {
    "n": 33,
    "level": "C1",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q33.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Pourquoi les abeilles sauvages sont-elles menacées, selon le reportage ?",
+   "prompt_en": "Why are wild bees under threat, according to the report?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "La concurrence des abeilles domestiques.",
+    "Le froid de l'hiver canadien.",
+    "Les maladies transmises par les apiculteurs.",
+    "La disparition des fleurs sauvages."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 3,
+   "transcript": [
+    {
+     "who": "",
+     "t": "On parle beaucoup des abeilles domestiques, celles qui produisent le miel.",
+     "en": "There's a lot of talk about honeybees, those that produce honey.",
+     "start": 0.4,
+     "end": 3.83,
+     "words": [
+      [
+       "On",
+       0.4,
+       0.54
+      ],
+      [
+       "parle",
+       0.56,
+       0.82
+      ],
+      [
+       "beaucoup",
+       0.84,
+       1.22
+      ],
+      [
+       "des",
+       1.24,
+       1.42
+      ],
+      [
+       "abeilles",
+       1.44,
+       1.82
+      ],
+      [
+       "domestiques,",
+       1.84,
+       2.38
+      ],
+      [
+       "celles",
+       2.4,
+       2.7
+      ],
+      [
+       "qui",
+       2.72,
+       2.9
+      ],
+      [
+       "produisent",
+       2.92,
+       3.38
+      ],
+      [
+       "le",
+       3.4,
+       3.54
+      ],
+      [
+       "miel.",
+       3.56,
+       3.81
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Mais ce sont les abeilles sauvages, plus de huit cents espèces au Canada, qui sont les plus menacées.",
+     "en": "But it's wild bees, more than eight hundred species in Canada, that are most threatened.",
+     "start": 4.08,
+     "end": 9.1,
+     "words": [
+      [
+       "Mais",
+       4.08,
+       4.32
+      ],
+      [
+       "ce",
+       4.34,
+       4.48
+      ],
+      [
+       "sont",
+       4.5,
+       4.73
+      ],
+      [
+       "les",
+       4.75,
+       4.94
+      ],
+      [
+       "abeilles",
+       4.96,
+       5.36
+      ],
+      [
+       "sauvages,",
+       5.38,
+       5.82
+      ],
+      [
+       "plus",
+       5.84,
+       6.07
+      ],
+      [
+       "de",
+       6.09,
+       6.24
+      ],
+      [
+       "huit",
+       6.26,
+       6.49
+      ],
+      [
+       "cents",
+       6.51,
+       6.78
+      ],
+      [
+       "espèces",
+       6.8,
+       7.16
+      ],
+      [
+       "au",
+       7.18,
+       7.33
+      ],
+      [
+       "Canada,",
+       7.35,
+       7.7
+      ],
+      [
+       "qui",
+       7.72,
+       7.91
+      ],
+      [
+       "sont",
+       7.93,
+       8.16
+      ],
+      [
+       "les",
+       8.18,
+       8.37
+      ],
+      [
+       "plus",
+       8.39,
+       8.62
+      ],
+      [
+       "menacées.",
+       8.64,
+       9.08
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Leur principal ennemi, c'est la disparition des fleurs sauvages : nos pelouses parfaitement tondues sont pour elles de véritables déserts.",
+     "en": "Their main enemy is the disappearance of wildflowers: our perfectly mowed lawns are real deserts for them.",
+     "start": 9.65,
+     "end": 16.68,
+     "words": [
+      [
+       "Leur",
+       9.65,
+       9.9
+      ],
+      [
+       "principal",
+       9.92,
+       10.38
+      ],
+      [
+       "ennemi,",
+       10.4,
+       10.78
+      ],
+      [
+       "c'est",
+       10.8,
+       11.09
+      ],
+      [
+       "la",
+       11.11,
+       11.27
+      ],
+      [
+       "disparition",
+       11.29,
+       11.84
+      ],
+      [
+       "des",
+       11.86,
+       12.06
+      ],
+      [
+       "fleurs",
+       12.08,
+       12.42
+      ],
+      [
+       "sauvages",
+       12.44,
+       12.86
+      ],
+      [
+       ":",
+       12.88,
+       12.99
+      ],
+      [
+       "nos",
+       13.01,
+       13.21
+      ],
+      [
+       "pelouses",
+       13.23,
+       13.65
+      ],
+      [
+       "parfaitement",
+       13.67,
+       14.27
+      ],
+      [
+       "tondues",
+       14.29,
+       14.67
+      ],
+      [
+       "sont",
+       14.69,
+       14.94
+      ],
+      [
+       "pour",
+       14.96,
+       15.2
+      ],
+      [
+       "elles",
+       15.22,
+       15.51
+      ],
+      [
+       "de",
+       15.53,
+       15.69
+      ],
+      [
+       "véritables",
+       15.71,
+       16.22
+      ],
+      [
+       "déserts.",
+       16.24,
+       16.66
+      ]
+     ]
+    }
+   ],
+   "duration": 17.2,
+   "highlight": "Leur principal ennemi, c'est la disparition des fleurs sauvages",
+   "explanation": "Le passage clé : « Leur principal ennemi, c'est la disparition des fleurs sauvages ». La bonne réponse est D : « La disparition des fleurs sauvages. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « Leur principal ennemi, c'est la disparition des fleurs sauvages » (“Their main enemy is the disappearance of wildflowers: our perfectly mowed lawns are real deserts for them.”). The correct answer is D."
   },
   {
    "n": 34,
    "level": "C1",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q34.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Comment la musicienne voit-elle l'erreur ?",
+   "prompt_en": "How does the musician view mistakes?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "L'erreur peut être source de création.",
+    "Il faut éviter toute fausse note.",
+    "Le jazz demande une technique parfaite.",
+    "Les élèves doivent répéter sans cesse."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 0,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Vous dites souvent à vos élèves de ne pas avoir peur de se tromper. Pourquoi ?",
+     "en": "You often tell your students not to be afraid of making mistakes. Why?",
+     "start": 0.4,
+     "end": 4.51,
+     "words": [
+      [
+       "Vous",
+       0.4,
+       0.64
+      ],
+      [
+       "dites",
+       0.66,
+       0.94
+      ],
+      [
+       "souvent",
+       0.96,
+       1.33
+      ],
+      [
+       "à",
+       1.35,
+       1.46
+      ],
+      [
+       "vos",
+       1.48,
+       1.68
+      ],
+      [
+       "élèves",
+       1.7,
+       2.03
+      ],
+      [
+       "de",
+       2.05,
+       2.2
+      ],
+      [
+       "ne",
+       2.22,
+       2.37
+      ],
+      [
+       "pas",
+       2.39,
+       2.59
+      ],
+      [
+       "avoir",
+       2.61,
+       2.89
+      ],
+      [
+       "peur",
+       2.91,
+       3.15
+      ],
+      [
+       "de",
+       3.17,
+       3.32
+      ],
+      [
+       "se",
+       3.34,
+       3.5
+      ],
+      [
+       "tromper.",
+       3.52,
+       3.93
+      ],
+      [
+       "Pourquoi",
+       3.95,
+       4.36
+      ],
+      [
+       "?",
+       4.38,
+       4.49
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Parce qu'un musicien qui a peur de l'erreur joue de façon crispée, sans émotion.",
+     "en": "Because a musician who's afraid of mistakes plays stiffly, without emotion.",
+     "start": 5.06,
+     "end": 9.13,
+     "words": [
+      [
+       "Parce",
+       5.06,
+       5.34
+      ],
+      [
+       "qu'un",
+       5.36,
+       5.64
+      ],
+      [
+       "musicien",
+       5.66,
+       6.07
+      ],
+      [
+       "qui",
+       6.09,
+       6.28
+      ],
+      [
+       "a",
+       6.3,
+       6.41
+      ],
+      [
+       "peur",
+       6.43,
+       6.67
+      ],
+      [
+       "de",
+       6.69,
+       6.84
+      ],
+      [
+       "l'erreur",
+       6.86,
+       7.27
+      ],
+      [
+       "joue",
+       7.29,
+       7.53
+      ],
+      [
+       "de",
+       7.55,
+       7.7
+      ],
+      [
+       "façon",
+       7.72,
+       8.0
+      ],
+      [
+       "crispée,",
+       8.02,
+       8.43
+      ],
+      [
+       "sans",
+       8.45,
+       8.68
+      ],
+      [
+       "émotion.",
+       8.7,
+       9.11
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Dans le jazz, une fausse note peut devenir le début d'une idée nouvelle, si on sait rebondir.",
+     "en": "In jazz, a wrong note can become the start of a new idea, if you know how to bounce back.",
+     "start": 9.38,
+     "end": 14.27,
+     "words": [
+      [
+       "Dans",
+       9.38,
+       9.63
+      ],
+      [
+       "le",
+       9.65,
+       9.8
+      ],
+      [
+       "jazz,",
+       9.82,
+       10.11
+      ],
+      [
+       "une",
+       10.13,
+       10.33
+      ],
+      [
+       "fausse",
+       10.35,
+       10.68
+      ],
+      [
+       "note",
+       10.7,
+       10.95
+      ],
+      [
+       "peut",
+       10.97,
+       11.21
+      ],
+      [
+       "devenir",
+       11.23,
+       11.61
+      ],
+      [
+       "le",
+       11.63,
+       11.78
+      ],
+      [
+       "début",
+       11.8,
+       12.09
+      ],
+      [
+       "d'une",
+       12.11,
+       12.4
+      ],
+      [
+       "idée",
+       12.42,
+       12.67
+      ],
+      [
+       "nouvelle,",
+       12.69,
+       13.15
+      ],
+      [
+       "si",
+       13.17,
+       13.33
+      ],
+      [
+       "on",
+       13.35,
+       13.5
+      ],
+      [
+       "sait",
+       13.52,
+       13.77
+      ],
+      [
+       "rebondir.",
+       13.79,
+       14.25
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "L'erreur n'est pas l'ennemie de la musique, c'est la peur qui l'est.",
+     "en": "Mistakes aren't the enemy of music; fear is.",
+     "start": 14.52,
+     "end": 17.39,
+     "words": [
+      [
+       "L'erreur",
+       14.52,
+       14.86
+      ],
+      [
+       "n'est",
+       14.88,
+       15.1
+      ],
+      [
+       "pas",
+       15.12,
+       15.28
+      ],
+      [
+       "l'ennemie",
+       15.3,
+       15.67
+      ],
+      [
+       "de",
+       15.69,
+       15.81
+      ],
+      [
+       "la",
+       15.83,
+       15.95
+      ],
+      [
+       "musique,",
+       15.97,
+       16.31
+      ],
+      [
+       "c'est",
+       16.33,
+       16.55
+      ],
+      [
+       "la",
+       16.57,
+       16.69
+      ],
+      [
+       "peur",
+       16.71,
+       16.91
+      ],
+      [
+       "qui",
+       16.93,
+       17.08
+      ],
+      [
+       "l'est.",
+       17.1,
+       17.37
+      ]
+     ]
+    }
+   ],
+   "duration": 17.9,
+   "highlight": "L'erreur n'est pas l'ennemie de la musique, c'est la peur qui l'est",
+   "explanation": "Le passage clé : « L'erreur n'est pas l'ennemie de la musique, c'est la peur qui l'est ». La bonne réponse est A : « L'erreur peut être source de création. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « L'erreur n'est pas l'ennemie de la musique, c'est la peur qui l'est » (“Mistakes aren't the enemy of music; fear is.”). The correct answer is A."
   },
   {
    "n": 35,
    "level": "C1",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q35.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Quelle est l'idée principale du chroniqueur sur le bilinguisme ?",
+   "prompt_en": "What is the columnist's main idea about bilingualism?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Il faut parler une seule langue à la maison.",
+    "Le bilinguisme retarde l'apprentissage.",
+    "Transmettre sa langue maternelle est bénéfique pour l'enfant.",
+    "Les recherches sur le sujet se contredisent."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 2,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Pendant longtemps, on a conseillé aux familles immigrantes de ne parler que la langue du pays d'accueil à leurs enfants, pour ne pas les « embrouiller ».",
+     "en": "For a long time, immigrant families were advised to speak only the host country's language to their children, so as not to “confuse” them.",
+     "start": 0.4,
+     "end": 7.08,
+     "words": [
+      [
+       "Pendant",
+       0.4,
+       0.71
+      ],
+      [
+       "longtemps,",
+       0.73,
+       1.15
+      ],
+      [
+       "on",
+       1.17,
+       1.3
+      ],
+      [
+       "a",
+       1.32,
+       1.41
+      ],
+      [
+       "conseillé",
+       1.43,
+       1.82
+      ],
+      [
+       "aux",
+       1.84,
+       2.0
+      ],
+      [
+       "familles",
+       2.02,
+       2.37
+      ],
+      [
+       "immigrantes",
+       2.39,
+       2.85
+      ],
+      [
+       "de",
+       2.87,
+       3.0
+      ],
+      [
+       "ne",
+       3.02,
+       3.15
+      ],
+      [
+       "parler",
+       3.17,
+       3.44
+      ],
+      [
+       "que",
+       3.46,
+       3.63
+      ],
+      [
+       "la",
+       3.65,
+       3.77
+      ],
+      [
+       "langue",
+       3.79,
+       4.07
+      ],
+      [
+       "du",
+       4.09,
+       4.22
+      ],
+      [
+       "pays",
+       4.24,
+       4.44
+      ],
+      [
+       "d'accueil",
+       4.46,
+       4.84
+      ],
+      [
+       "à",
+       4.86,
+       4.95
+      ],
+      [
+       "leurs",
+       4.97,
+       5.21
+      ],
+      [
+       "enfants,",
+       5.23,
+       5.58
+      ],
+      [
+       "pour",
+       5.6,
+       5.8
+      ],
+      [
+       "ne",
+       5.82,
+       5.95
+      ],
+      [
+       "pas",
+       5.97,
+       6.13
+      ],
+      [
+       "les",
+       6.15,
+       6.32
+      ],
+      [
+       "«",
+       6.34,
+       6.43
+      ],
+      [
+       "embrouiller",
+       6.45,
+       6.91
+      ],
+      [
+       "».",
+       6.93,
+       7.06
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Les recherches ont depuis démontré exactement l'inverse.",
+     "en": "Research has since shown exactly the opposite.",
+     "start": 7.33,
+     "end": 10.5,
+     "words": [
+      [
+       "Les",
+       7.33,
+       7.55
+      ],
+      [
+       "recherches",
+       7.57,
+       8.15
+      ],
+      [
+       "ont",
+       8.17,
+       8.4
+      ],
+      [
+       "depuis",
+       8.42,
+       8.79
+      ],
+      [
+       "démontré",
+       8.81,
+       9.29
+      ],
+      [
+       "exactement",
+       9.31,
+       9.88
+      ],
+      [
+       "l'inverse.",
+       9.9,
+       10.48
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Les enfants qui grandissent avec deux langues ne prennent pas de retard durable ; ils développent même une plus grande souplesse mentale.",
+     "en": "Children who grow up with two languages don't fall behind in the long run; they even develop greater mental flexibility.",
+     "start": 10.75,
+     "end": 16.8,
+     "words": [
+      [
+       "Les",
+       10.75,
+       10.91
+      ],
+      [
+       "enfants",
+       10.93,
+       11.26
+      ],
+      [
+       "qui",
+       11.28,
+       11.44
+      ],
+      [
+       "grandissent",
+       11.46,
+       11.94
+      ],
+      [
+       "avec",
+       11.96,
+       12.16
+      ],
+      [
+       "deux",
+       12.18,
+       12.39
+      ],
+      [
+       "langues",
+       12.41,
+       12.73
+      ],
+      [
+       "ne",
+       12.75,
+       12.88
+      ],
+      [
+       "prennent",
+       12.9,
+       13.26
+      ],
+      [
+       "pas",
+       13.28,
+       13.45
+      ],
+      [
+       "de",
+       13.47,
+       13.6
+      ],
+      [
+       "retard",
+       13.62,
+       13.9
+      ],
+      [
+       "durable",
+       13.92,
+       14.24
+      ],
+      [
+       ";",
+       14.26,
+       14.36
+      ],
+      [
+       "ils",
+       14.38,
+       14.55
+      ],
+      [
+       "développent",
+       14.57,
+       15.04
+      ],
+      [
+       "même",
+       15.06,
+       15.27
+      ],
+      [
+       "une",
+       15.29,
+       15.46
+      ],
+      [
+       "plus",
+       15.48,
+       15.68
+      ],
+      [
+       "grande",
+       15.7,
+       15.99
+      ],
+      [
+       "souplesse",
+       16.01,
+       16.4
+      ],
+      [
+       "mentale.",
+       16.42,
+       16.78
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Transmettre sa langue maternelle, c'est un cadeau, pas un obstacle.",
+     "en": "Passing on your mother tongue is a gift, not an obstacle.",
+     "start": 17.05,
+     "end": 20.92,
+     "words": [
+      [
+       "Transmettre",
+       17.05,
+       17.68
+      ],
+      [
+       "sa",
+       17.7,
+       17.87
+      ],
+      [
+       "langue",
+       17.89,
+       18.27
+      ],
+      [
+       "maternelle,",
+       18.29,
+       18.92
+      ],
+      [
+       "c'est",
+       18.94,
+       19.26
+      ],
+      [
+       "un",
+       19.28,
+       19.46
+      ],
+      [
+       "cadeau,",
+       19.48,
+       19.91
+      ],
+      [
+       "pas",
+       19.93,
+       20.16
+      ],
+      [
+       "un",
+       20.18,
+       20.35
+      ],
+      [
+       "obstacle.",
+       20.37,
+       20.9
+      ]
+     ]
+    }
+   ],
+   "duration": 21.5,
+   "highlight": "Transmettre sa langue maternelle, c'est un cadeau, pas un obstacle",
+   "explanation": "Le passage clé : « Transmettre sa langue maternelle, c'est un cadeau, pas un obstacle ». La bonne réponse est C : « Transmettre sa langue maternelle est bénéfique pour l'enfant. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « Transmettre sa langue maternelle, c'est un cadeau, pas un obstacle » (“Passing on your mother tongue is a gift, not an obstacle.”). The correct answer is C."
   },
   {
    "n": 36,
    "level": "C2",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q36.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Quelle thèse l'auteur soutient-il sur la lenteur ?",
+   "prompt_en": "What thesis does the author support about slowness?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "La vitesse est toujours néfaste.",
+    "Il faut renoncer aux livraisons rapides.",
+    "Certaines expériences essentielles exigent du temps.",
+    "La lenteur rend plus efficace au travail."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 2,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Notre époque a fait de la vitesse une valeur en soi : livraison en une heure, réponse immédiate, information en continu.",
+     "en": "Our era has made speed a value in itself: one-hour delivery, instant replies, non-stop news.",
+     "start": 0.4,
+     "end": 6.81,
+     "words": [
+      [
+       "Notre",
+       0.4,
+       0.7
+      ],
+      [
+       "époque",
+       0.72,
+       1.06
+      ],
+      [
+       "a",
+       1.08,
+       1.19
+      ],
+      [
+       "fait",
+       1.21,
+       1.46
+      ],
+      [
+       "de",
+       1.48,
+       1.64
+      ],
+      [
+       "la",
+       1.66,
+       1.83
+      ],
+      [
+       "vitesse",
+       1.85,
+       2.23
+      ],
+      [
+       "une",
+       2.25,
+       2.46
+      ],
+      [
+       "valeur",
+       2.48,
+       2.82
+      ],
+      [
+       "en",
+       2.84,
+       3.0
+      ],
+      [
+       "soi",
+       3.02,
+       3.23
+      ],
+      [
+       ":",
+       3.25,
+       3.36
+      ],
+      [
+       "livraison",
+       3.38,
+       3.86
+      ],
+      [
+       "en",
+       3.88,
+       4.04
+      ],
+      [
+       "une",
+       4.06,
+       4.26
+      ],
+      [
+       "heure,",
+       4.28,
+       4.63
+      ],
+      [
+       "réponse",
+       4.65,
+       5.03
+      ],
+      [
+       "immédiate,",
+       5.05,
+       5.57
+      ],
+      [
+       "information",
+       5.59,
+       6.16
+      ],
+      [
+       "en",
+       6.18,
+       6.34
+      ],
+      [
+       "continu.",
+       6.36,
+       6.79
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Il ne s'agit pas de rejeter cette efficacité, qui rend d'immenses services.",
+     "en": "It's not about rejecting this efficiency, which is immensely useful.",
+     "start": 7.06,
+     "end": 10.85,
+     "words": [
+      [
+       "Il",
+       7.06,
+       7.22
+      ],
+      [
+       "ne",
+       7.24,
+       7.39
+      ],
+      [
+       "s'agit",
+       7.41,
+       7.73
+      ],
+      [
+       "pas",
+       7.75,
+       7.95
+      ],
+      [
+       "de",
+       7.97,
+       8.12
+      ],
+      [
+       "rejeter",
+       8.14,
+       8.51
+      ],
+      [
+       "cette",
+       8.53,
+       8.81
+      ],
+      [
+       "efficacité,",
+       8.83,
+       9.37
+      ],
+      [
+       "qui",
+       9.39,
+       9.58
+      ],
+      [
+       "rend",
+       9.6,
+       9.84
+      ],
+      [
+       "d'immenses",
+       9.86,
+       10.36
+      ],
+      [
+       "services.",
+       10.38,
+       10.83
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Mais certaines choses ne se laissent pas accélérer : comprendre un texte difficile, nouer une amitié, élever un enfant.",
+     "en": "But some things cannot be sped up: understanding a difficult text, forming a friendship, raising a child.",
+     "start": 11.1,
+     "end": 17.7,
+     "words": [
+      [
+       "Mais",
+       11.1,
+       11.37
+      ],
+      [
+       "certaines",
+       11.39,
+       11.89
+      ],
+      [
+       "choses",
+       11.91,
+       12.27
+      ],
+      [
+       "ne",
+       12.29,
+       12.46
+      ],
+      [
+       "se",
+       12.48,
+       12.65
+      ],
+      [
+       "laissent",
+       12.67,
+       13.12
+      ],
+      [
+       "pas",
+       13.14,
+       13.36
+      ],
+      [
+       "accélérer",
+       13.38,
+       13.88
+      ],
+      [
+       ":",
+       13.9,
+       14.02
+      ],
+      [
+       "comprendre",
+       14.04,
+       14.59
+      ],
+      [
+       "un",
+       14.61,
+       14.78
+      ],
+      [
+       "texte",
+       14.8,
+       15.12
+      ],
+      [
+       "difficile,",
+       15.14,
+       15.69
+      ],
+      [
+       "nouer",
+       15.71,
+       16.02
+      ],
+      [
+       "une",
+       16.04,
+       16.26
+      ],
+      [
+       "amitié,",
+       16.28,
+       16.68
+      ],
+      [
+       "élever",
+       16.7,
+       17.06
+      ],
+      [
+       "un",
+       17.08,
+       17.25
+      ],
+      [
+       "enfant.",
+       17.27,
+       17.68
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "À vouloir tout presser, nous risquons de perdre ce qui, précisément, demande du temps.",
+     "en": "In trying to rush everything, we risk losing precisely what takes time.",
+     "start": 17.95,
+     "end": 22.83,
+     "words": [
+      [
+       "À",
+       17.95,
+       18.07
+      ],
+      [
+       "vouloir",
+       18.09,
+       18.51
+      ],
+      [
+       "tout",
+       18.53,
+       18.8
+      ],
+      [
+       "presser,",
+       18.82,
+       19.28
+      ],
+      [
+       "nous",
+       19.3,
+       19.57
+      ],
+      [
+       "risquons",
+       19.59,
+       20.06
+      ],
+      [
+       "de",
+       20.08,
+       20.25
+      ],
+      [
+       "perdre",
+       20.27,
+       20.64
+      ],
+      [
+       "ce",
+       20.66,
+       20.83
+      ],
+      [
+       "qui,",
+       20.85,
+       21.12
+      ],
+      [
+       "précisément,",
+       21.14,
+       21.8
+      ],
+      [
+       "demande",
+       21.82,
+       22.23
+      ],
+      [
+       "du",
+       22.25,
+       22.42
+      ],
+      [
+       "temps.",
+       22.44,
+       22.81
+      ]
+     ]
+    }
+   ],
+   "duration": 23.4,
+   "highlight": "certaines choses ne se laissent pas accélérer",
+   "explanation": "Le passage clé : « certaines choses ne se laissent pas accélérer ». La bonne réponse est C : « Certaines expériences essentielles exigent du temps. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « certaines choses ne se laissent pas accélérer » (“But some things cannot be sped up: understanding a difficult text, forming a friendship, raising a child.”). The correct answer is C."
   },
   {
    "n": 37,
    "level": "C2",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q37.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Quelle critique l'intervenant adresse-t-il à la notion de mérite ?",
+   "prompt_en": "What criticism does the speaker make of the notion of merit?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Elle encourage la paresse.",
+    "Elle ignore les inégalités de départ.",
+    "Elle récompense trop les efforts.",
+    "Elle n'existe dans aucun pays."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 1,
+   "transcript": [
+    {
+     "who": "",
+     "t": "La méritocratie, n'est-ce pas le système le plus juste : chacun réussit selon ses efforts ?",
+     "en": "Isn't meritocracy the fairest system: everyone succeeds according to their efforts?",
+     "start": 0.4,
+     "end": 5.0,
+     "words": [
+      [
+       "La",
+       0.4,
+       0.55
+      ],
+      [
+       "méritocratie,",
+       0.57,
+       1.19
+      ],
+      [
+       "n'est-ce",
+       1.21,
+       1.61
+      ],
+      [
+       "pas",
+       1.63,
+       1.83
+      ],
+      [
+       "le",
+       1.85,
+       2.0
+      ],
+      [
+       "système",
+       2.02,
+       2.38
+      ],
+      [
+       "le",
+       2.4,
+       2.55
+      ],
+      [
+       "plus",
+       2.57,
+       2.81
+      ],
+      [
+       "juste",
+       2.83,
+       3.1
+      ],
+      [
+       ":",
+       3.12,
+       3.23
+      ],
+      [
+       "chacun",
+       3.25,
+       3.57
+      ],
+      [
+       "réussit",
+       3.59,
+       3.96
+      ],
+      [
+       "selon",
+       3.98,
+       4.25
+      ],
+      [
+       "ses",
+       4.27,
+       4.47
+      ],
+      [
+       "efforts",
+       4.49,
+       4.85
+      ],
+      [
+       "?",
+       4.87,
+       4.98
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "En théorie, oui. Mais elle repose sur une fiction : celle d'une course où tous partiraient de la même ligne.",
+     "en": "In theory, yes. But it rests on a fiction: that of a race where everyone starts from the same line.",
+     "start": 5.55,
+     "end": 11.46,
+     "words": [
+      [
+       "En",
+       5.55,
+       5.71
+      ],
+      [
+       "théorie,",
+       5.73,
+       6.17
+      ],
+      [
+       "oui.",
+       6.19,
+       6.44
+      ],
+      [
+       "Mais",
+       6.46,
+       6.72
+      ],
+      [
+       "elle",
+       6.74,
+       6.99
+      ],
+      [
+       "repose",
+       7.01,
+       7.36
+      ],
+      [
+       "sur",
+       7.38,
+       7.59
+      ],
+      [
+       "une",
+       7.61,
+       7.82
+      ],
+      [
+       "fiction",
+       7.84,
+       8.23
+      ],
+      [
+       ":",
+       8.25,
+       8.37
+      ],
+      [
+       "celle",
+       8.39,
+       8.69
+      ],
+      [
+       "d'une",
+       8.71,
+       9.01
+      ],
+      [
+       "course",
+       9.03,
+       9.38
+      ],
+      [
+       "où",
+       9.4,
+       9.56
+      ],
+      [
+       "tous",
+       9.58,
+       9.84
+      ],
+      [
+       "partiraient",
+       9.86,
+       10.44
+      ],
+      [
+       "de",
+       10.46,
+       10.62
+      ],
+      [
+       "la",
+       10.64,
+       10.8
+      ],
+      [
+       "même",
+       10.82,
+       11.08
+      ],
+      [
+       "ligne.",
+       11.1,
+       11.44
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Or, l'enfant qui grandit entouré de livres, avec des parents disponibles, ne part pas du même endroit que les autres.",
+     "en": "Yet the child who grows up surrounded by books, with available parents, doesn't start from the same place as others.",
+     "start": 11.71,
+     "end": 17.76,
+     "words": [
+      [
+       "Or,",
+       11.71,
+       11.91
+      ],
+      [
+       "l'enfant",
+       11.93,
+       12.35
+      ],
+      [
+       "qui",
+       12.37,
+       12.57
+      ],
+      [
+       "grandit",
+       12.59,
+       12.97
+      ],
+      [
+       "entouré",
+       12.99,
+       13.36
+      ],
+      [
+       "de",
+       13.38,
+       13.54
+      ],
+      [
+       "livres,",
+       13.56,
+       13.93
+      ],
+      [
+       "avec",
+       13.95,
+       14.19
+      ],
+      [
+       "des",
+       14.21,
+       14.41
+      ],
+      [
+       "parents",
+       14.43,
+       14.81
+      ],
+      [
+       "disponibles,",
+       14.83,
+       15.42
+      ],
+      [
+       "ne",
+       15.44,
+       15.6
+      ],
+      [
+       "part",
+       15.62,
+       15.86
+      ],
+      [
+       "pas",
+       15.88,
+       16.08
+      ],
+      [
+       "du",
+       16.1,
+       16.25
+      ],
+      [
+       "même",
+       16.27,
+       16.52
+      ],
+      [
+       "endroit",
+       16.54,
+       16.91
+      ],
+      [
+       "que",
+       16.93,
+       17.13
+      ],
+      [
+       "les",
+       17.15,
+       17.35
+      ],
+      [
+       "autres.",
+       17.37,
+       17.74
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Le danger, c'est que les gagnants finissent par croire qu'ils ne doivent leur réussite qu'à eux-mêmes.",
+     "en": "The danger is that the winners end up believing they owe their success to themselves alone.",
+     "start": 18.01,
+     "end": 22.42,
+     "words": [
+      [
+       "Le",
+       18.01,
+       18.14
+      ],
+      [
+       "danger,",
+       18.16,
+       18.48
+      ],
+      [
+       "c'est",
+       18.5,
+       18.73
+      ],
+      [
+       "que",
+       18.75,
+       18.92
+      ],
+      [
+       "les",
+       18.94,
+       19.1
+      ],
+      [
+       "gagnants",
+       19.12,
+       19.47
+      ],
+      [
+       "finissent",
+       19.49,
+       19.88
+      ],
+      [
+       "par",
+       19.9,
+       20.07
+      ],
+      [
+       "croire",
+       20.09,
+       20.36
+      ],
+      [
+       "qu'ils",
+       20.38,
+       20.66
+      ],
+      [
+       "ne",
+       20.68,
+       20.81
+      ],
+      [
+       "doivent",
+       20.83,
+       21.14
+      ],
+      [
+       "leur",
+       21.16,
+       21.36
+      ],
+      [
+       "réussite",
+       21.38,
+       21.73
+      ],
+      [
+       "qu'à",
+       21.75,
+       21.95
+      ],
+      [
+       "eux-mêmes.",
+       21.97,
+       22.4
+      ]
+     ]
+    }
+   ],
+   "duration": 23.0,
+   "highlight": "elle repose sur une fiction : celle d'une course où tous partiraient de la même ligne",
+   "explanation": "Le passage clé : « elle repose sur une fiction : celle d'une course où tous partiraient de la même ligne ». La bonne réponse est B : « Elle ignore les inégalités de départ. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « elle repose sur une fiction : celle d'une course où tous partiraient de la même ligne » (“In theory, yes. But it rests on a fiction: that of a race where everyone starts from the same line.”). The correct answer is B."
   },
   {
    "n": 38,
    "level": "C2",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q38.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Quelle distinction la conférencière établit-elle ?",
+   "prompt_en": "What distinction does the speaker draw?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "L'information et la connaissance sont identiques.",
+    "La connaissance consiste à mémoriser des faits.",
+    "Les recherches en ligne remplacent l'apprentissage.",
+    "Connaître, c'est relier et donner sens aux informations."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 3,
+   "transcript": [
+    {
+     "who": "",
+     "t": "On confond souvent deux notions : l'information et la connaissance.",
+     "en": "Two notions are often confused: information and knowledge.",
+     "start": 0.4,
+     "end": 3.87,
+     "words": [
+      [
+       "On",
+       0.4,
+       0.56
+      ],
+      [
+       "confond",
+       0.58,
+       0.96
+      ],
+      [
+       "souvent",
+       0.98,
+       1.36
+      ],
+      [
+       "deux",
+       1.38,
+       1.63
+      ],
+      [
+       "notions",
+       1.65,
+       2.03
+      ],
+      [
+       ":",
+       2.05,
+       2.16
+      ],
+      [
+       "l'information",
+       2.18,
+       2.83
+      ],
+      [
+       "et",
+       2.85,
+       3.01
+      ],
+      [
+       "la",
+       3.03,
+       3.18
+      ],
+      [
+       "connaissance.",
+       3.2,
+       3.85
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "L'information, c'est un fait isolé, qu'on peut trouver en quelques secondes sur son téléphone.",
+     "en": "Information is an isolated fact that can be found in a few seconds on your phone.",
+     "start": 4.12,
+     "end": 8.87,
+     "words": [
+      [
+       "L'information,",
+       4.12,
+       4.8
+      ],
+      [
+       "c'est",
+       4.82,
+       5.1
+      ],
+      [
+       "un",
+       5.12,
+       5.28
+      ],
+      [
+       "fait",
+       5.3,
+       5.54
+      ],
+      [
+       "isolé,",
+       5.56,
+       5.89
+      ],
+      [
+       "qu'on",
+       5.91,
+       6.19
+      ],
+      [
+       "peut",
+       6.21,
+       6.46
+      ],
+      [
+       "trouver",
+       6.48,
+       6.85
+      ],
+      [
+       "en",
+       6.87,
+       7.02
+      ],
+      [
+       "quelques",
+       7.04,
+       7.46
+      ],
+      [
+       "secondes",
+       7.48,
+       7.89
+      ],
+      [
+       "sur",
+       7.91,
+       8.11
+      ],
+      [
+       "son",
+       8.13,
+       8.33
+      ],
+      [
+       "téléphone.",
+       8.35,
+       8.85
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "La connaissance, c'est la capacité de relier ces faits, de les situer, de leur donner un sens.",
+     "en": "Knowledge is the ability to connect these facts, to place them in context, to give them meaning.",
+     "start": 9.12,
+     "end": 15.33,
+     "words": [
+      [
+       "La",
+       9.12,
+       9.32
+      ],
+      [
+       "connaissance,",
+       9.34,
+       10.16
+      ],
+      [
+       "c'est",
+       10.18,
+       10.54
+      ],
+      [
+       "la",
+       10.56,
+       10.76
+      ],
+      [
+       "capacité",
+       10.78,
+       11.32
+      ],
+      [
+       "de",
+       11.34,
+       11.54
+      ],
+      [
+       "relier",
+       11.56,
+       11.98
+      ],
+      [
+       "ces",
+       12.0,
+       12.26
+      ],
+      [
+       "faits,",
+       12.28,
+       12.7
+      ],
+      [
+       "de",
+       12.72,
+       12.93
+      ],
+      [
+       "les",
+       12.95,
+       13.2
+      ],
+      [
+       "situer,",
+       13.22,
+       13.7
+      ],
+      [
+       "de",
+       13.72,
+       13.92
+      ],
+      [
+       "leur",
+       13.94,
+       14.25
+      ],
+      [
+       "donner",
+       14.27,
+       14.7
+      ],
+      [
+       "un",
+       14.72,
+       14.92
+      ],
+      [
+       "sens.",
+       14.94,
+       15.31
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Or, aucune recherche en ligne ne peut faire ce travail à notre place.",
+     "en": "Yet no online search can do that work for us.",
+     "start": 15.58,
+     "end": 19.32,
+     "words": [
+      [
+       "Or,",
+       15.58,
+       15.78
+      ],
+      [
+       "aucune",
+       15.8,
+       16.14
+      ],
+      [
+       "recherche",
+       16.16,
+       16.64
+      ],
+      [
+       "en",
+       16.66,
+       16.82
+      ],
+      [
+       "ligne",
+       16.84,
+       17.14
+      ],
+      [
+       "ne",
+       17.16,
+       17.32
+      ],
+      [
+       "peut",
+       17.34,
+       17.59
+      ],
+      [
+       "faire",
+       17.61,
+       17.9
+      ],
+      [
+       "ce",
+       17.92,
+       18.08
+      ],
+      [
+       "travail",
+       18.1,
+       18.49
+      ],
+      [
+       "à",
+       18.51,
+       18.63
+      ],
+      [
+       "notre",
+       18.65,
+       18.94
+      ],
+      [
+       "place.",
+       18.96,
+       19.3
+      ]
+     ]
+    }
+   ],
+   "duration": 19.9,
+   "highlight": "La connaissance, c'est la capacité de relier ces faits",
+   "explanation": "Le passage clé : « La connaissance, c'est la capacité de relier ces faits ». La bonne réponse est D : « Connaître, c'est relier et donner sens aux informations. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « La connaissance, c'est la capacité de relier ces faits » (“Knowledge is the ability to connect these facts, to place them in context, to give them meaning.”). The correct answer is D."
   },
   {
    "n": 39,
    "level": "C2",
-   "type": "Document",
    "audio": "assets/audio/co/serie-05/q39.mp3",
    "start": null,
    "end": null,
    "image": null,
-   "prompt": "",
+   "verified": false,
+   "vocab": [],
+   "type": "Document",
+   "prompt": "Comment la photographe conçoit-elle son travail ?",
+   "prompt_en": "How does the photographer see her work?",
    "options": [
-    "",
-    "",
-    "",
-    ""
+    "Elle privilégie les détails du quotidien pour toucher le spectateur.",
+    "Elle recherche les images les plus choquantes.",
+    "Elle refuse de photographier la guerre.",
+    "Elle photographie surtout les combattants."
    ],
-   "answer": null,
-   "explanation": "",
-   "transcript": [],
-   "highlight": "",
-   "vocab": []
+   "answer": 0,
+   "transcript": [
+    {
+     "who": "",
+     "t": "Vos photos de guerre sont saluées pour leur force. Comment travaillez-vous ?",
+     "en": "Your war photographs are praised for their power. How do you work?",
+     "start": 0.4,
+     "end": 3.55,
+     "words": [
+      [
+       "Vos",
+       0.4,
+       0.56
+      ],
+      [
+       "photos",
+       0.58,
+       0.84
+      ],
+      [
+       "de",
+       0.86,
+       0.98
+      ],
+      [
+       "guerre",
+       1.0,
+       1.27
+      ],
+      [
+       "sont",
+       1.29,
+       1.48
+      ],
+      [
+       "saluées",
+       1.5,
+       1.8
+      ],
+      [
+       "pour",
+       1.82,
+       2.01
+      ],
+      [
+       "leur",
+       2.03,
+       2.22
+      ],
+      [
+       "force.",
+       2.24,
+       2.51
+      ],
+      [
+       "Comment",
+       2.53,
+       2.82
+      ],
+      [
+       "travaillez-vous",
+       2.84,
+       3.43
+      ],
+      [
+       "?",
+       3.45,
+       3.53
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Je me méfie des images spectaculaires. Elles choquent, puis on les oublie.",
+     "en": "I'm wary of spectacular images. They shock, then they're forgotten.",
+     "start": 4.1,
+     "end": 7.76,
+     "words": [
+      [
+       "Je",
+       4.1,
+       4.25
+      ],
+      [
+       "me",
+       4.27,
+       4.42
+      ],
+      [
+       "méfie",
+       4.44,
+       4.71
+      ],
+      [
+       "des",
+       4.73,
+       4.92
+      ],
+      [
+       "images",
+       4.94,
+       5.26
+      ],
+      [
+       "spectaculaires.",
+       5.28,
+       5.98
+      ],
+      [
+       "Elles",
+       6.0,
+       6.27
+      ],
+      [
+       "choquent,",
+       6.29,
+       6.73
+      ],
+      [
+       "puis",
+       6.75,
+       6.99
+      ],
+      [
+       "on",
+       7.01,
+       7.15
+      ],
+      [
+       "les",
+       7.17,
+       7.36
+      ],
+      [
+       "oublie.",
+       7.38,
+       7.74
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "Ce que je cherche, c'est le détail ordinaire qui rend la tragédie humaine : une table encore mise dans une maison détruite, un cartable abandonné.",
+     "en": "What I look for is the ordinary detail that makes the tragedy human: a table still set in a destroyed house, an abandoned schoolbag.",
+     "start": 8.01,
+     "end": 15.7,
+     "words": [
+      [
+       "Ce",
+       8.01,
+       8.17
+      ],
+      [
+       "que",
+       8.19,
+       8.39
+      ],
+      [
+       "je",
+       8.41,
+       8.57
+      ],
+      [
+       "cherche,",
+       8.59,
+       9.02
+      ],
+      [
+       "c'est",
+       9.04,
+       9.33
+      ],
+      [
+       "le",
+       9.35,
+       9.51
+      ],
+      [
+       "détail",
+       9.53,
+       9.87
+      ],
+      [
+       "ordinaire",
+       9.89,
+       10.36
+      ],
+      [
+       "qui",
+       10.38,
+       10.58
+      ],
+      [
+       "rend",
+       10.6,
+       10.85
+      ],
+      [
+       "la",
+       10.87,
+       11.03
+      ],
+      [
+       "tragédie",
+       11.05,
+       11.48
+      ],
+      [
+       "humaine",
+       11.5,
+       11.88
+      ],
+      [
+       ":",
+       11.9,
+       12.01
+      ],
+      [
+       "une",
+       12.03,
+       12.24
+      ],
+      [
+       "table",
+       12.26,
+       12.55
+      ],
+      [
+       "encore",
+       12.57,
+       12.91
+      ],
+      [
+       "mise",
+       12.93,
+       13.17
+      ],
+      [
+       "dans",
+       13.19,
+       13.44
+      ],
+      [
+       "une",
+       13.46,
+       13.67
+      ],
+      [
+       "maison",
+       13.69,
+       14.02
+      ],
+      [
+       "détruite,",
+       14.04,
+       14.51
+      ],
+      [
+       "un",
+       14.53,
+       14.69
+      ],
+      [
+       "cartable",
+       14.71,
+       15.14
+      ],
+      [
+       "abandonné.",
+       15.16,
+       15.68
+      ]
+     ]
+    },
+    {
+     "who": "",
+     "t": "C'est ce qui permet au spectateur de se reconnaître, et donc de comprendre.",
+     "en": "That's what allows the viewer to recognise themselves, and therefore to understand.",
+     "start": 15.95,
+     "end": 19.6,
+     "words": [
+      [
+       "C'est",
+       15.95,
+       16.21
+      ],
+      [
+       "ce",
+       16.23,
+       16.38
+      ],
+      [
+       "qui",
+       16.4,
+       16.58
+      ],
+      [
+       "permet",
+       16.6,
+       16.91
+      ],
+      [
+       "au",
+       16.93,
+       17.07
+      ],
+      [
+       "spectateur",
+       17.09,
+       17.57
+      ],
+      [
+       "de",
+       17.59,
+       17.73
+      ],
+      [
+       "se",
+       17.75,
+       17.89
+      ],
+      [
+       "reconnaître,",
+       17.91,
+       18.47
+      ],
+      [
+       "et",
+       18.49,
+       18.63
+      ],
+      [
+       "donc",
+       18.65,
+       18.88
+      ],
+      [
+       "de",
+       18.9,
+       19.04
+      ],
+      [
+       "comprendre.",
+       19.06,
+       19.58
+      ]
+     ]
+    }
+   ],
+   "duration": 20.1,
+   "highlight": "le détail ordinaire qui rend la tragédie humaine",
+   "explanation": "Le passage clé : « le détail ordinaire qui rend la tragédie humaine ». La bonne réponse est A : « Elle privilégie les détails du quotidien pour toucher le spectateur. ».",
+   "explanation_en": "Key passage (highlighted in the transcript): « le détail ordinaire qui rend la tragédie humaine » (“What I look for is the ordinary detail that makes the tragedy human: a table still set in a destroyed house, an abandoned schoolbag.”). The correct answer is A."
   }
  ]
 }
