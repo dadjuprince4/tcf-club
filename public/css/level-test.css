@@ -115,7 +115,7 @@
   .lt-top .theme-btn { width: 32px; height: 32px; }
   .lt-quit { font-size: 13px; }
 }
-@media (max-width: 359px) {
+@media (max-width: 400px) {
   .lt-steps li.is-active { font-size: 0; gap: 0; }
   .lt-steps li.is-active span { font-size: 12px; }
   .lt-steps li + li::before { width: 8px; }
