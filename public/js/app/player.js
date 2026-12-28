@@ -12,6 +12,7 @@ import { boot } from './session.js';
 import { scoreSeries, nclcFor, nclcLabel, POINTS } from './scoring.js';
 import { liveMarkup, attachLive } from './live-transcript.js';
 import { logActivity } from './engage.js';
+import * as Say from './read-aloud.js';
 
 /* Règle à valider avec l'équipe : true = comme la maquette (« 0 retour » : une
    question validée est fermée) ; false = navigation libre + questions à revoir. */
@@ -23,6 +24,66 @@ const params = new URLSearchParams(location.search);
 const serieId = params.get('serie') || 'co-1';
 const S = { mode: params.get('mode') === 'examen' ? 'examen' : 'entrainement', i: 0, answers: {}, flags: new Set(), played: {}, remaining: 0, timer: null, started: 0, review: null };
 const LETTERS = ['A', 'B', 'C', 'D'];
+
+/* ---- Lecture à voix haute (compréhension écrite, entraînement uniquement) ---- */
+const SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" fill="currentColor" stroke="none"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+const STOP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor" stroke="none"/></svg>';
+const canSay = () => Say.SUPPORTED && series.skill === 'ce' && isTraining();
+const sayLabel = (what, on) => (on ? (EN ? 'Stop' : 'Arrêter') : EN ? { doc: 'Listen to the text', q: 'Listen to the question', o: 'Listen to this answer' }[what] : { doc: 'Écouter le texte', q: 'Écouter la question', o: 'Écouter cette réponse' }[what]);
+function sayBtn(id, what, cls = '') {
+  return `<button type="button" class="say-btn ${cls}" data-say="${id}" aria-label="${sayLabel(what, false)}" title="${sayLabel(what, false)}" data-noi18n>${SPEAKER}${what === 'doc' ? `<span>${sayLabel('doc', false)}</span>` : ''}</button>`;
+}
+function sayTools() {
+  if (!canSay()) return '';
+  const slow = Say.getRate() < 1;
+  return `<div class="say-tools" data-noi18n>${sayBtn('doc', 'doc', 'say-btn--doc')}<button type="button" class="say-rate" data-say-rate aria-pressed="${slow}">${EN ? 'Slow' : 'Lent'}</button></div>`;
+}
+function paintSay() {
+  document.querySelectorAll('[data-say]').forEach((b) => {
+    const id = b.dataset.say, on = Say.isSpeaking(id), what = id === 'doc' ? 'doc' : id === 'q' ? 'q' : 'o';
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-label', sayLabel(what, on)); b.title = sayLabel(what, on);
+    b.innerHTML = (on ? STOP_ICON : SPEAKER) + (what === 'doc' ? `<span>${sayLabel('doc', on)}</span>` : '');
+  });
+}
+function docHTML(q) {
+  const reveal = isTraining() && (S.answers[S.i] !== undefined || !!S.review);
+  return reveal ? mark(q.text, q.highlight) : esc(q.text);
+}
+function sayDoc(q) {
+  const el = document.getElementById('q-doc-text');
+  const parts = [], html = [];
+  String(q.text || '').split(/\n+/).forEach((ln) => {
+    html.push(Say.sentences(ln).map((s) => `<span class="say-s" data-s="${parts.push(s) - 1}">${esc(s)}</span>`).join(' '));
+  });
+  if (q.title) parts.unshift(q.title);
+  const off = q.title ? 1 : 0;
+  el.innerHTML = html.join('\n');
+  Say.speak('doc', parts, {
+    onPart: (k) => { el.querySelectorAll('.say-s').forEach((s) => s.classList.toggle('is-reading', Number(s.dataset.s) === k - off)); },
+    onStop: () => { const d = document.getElementById('q-doc-text'); if (d && Q[S.i] === q) d.innerHTML = docHTML(q); paintSay(); }
+  });
+  paintSay();
+}
+function onSayClick(e) {
+  const r = e.target.closest('[data-say-rate]');
+  if (r) {
+    Say.setRate(Say.getRate() < 1 ? 1 : 0.8);
+    r.setAttribute('aria-pressed', String(Say.getRate() < 1));
+    if (Say.isSpeaking('doc')) sayDoc(Q[S.i]);
+    return;
+  }
+  const b = e.target.closest('[data-say]');
+  if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const id = b.dataset.say, q = Q[S.i];
+  if (Say.isSpeaking(id)) { Say.stop(); return; }
+  if (id === 'doc') return sayDoc(q);
+  const text = id === 'q' ? (q.prompt || DEFAULT_PROMPT) : (q.options[Number(id.slice(1))] || '');
+  Say.speak(id, Say.sentences(text).length ? Say.sentences(text) : [text], { onStop: paintSay });
+  paintSay();
+}
+Say.onVoices((ok) => document.documentElement.classList.toggle('no-say', !ok));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const mark = (text, hl) => {
   const t = esc(text);
@@ -157,7 +218,7 @@ function docBlock(q, i, reveal) {
       ${isTraining() ? liveMarkup(q) : ''}
     </div>`;
   }
-  return `<div class="q-doc"><p class="q-doc__title">${esc(q.title || '')}</p><p class="q-doc__text" id="q-doc-text">${esc(q.text)}</p></div>`;
+  return `<div class="q-doc"><div class="q-doc__head"><p class="q-doc__title">${esc(q.title || '')}</p>${sayTools()}</div><p class="q-doc__text" id="q-doc-text">${esc(q.text)}</p></div>`;
 }
 
 function explainBlock(q, i) {
@@ -182,7 +243,8 @@ function optionsHTML(q, i) {
     if (reveal) { if (k === q.answer) { cls = 'is-correct'; m = '✓'; } else if (k === a) { cls = 'is-wrong'; m = '✗'; } else cls = 'is-dim'; }
     else if (a === k) cls = 'is-picked';
     const locked = reveal || (S.mode === 'examen' && EXAM_STRICT && a !== undefined);
-    return `<button type="button" class="option ${cls}" data-opt="${k}"${locked ? ' disabled' : ''} aria-pressed="${a === k}"><span class="option__letter">${LETTERS[k]}</span><span class="option__text">${esc(o)}</span><span class="option__mark" aria-hidden="true">${m}</span></button>`;
+    const btn = `<button type="button" class="option ${cls}" data-opt="${k}"${locked ? ' disabled' : ''} aria-pressed="${a === k}"><span class="option__letter">${LETTERS[k]}</span><span class="option__text">${esc(o)}</span><span class="option__mark" aria-hidden="true">${m}</span></button>`;
+    return canSay() && q.options[k] ? `<div class="opt-row">${btn}${sayBtn('o' + k, 'o', 'say-btn--opt')}</div>` : btn;
   }).join('');
 }
 
@@ -197,18 +259,21 @@ function renderAnswer() {
   if (reveal) ex = hasKey(q) ? explainBlock(q, i) : `<section class="explain is-pending" aria-live="polite"><p class="explain__verdict">Votre réponse : ${a === undefined ? 'aucune' : LETTERS[a]}</p><p>Le corrigé de cette question n’est pas encore disponible. Vous pouvez changer de réponse ou passer à la suivante.</p></section>`;
   document.getElementById('q-explain').innerHTML = ex;
   if (reveal && hasKey(q) && S.live) S.live.reveal();
-  if (series.skill === 'ce') document.getElementById('q-doc-text').innerHTML = reveal ? mark(q.text, q.highlight) : esc(q.text);
+  if (series.skill === 'ce' && !Say.isSpeaking('doc')) document.getElementById('q-doc-text').innerHTML = reveal ? mark(q.text, q.highlight) : esc(q.text);
+  if (canSay()) paintSay();
 }
 
 function renderMain() {
+  Say.stop();
   const i = S.i, q = Q[i];
   const main = document.getElementById('pl-main');
   main.innerHTML = `
     <div class="q-meta"><span class="pill">Question ${i + 1} / ${Q.length}</span><span class="lvl lvl--${q.level}">${q.level}</span><span class="pill pill--blue">${esc(q.type)}</span><span class="note-small">${POINTS[q.level]} pts</span></div>
     ${docBlock(q, i, false)}
-    <p class="q-text" id="q-text">${esc(q.prompt || DEFAULT_PROMPT)}</p>
+    <p class="q-text" id="q-text">${esc(q.prompt || DEFAULT_PROMPT)}${canSay() ? ' ' + sayBtn('q', 'q', 'say-btn--q') : ''}</p>
     <div class="options" id="q-opts" role="group" aria-labelledby="q-text"></div>
     <div id="q-explain"></div>`;
+  if (!main.dataset.sayWired) { main.dataset.sayWired = '1'; main.addEventListener('click', onSayClick, true); }
   document.getElementById('q-opts').addEventListener('click', (e) => { const b = e.target.closest('[data-opt]'); if (b && !b.disabled) choose(Number(b.dataset.opt)); });
   S.live = null;
   if (series.skill === 'co') wireAudio(i);

@@ -1074,7 +1074,9 @@ export const EN = {
 "Une examinatrice échange à l'oral avec un candidat en visioconférence": "An examiner talks with a candidate by video call",
 "Une professeure anime un cours de groupe en visioconférence": "A teacher leads a group class by video call",
 "Des candidats fêtent leur réussite au TCF Canada": "Candidates celebrate passing the TCF Canada",
-"Visite guidée": "Guided tour"
+"Visite guidée": "Guided tour",
+"Écouter le texte": "Listen to the text",
+"Lent": "Slow"
 };
 
 const DAYS = { lundi: 'Monday', mardi: 'Tuesday', mercredi: 'Wednesday', jeudi: 'Thursday', vendredi: 'Friday', samedi: 'Saturday', dimanche: 'Sunday' };
