@@ -614,18 +614,50 @@ html[data-theme="dark"][data-theme="dark"] .say-btn { background: #13263B; borde
 html[data-theme="dark"][data-theme="dark"] .say-btn.is-on { background: var(--blue); color: #fff; }
 html[data-theme="dark"][data-theme="dark"] .say-s.is-reading { background: #1E3A5C; color: #fff; }
 html[data-theme="dark"][data-theme="dark"] .say-rate[aria-pressed="true"] { background: #3A2E10; border-color: #6B5A12; color: #FFE08A; }
-html[data-theme="dark"] .theme-chip { border: 1px solid var(--grey-200); background: var(--white); color: var(--ink); }
-html[data-theme="dark"] .theme-chip small { color: var(--grey-500); }
-html[data-theme="dark"] .theme-chip:hover { border-color: var(--tc); }
-html[data-theme="dark"] .theme-chip.is-on { background: var(--tc); border-color: var(--tc); color: #fff; }
 html[data-theme="dark"] .theme-tag { color: var(--tc); background: color-mix(in srgb, var(--tc) 12%, transparent); border: 1px solid color-mix(in srgb, var(--tc) 28%, transparent); }
-html[data-theme="dark"] .bank-item { border: 1px solid var(--grey-100); background: var(--white); }
-html[data-theme="dark"] .bank-item::before { background: var(--tc); }
-html[data-theme="dark"] .bank-item__t { color: var(--text); }
-html[data-theme="dark"] .bank-done { color: var(--ok, #A9EEC6); }
-html[data-theme="dark"] .bank-item.is-done { background: color-mix(in srgb, var(--ok, #1F9D55) 5%, var(--white)); }
+html[data-theme="dark"] .bank-task { background: var(--grey-50); border: 1px solid var(--grey-100); }
+html[data-theme="dark"] .bank-task button { color: var(--grey-500); }
+html[data-theme="dark"] .bank-task button[aria-selected="true"] { color: var(--ink); }
+html[data-theme="dark"] .bank-task__pill { background: var(--white); }
+html[data-theme="dark"] .tsel__btn { border: 1.5px solid var(--grey-200); background: var(--white); color: var(--ink); }
+html[data-theme="dark"] .tsel__btn:hover, html[data-theme="dark"] .tsel.is-open .tsel__btn { border-color: var(--tc); }
+html[data-theme="dark"] .tsel__btn:focus-visible { border-color: var(--tc); }
+html[data-theme="dark"] .tsel__ico { background: color-mix(in srgb, var(--tc, var(--blue)) 13%, transparent); }
+html[data-theme="dark"] .tsel__lab small { color: var(--grey-500); }
+html[data-theme="dark"] .tsel__list { background: var(--white); border: 1px solid var(--grey-100); }
+html[data-theme="dark"] .tsel__opt { color: var(--ink); }
+html[data-theme="dark"] .tsel__opt:hover, html[data-theme="dark"] .tsel__opt:focus { background: color-mix(in srgb, var(--tc) 9%, transparent); }
+html[data-theme="dark"] .tsel__opt.is-on { background: color-mix(in srgb, var(--tc) 14%, transparent); }
+html[data-theme="dark"] .tsel__opt.is-on .tsel__name::after { color: var(--tc); }
+html[data-theme="dark"] .tsel__opt small { color: var(--grey-500); }
+html[data-theme="dark"] .tsel__prog { background: var(--grey-100); }
+html[data-theme="dark"] .tsel__prog i { background: var(--tc); }
+html[data-theme="dark"] .bank-count { color: var(--grey-500); }
+html[data-theme="dark"] .bank-card__btn { border: 1px solid var(--grey-100); background: var(--white); }
+html[data-theme="dark"] .bank-card__btn::before { background: linear-gradient(90deg, var(--tc), color-mix(in srgb, var(--tc) 40%, #18202A)); }
+html[data-theme="dark"] .bank-card__btn::after { background: color-mix(in srgb, var(--tc) 7%, transparent); }
+html[data-theme="dark"] .bank-card__btn:hover { border-color: color-mix(in srgb, var(--tc) 35%, transparent); }
+html[data-theme="dark"] .bank-card__ico { background: color-mix(in srgb, var(--tc) 13%, transparent); }
+html[data-theme="dark"] .bank-card__theme { color: var(--tc); }
+html[data-theme="dark"] .bank-card__done { background: var(--ok, #1F9D55); color: #fff; }
+html[data-theme="dark"] .bank-card__t { color: var(--ink); }
+html[data-theme="dark"] .bank-card__foot { color: var(--grey-500); }
+html[data-theme="dark"] .bank-card__go { color: var(--tc); }
+html[data-theme="dark"] .subj-dlg { background: var(--white); color: var(--text); }
+html[data-theme="dark"] .subj-dlg__hero { background: linear-gradient(135deg, var(--tc), color-mix(in srgb, var(--tc) 55%, #0C2742)); color: #fff; }
+html[data-theme="dark"] .subj-dlg__x { background: rgba(255, 255, 255, .2); color: #fff; }
+html[data-theme="dark"] .subj-dlg__done { background: color-mix(in srgb, var(--ok, #1F9D55) 13%, transparent); color: var(--ok, #A9EEC6); }
+html[data-theme="dark"] .subj-dlg__t { color: var(--ink); }
+html[data-theme="dark"] .subj-dlg__tips { background: var(--grey-50); border-left: 4px solid var(--tc); }
+html[data-theme="dark"] .subj-dlg__tips b { color: var(--tc); }
+html[data-theme="dark"] .subj-dlg__foot { border-top: 1px solid var(--grey-100); }
+html[data-theme="dark"] .subj-dlg__nav { color: var(--grey-500); }
+html[data-theme="dark"] .subj-dlg__arrow { border: 1px solid var(--grey-200); background: var(--white); color: var(--ink); }
+html[data-theme="dark"] .subj-dlg__arrow:hover:not([disabled]) { background: var(--grey-50); }
 html[data-theme="dark"][data-theme="dark"] .theme-tag { color: color-mix(in srgb, var(--tc) 55%, #fff); background: color-mix(in srgb, var(--tc) 22%, transparent); }
-html[data-theme="dark"][data-theme="dark"] .theme-chip.is-on { color: #fff; }
+html[data-theme="dark"][data-theme="dark"] .bank-card__theme, html[data-theme="dark"][data-theme="dark"] .bank-card__go, html[data-theme="dark"][data-theme="dark"] .subj-dlg__tips b, html[data-theme="dark"][data-theme="dark"] .tsel__opt.is-on .tsel__name::after { color: color-mix(in srgb, var(--tc) 55%, #fff); }
+html[data-theme="dark"][data-theme="dark"] .bank-task__pill { background: #22364D; }
+html[data-theme="dark"][data-theme="dark"] .subj-dlg { background: #131E2B; }
 /* ---- admin.css ---- */
 html[data-theme="dark"] .adm-body .app-side { background: #0A1B2E; }
 html[data-theme="dark"] .adm-body .app-side .brand__name, html[data-theme="dark"] .adm-body .side__group p { color: #fff; }

@@ -142,31 +142,147 @@ function home(msg = '') {
   wireList();
 }
 
-/* ---------- Banque de sujets classés par thème (tâches 2 et 3) ---------- */
-function renderBank() {
-  const box = document.getElementById('or-bank'); if (!box) return;
+/* ---------- Banque de sujets classés par thème (tâches 2 et 3) ----------
+   Filtre : menu déroulant animé (thèmes + progression). Sujets : cartes, ouvertes dans une lightbox. */
+const TIPS = {
+  2: { title: { fr: 'Pistes de questions', en: 'Question ideas' },
+    items: { fr: ['Quand… ? À quelle heure… ?', 'Combien coûte… ? Est-ce que le prix comprend… ?', 'Comment se passe… ? Comment faut-il… ?', 'Est-ce qu’il faut… ? Est-ce possible de… ?', 'Pour finir : remerciez et reformulez ce que vous avez compris.'],
+      en: ['When…? At what time…?', 'How much is…? Does the price include…?', 'How does… work? How should I…?', 'Do I need to…? Is it possible to…?', 'To finish: thank them and sum up what you understood.'] } },
+  3: { title: { fr: 'Plan conseillé', en: 'Suggested outline' },
+    items: { fr: ['Reformulez la question et donnez clairement votre avis.', 'Premier argument + un exemple concret.', 'Deuxième argument + un exemple (votre vie, votre pays, le Canada).', 'Nuancez : « Certes…, mais… ».', 'Concluez en rappelant votre position.'],
+      en: ['Restate the question and give your opinion clearly.', 'First argument + a concrete example.', 'Second argument + an example (your life, your country, Canada).', 'Add nuance: “Admittedly…, but…”.', 'Conclude by restating your position.'] } }
+};
+const L = (o) => (EN() ? o.en : o.fr);
+let bankList = [];
+
+function bankData() {
   const n = bank.task, list = TASKS[n].subjects.map((x, i) => ({ ...x, i }));
   const done = new Set(mine.filter((m) => m.kind === 'eo' && m.task === n).map((m) => m.subject));
   const themes = [...new Set(list.map((x) => x.c))];
   if (bank.theme !== 'all' && !themes.includes(bank.theme)) bank.theme = 'all';
-  const shown = bank.theme === 'all' ? list : list.filter((x) => x.c === bank.theme);
-  const count = (c) => { const l = list.filter((x) => x.c === c); return `${l.filter((x) => done.has(x.t)).length}/${l.length}`; };
-  box.innerHTML = `<div class="card__head"><div><h2 id="or-b">Sujets par thème</h2><p class="note-small">Préparez un thème : ses idées et son vocabulaire servent pour plusieurs sujets.</p></div>
-      <div class="seg" role="tablist" aria-label="Tâche">${[2, 3].map((k) => `<button type="button" role="tab" aria-selected="${k === n}" class="${k === n ? 'is-on' : ''}" data-bank-task="${k}">Tâche ${k}</button>`).join('')}</div></div>
-    <div class="theme-chips" role="group" aria-label="Filtrer par thème" data-noi18n>
-      <button type="button" class="theme-chip ${bank.theme === 'all' ? 'is-on' : ''}" data-bank-theme="all" aria-pressed="${bank.theme === 'all'}">${EN() ? 'All' : 'Tous'} <small>${done.size ? list.filter((x) => done.has(x.t)).length + '/' : ''}${list.length}</small></button>
-      ${themes.map((c) => `<button type="button" class="theme-chip ${bank.theme === c ? 'is-on' : ''}" style="--tc:${THEMES[c].c}" data-bank-theme="${c}" aria-pressed="${bank.theme === c}"><span aria-hidden="true">${THEMES[c].e}</span>${esc(themeName(n, c))} <small>${count(c)}</small></button>`).join('')}
-    </div>
-    <ul class="bank-list">${shown.map((x) => `<li class="bank-item ${done.has(x.t) ? 'is-done' : ''}" style="--tc:${THEMES[x.c].c}">
-      <div class="bank-item__top">${badge(n, x.c)}${done.has(x.t) ? '<span class="bank-done">✓ Déjà enregistré</span>' : ''}</div>
-      <p class="bank-item__t" data-noi18n>${esc(x.t)}</p>
-      <button type="button" class="btn btn--sm btn--outline" data-bank-go="${x.i}"${recorderSupported() ? '' : ' disabled'}>S’entraîner ${icon('arrow')}</button></li>`).join('')}</ul>`;
-  const chips = box.querySelector('.theme-chips'), on = box.querySelector('.theme-chip.is-on');
-  if (chips && on) chips.scrollLeft = Math.max(0, on.offsetLeft - chips.clientWidth / 2 + on.offsetWidth / 2);
-  const save = () => { try { sessionStorage.setItem(BANK_KEY, JSON.stringify(bank)); } catch (e) { /* rien */ } };
-  box.querySelectorAll('[data-bank-task]').forEach((b) => b.addEventListener('click', () => { bank = { task: +b.dataset.bankTask, theme: 'all' }; save(); renderBank(); }));
-  box.querySelectorAll('[data-bank-theme]').forEach((b) => b.addEventListener('click', () => { bank.theme = b.dataset.bankTheme; save(); renderBank(); }));
-  box.querySelectorAll('[data-bank-go]').forEach((b) => b.addEventListener('click', () => startTask(n, +b.dataset.bankGo)));
+  return { n, list, done, themes, shown: bank.theme === 'all' ? list : list.filter((x) => x.c === bank.theme) };
+}
+const saveBank = () => { try { sessionStorage.setItem(BANK_KEY, JSON.stringify(bank)); } catch (e) { /* rien */ } };
+
+function renderBank() {
+  const box = document.getElementById('or-bank'); if (!box) return;
+  const { n, list, done, themes } = bankData();
+  const prog = (c) => { const l = c === 'all' ? list : list.filter((x) => x.c === c); return [l.filter((x) => done.has(x.t)).length, l.length]; };
+  const cur = bank.theme === 'all' ? { e: '✨', name: EN() ? 'All themes' : 'Tous les thèmes', c: 'var(--blue)' } : { e: THEMES[bank.theme].e, name: themeName(n, bank.theme), c: THEMES[bank.theme].c };
+  const opt = (c) => { const [d, t] = prog(c); const th = c === 'all' ? null : THEMES[c];
+    return `<li role="option" tabindex="-1" class="tsel__opt ${bank.theme === c ? 'is-on' : ''}" data-theme="${c}" aria-selected="${bank.theme === c}" style="--tc:${th ? th.c : 'var(--blue)'}">
+      <span class="tsel__ico" aria-hidden="true">${th ? th.e : '✨'}</span><span class="tsel__name">${esc(c === 'all' ? (EN() ? 'All themes' : 'Tous les thèmes') : themeName(n, c))}</span>
+      <span class="tsel__prog"><i style="width:${t ? Math.round(d / t * 100) : 0}%"></i></span><small>${d}/${t}</small></li>`; };
+  box.innerHTML = `<div class="bank-head">
+      <div><span class="eyebrow-sm">${EN() ? 'Topic bank' : 'Banque de sujets'}</span><h2 id="or-b">${EN() ? 'Topics by theme' : 'Sujets par thème'}</h2>
+        <p class="note-small">${EN() ? 'Prepare a theme: its ideas and vocabulary work for several topics.' : 'Préparez un thème : ses idées et son vocabulaire servent pour plusieurs sujets.'}</p></div>
+      <div class="bank-tools">
+        <div class="bank-task" role="tablist" aria-label="${EN() ? 'Task' : 'Tâche'}">${[2, 3].map((k) => `<button type="button" role="tab" aria-selected="${k === n}" data-bank-task="${k}">${EN() ? 'Task' : 'Tâche'} ${k}</button>`).join('')}<span class="bank-task__pill" style="--x:${n === 2 ? 0 : 1}"></span></div>
+        <div class="tsel" id="tsel">
+          <button type="button" class="tsel__btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="tsel-list" style="--tc:${cur.c}">
+            <span class="tsel__ico" aria-hidden="true">${cur.e}</span><span class="tsel__lab"><small>${EN() ? 'Theme' : 'Thème'}</small>${esc(cur.name)}</span>
+            <svg class="tsel__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <ul class="tsel__list" id="tsel-list" role="listbox" aria-label="${EN() ? 'Theme' : 'Thème'}" hidden>${['all', ...themes].map(opt).join('')}</ul>
+        </div>
+      </div></div>
+    <p class="bank-count" id="bank-count" aria-live="polite"></p>
+    <ul class="bank-grid" id="bank-grid"></ul>`;
+  paintCards(true);
+  box.querySelectorAll('[data-bank-task]').forEach((b) => b.addEventListener('click', () => { if (+b.dataset.bankTask === bank.task) return; bank = { task: +b.dataset.bankTask, theme: 'all' }; saveBank(); renderBank(); }));
+  wireSelect(box);
+}
+
+function paintCards(animate = true) {
+  const grid = document.getElementById('bank-grid'); if (!grid) return;
+  const { n, shown, done } = bankData();
+  bankList = shown;
+  const t = TASKS[n];
+  const dur = `${fmt(t.rec).replace(':00', ' min').replace(':30', ' min 30')}`;
+  const draw = () => {
+    grid.innerHTML = shown.map((x, k) => `<li class="bank-card ${done.has(x.t) ? 'is-done' : ''}" style="--tc:${THEMES[x.c].c};--d:${Math.min(k, 10)}">
+      <button type="button" class="bank-card__btn" data-open="${k}" aria-haspopup="dialog">
+        <span class="bank-card__top"><span class="bank-card__ico" aria-hidden="true">${THEMES[x.c].e}</span><span class="bank-card__theme">${esc(themeName(n, x.c))}</span>${done.has(x.t) ? `<span class="bank-card__done" aria-label="${EN() ? 'Recorded' : 'Enregistré'}">✓</span>` : ''}</span>
+        <span class="bank-card__t" data-noi18n>${esc(x.t)}</span>
+        <span class="bank-card__foot"><span>${icon('clock')}${dur}</span><span class="bank-card__go">${EN() ? 'Open' : 'Ouvrir'} ${icon('arrow')}</span></span>
+      </button></li>`).join('');
+    grid.classList.remove('is-out'); grid.classList.toggle('is-anim', animate);
+    const c = document.getElementById('bank-count');
+    if (c) c.textContent = EN() ? `${shown.length} topic${shown.length > 1 ? 's' : ''}` : `${shown.length} sujet${shown.length > 1 ? 's' : ''}`;
+    grid.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => openSubject(+b.dataset.open, b)));
+  };
+  if (animate && grid.children.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) { grid.classList.add('is-out'); setTimeout(draw, 180); } else draw();
+}
+
+function wireSelect(box) {
+  const wrap = box.querySelector('#tsel'), btn = wrap.querySelector('.tsel__btn'), list = wrap.querySelector('.tsel__list');
+  const opts = () => [...list.querySelectorAll('[role="option"]')];
+  const open = () => { list.hidden = false; requestAnimationFrame(() => wrap.classList.add('is-open')); btn.setAttribute('aria-expanded', 'true'); (list.querySelector('.is-on') || opts()[0]).focus(); document.addEventListener('pointerdown', outside, true); };
+  const close = (focus = true) => { wrap.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); setTimeout(() => { if (!wrap.classList.contains('is-open')) list.hidden = true; }, 200); document.removeEventListener('pointerdown', outside, true); if (focus) btn.focus(); };
+  const outside = (e) => { if (!wrap.contains(e.target)) close(false); };
+  const pick = (c) => {
+    close();
+    if (c === bank.theme) return;
+    bank.theme = c; saveBank();
+    const { n } = bankData(); const th = c === 'all' ? null : THEMES[c];
+    btn.style.setProperty('--tc', th ? th.c : 'var(--blue)');
+    btn.querySelector('.tsel__ico').textContent = th ? th.e : '✨';
+    btn.querySelector('.tsel__lab').innerHTML = `<small>${EN() ? 'Theme' : 'Thème'}</small>${esc(c === 'all' ? (EN() ? 'All themes' : 'Tous les thèmes') : themeName(n, c))}`;
+    btn.classList.remove('is-pop'); void btn.offsetWidth; btn.classList.add('is-pop');
+    opts().forEach((o) => { const on = o.dataset.theme === c; o.classList.toggle('is-on', on); o.setAttribute('aria-selected', on); });
+    paintCards(true);
+  };
+  btn.addEventListener('click', () => (btn.getAttribute('aria-expanded') === 'true' ? close() : open()));
+  btn.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); } });
+  list.addEventListener('click', (e) => { const o = e.target.closest('[role="option"]'); if (o) pick(o.dataset.theme); });
+  list.addEventListener('keydown', (e) => {
+    const all = opts(), i = all.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); all[Math.min(all.length - 1, i + 1)].focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); all[Math.max(0, i - 1)].focus(); }
+    else if (e.key === 'Home') { e.preventDefault(); all[0].focus(); }
+    else if (e.key === 'End') { e.preventDefault(); all[all.length - 1].focus(); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (i >= 0) pick(all[i].dataset.theme); }
+    else if (e.key === 'Escape' || e.key === 'Tab') { close(e.key === 'Escape'); }
+  });
+}
+
+/* Lightbox d'un sujet : détail, conseils, navigation entre les sujets du filtre */
+function openSubject(k, from) {
+  const { n, done } = bankData(); const t = TASKS[n];
+  let dlg = document.getElementById('subj-dlg');
+  if (!dlg) {
+    dlg = document.createElement('dialog'); dlg.id = 'subj-dlg'; dlg.className = 'subj-dlg'; dlg.setAttribute('aria-labelledby', 'subj-t');
+    document.body.append(dlg);
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) closeDlg(); });
+    dlg.addEventListener('cancel', (e) => { e.preventDefault(); closeDlg(); });
+    dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' && !e.target.closest('button.btn')) dlg.querySelector('[data-nav="1"]')?.click(); if (e.key === 'ArrowLeft') dlg.querySelector('[data-nav="-1"]')?.click(); });
+  }
+  const closeDlg = () => { dlg.classList.add('is-closing'); setTimeout(() => { dlg.classList.remove('is-closing'); dlg.close(); from?.focus?.(); }, 180); };
+  const show = (j, dir = 0) => {
+    const x = bankList[j]; if (!x) return;
+    const th = THEMES[x.c], tips = TIPS[n];
+    dlg.style.setProperty('--tc', th.c);
+    dlg.innerHTML = `<div class="subj-dlg__in ${dir ? (dir > 0 ? 'from-r' : 'from-l') : ''}">
+      <div class="subj-dlg__hero"><span class="subj-dlg__ico" aria-hidden="true">${th.e}</span>
+        <div><span class="subj-dlg__theme">${esc(themeName(n, x.c))}</span><span class="subj-dlg__task">${esc(EN() ? { 2: 'Task 2 · Interaction', 3: 'Task 3 · Point of view' }[n] : t.name)} · ${t.prep ? `${t.prep / 60} min ${EN() ? 'prep' : 'de préparation'} + ` : ''}${fmt(t.rec)}</span></div>
+        <button type="button" class="subj-dlg__x" data-close aria-label="${EN() ? 'Close' : 'Fermer'}">✕</button></div>
+      <div class="subj-dlg__body">
+        ${done.has(x.t) ? `<p class="subj-dlg__done">✓ ${EN() ? 'You have already recorded this topic' : 'Vous avez déjà enregistré ce sujet'}</p>` : ''}
+        <p class="subj-dlg__t" id="subj-t" data-noi18n>${esc(x.t)}</p>
+        <div class="subj-dlg__tips"><b>${esc(L(tips.title))}</b><ol>${L(tips.items).map((it) => `<li>${esc(it)}</li>`).join('')}</ol></div>
+      </div>
+      <div class="subj-dlg__foot">
+        <div class="subj-dlg__nav"><button type="button" class="subj-dlg__arrow" data-nav="-1" aria-label="${EN() ? 'Previous topic' : 'Sujet précédent'}"${j ? '' : ' disabled'}>‹</button>
+          <span>${j + 1} / ${bankList.length}</span>
+          <button type="button" class="subj-dlg__arrow" data-nav="1" aria-label="${EN() ? 'Next topic' : 'Sujet suivant'}"${j < bankList.length - 1 ? '' : ' disabled'}>›</button></div>
+        <button type="button" class="btn btn--red" data-start${recorderSupported() ? '' : ' disabled'}>${icon('mic')} ${EN() ? 'Start recording' : 'Commencer l’enregistrement'}</button>
+      </div></div>`;
+    dlg.querySelector('[data-close]').addEventListener('click', closeDlg);
+    dlg.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => show(j + +b.dataset.nav, +b.dataset.nav)));
+    dlg.querySelector('[data-start]').addEventListener('click', () => { dlg.close(); startTask(n, x.i); window.scrollTo({ top: 0 }); });
+    dlg.querySelector(dir ? `[data-nav="${dir}"]:not([disabled])` : '[data-start]')?.focus() || dlg.querySelector('[data-start]').focus();
+  };
+  show(k);
+  if (!dlg.open) dlg.showModal();
 }
 
 function itemHTML(m) {
