@@ -18,9 +18,8 @@ html[data-theme="dark"] .skip-link { background: #0A1B2E; color: #fff; }
 html[data-theme="dark"] .section--alt { background: var(--grey-50); }
 html[data-theme="dark"] .eyebrow { color: var(--red); }
 html[data-theme="dark"] .section-head p { color: var(--grey-500); }
-html[data-theme="dark"] .btn { --bg: var(--red); border: 1.5px solid var(--bd); background: var(--bg); color: var(--fg); }
+html[data-theme="dark"] .btn { border: 1.5px solid var(--bd); background: var(--bg); color: var(--fg); }
 html[data-theme="dark"] .btn:hover { background: var(--hover); border-color: var(--hover); }
-html[data-theme="dark"] .btn--blue { --bg: var(--blue); }
 html[data-theme="dark"] .btn--outline:hover { color: #fff; }
 html[data-theme="dark"] .btn--ghost-light:hover { border-color: #253241; }
 html[data-theme="dark"] .btn__dot { background: #18202A; }
@@ -418,7 +417,6 @@ html[data-theme="dark"] .pf-field input[readonly] { background: var(--grey-50); 
 html[data-theme="dark"] .pf-field input:focus, html[data-theme="dark"] .pf-field textarea:focus { border-color: var(--blue); }
 html[data-theme="dark"] .pf-save { background: rgba(24, 32, 42, .92); border: 1px solid var(--grey-100); }
 html[data-theme="dark"] .pf-danger summary { color: var(--red); }
-html[data-theme="dark"] .pf-del { --bg: var(--red); }
 html[data-theme="dark"] .toast { color: #fff; background: #22364D; }
 html[data-theme="dark"] .toast.is-ok { background: #1F7A4D; }
 html[data-theme="dark"] .toast.is-ko { background: var(--red); }
@@ -616,6 +614,18 @@ html[data-theme="dark"][data-theme="dark"] .say-btn { background: #13263B; borde
 html[data-theme="dark"][data-theme="dark"] .say-btn.is-on { background: var(--blue); color: #fff; }
 html[data-theme="dark"][data-theme="dark"] .say-s.is-reading { background: #1E3A5C; color: #fff; }
 html[data-theme="dark"][data-theme="dark"] .say-rate[aria-pressed="true"] { background: #3A2E10; border-color: #6B5A12; color: #FFE08A; }
+html[data-theme="dark"] .theme-chip { border: 1px solid var(--grey-200); background: var(--white); color: var(--ink); }
+html[data-theme="dark"] .theme-chip small { color: var(--grey-500); }
+html[data-theme="dark"] .theme-chip:hover { border-color: var(--tc); }
+html[data-theme="dark"] .theme-chip.is-on { background: var(--tc); border-color: var(--tc); color: #fff; }
+html[data-theme="dark"] .theme-tag { color: var(--tc); background: color-mix(in srgb, var(--tc) 12%, transparent); border: 1px solid color-mix(in srgb, var(--tc) 28%, transparent); }
+html[data-theme="dark"] .bank-item { border: 1px solid var(--grey-100); background: var(--white); }
+html[data-theme="dark"] .bank-item::before { background: var(--tc); }
+html[data-theme="dark"] .bank-item__t { color: var(--text); }
+html[data-theme="dark"] .bank-done { color: var(--ok, #A9EEC6); }
+html[data-theme="dark"] .bank-item.is-done { background: color-mix(in srgb, var(--ok, #1F9D55) 5%, var(--white)); }
+html[data-theme="dark"][data-theme="dark"] .theme-tag { color: color-mix(in srgb, var(--tc) 55%, #fff); background: color-mix(in srgb, var(--tc) 22%, transparent); }
+html[data-theme="dark"][data-theme="dark"] .theme-chip.is-on { color: #fff; }
 /* ---- admin.css ---- */
 html[data-theme="dark"] .adm-body .app-side { background: #0A1B2E; }
 html[data-theme="dark"] .adm-body .app-side .brand__name, html[data-theme="dark"] .adm-body .side__group p { color: #fff; }

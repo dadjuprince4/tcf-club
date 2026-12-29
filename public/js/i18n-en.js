@@ -1076,7 +1076,12 @@ export const EN = {
 "Des candidats fêtent leur réussite au TCF Canada": "Candidates celebrate passing the TCF Canada",
 "Visite guidée": "Guided tour",
 "Écouter le texte": "Listen to the text",
-"Lent": "Slow"
+"Lent": "Slow",
+"Sujets par thème": "Topics by theme",
+"Préparez un thème : ses idées et son vocabulaire servent pour plusieurs sujets.": "Prepare a theme: its ideas and vocabulary work for several topics.",
+"✓ Déjà enregistré": "✓ Already recorded",
+"Tâche 2": "Task 2",
+"Tâche 3": "Task 3"
 };
 
 const DAYS = { lundi: 'Monday', mardi: 'Tuesday', mercredi: 'Wednesday', jeudi: 'Thursday', vendredi: 'Friday', samedi: 'Saturday', dimanche: 'Sunday' };
