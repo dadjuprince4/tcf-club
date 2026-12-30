@@ -2,13 +2,12 @@
    Espace équipe (administration) — inspiré de l'écran « Gestion » de la maquette
    Accès : adresse e-mail inscrite dans l'équipe (table team_members), droits
    vérifiés côté serveur par des fonctions Supabase (aucune donnée sans droit).
-   En mode prototype (serveur injoignable), des données d'EXEMPLE s'affichent.
+   Toujours les VRAIES données (aucune donnée d'exemple) : sans serveur, un message s'affiche.
    ========================================================================== */
 import { getUser, supabase, signOut } from '../app/auth.js';
 import { LIVE } from '../app/backend-config.js';
 import { injectIcons, icon } from '../app/icons.js';
 import { planById } from '../plans.js';
-import { demoStudents, demoTeam, demoSubmissions } from './demo.js';
 import { staffList, staffCorrect, audioUrl, recorderSupported, startRecorder } from '../app/corrections.js';
 import { mountBell, pushCTA } from '../app/notify.js';
 import { loadExams, examTodo, examNext, seancesView, mountSeances } from './seances.js';
@@ -26,24 +25,10 @@ let ME = null, STUDENTS = [], TEAM = [], SUBS = [], EXAMS = null, view = 'overvi
 
 /* ---------------- Accès aux données ---------------- */
 async function rpc(name, args) {
-  if (!LIVE) return demoRpc(name, args);
   const sb = await supabase();
   const { data, error } = await sb.rpc(name, args);
   if (error) throw new Error(error.message.includes('acces refuse') ? 'Vous n’avez pas ce droit.' : error.message);
   return data;
-}
-const demo = { students: demoStudents(), team: demoTeam(), notes: {} };
-async function demoRpc(name, a = {}) {
-  if (name.startsWith('staff_exam_')) return (await import('../exam/demo.js')).call(name, a);
-  if (name === 'staff_me') return { email: 'vous@tcfclub.ca', role: 'owner', perms: ROLE_PERMS.admin };
-  if (name === 'staff_students') return demo.students;
-  if (name === 'team_list') return demo.team;
-  if (name === 'staff_notes') return demo.notes[a.student] || [];
-  if (name === 'staff_add_note') { (demo.notes[a.student] = demo.notes[a.student] || []).unshift({ body: a.note, author_email: 'vous@tcfclub.ca', created_at: new Date().toISOString() }); return null; }
-  if (name === 'staff_set_plan_status') { const s = demo.students.find((x) => x.id === a.student); if (s?.profile.plan) s.profile.plan.status = a.new_status; return null; }
-  if (name === 'team_upsert') { demo.team = demo.team.filter((t) => t.email !== a.member_email.toLowerCase()); demo.team.push({ email: a.member_email.toLowerCase(), role: a.member_role, perms: a.member_perms, invited_at: new Date().toISOString(), accepted_at: null, invited_by: 'vous@tcfclub.ca' }); return null; }
-  if (name === 'team_remove') { demo.team = demo.team.filter((t) => t.email !== a.member_email); return null; }
-  return null;
 }
 
 /* ---------------- Calculs par élève ---------------- */
@@ -76,13 +61,13 @@ function shell() {
   const soon = [['Cours de groupe', 'chat'], ['Communauté', 'chat']];
   document.getElementById('adm-side').innerHTML = `
     <div class="side__brand"><a class="brand" href="index.html"><img class="brand__logo" src="assets/brand/tcf-club-horizontal-compact-blanc.svg" alt="TCF Club" width="152" height="34"><img class="brand__sym" src="assets/brand/tcf-club-symbole.svg" alt="" aria-hidden="true" width="40" height="34"></a></div>
-    <div class="side__me"><div class="side__me-top"><span class="avatar">${initial(ME.email)}</span><div><strong>${esc(ROLES[ME.role])}</strong><small>${esc(ME.email)}</small></div></div>${LIVE ? '' : '<span class="demo-badge">Données d’exemple</span>'}</div>
+    <div class="side__me"><div class="side__me-top"><span class="avatar">${initial(ME.email)}</span><div><strong>${esc(ROLES[ME.role])}</strong><small>${esc(ME.email)}</small></div></div></div>
     <nav class="side__nav" aria-label="Espace équipe"><div class="side__group"><p>Espace équipe</p>
       ${items.map(([id, l, ic, n]) => `<a class="side__link" href="#${id}"${view === id ? ' aria-current="page"' : ''}>${icon(ic)}<span>${l}</span>${n ? `<b class="side__count">${n}</b>` : ''}</a>`).join('')}</div>
       <div class="side__group"><p>Bientôt</p>${soon.map(([l, ic]) => `<span class="side__link is-off">${icon(ic)}<span>${l}</span></span>`).join('')}</div>
       <div class="side__group"><p>Compte</p><a class="side__link" href="tableau-de-bord.html">${icon('route')}<span>Espace élève</span></a><button type="button" class="side__link side__logout" data-logout>${icon('arrow')}<span>Se déconnecter</span></button></div></nav>`;
   document.getElementById('adm-tabs').innerHTML = items.map(([id, l, ic, n]) => `<a class="tab" href="#${id}"${view === id ? ' aria-current="page"' : ''}>${icon(ic)}<span>${l.replace('Équipe et accès', 'Équipe').replace('Vue d’ensemble', 'Accueil')}</span></a>`).join('');
-  document.getElementById('adm-top').innerHTML = `<a class="brand" href="index.html"><img class="brand__logo" src="assets/brand/tcf-club-horizontal-compact.svg" alt="TCF Club · équipe" width="152" height="34"><img class="brand__sym" src="assets/brand/tcf-club-symbole.svg" alt="" aria-hidden="true" width="40" height="34"></a><div class="app-top__right">${LIVE ? '' : '<span class="demo-badge">Exemple</span>'}<button type="button" class="icon-btn" data-logout>Quitter</button></div>`;
+  document.getElementById('adm-top').innerHTML = `<a class="brand" href="index.html"><img class="brand__logo" src="assets/brand/tcf-club-horizontal-compact.svg" alt="TCF Club · équipe" width="152" height="34"><img class="brand__sym" src="assets/brand/tcf-club-symbole.svg" alt="" aria-hidden="true" width="40" height="34"></a><div class="app-top__right"><button type="button" class="icon-btn" data-logout>Quitter</button></div>`;
 }
 
 /* ---------------- Vues ---------------- */
@@ -196,7 +181,7 @@ const TASK_NAMES = { eo: { 1: 'Oral · Tâche 1 · Entretien', 2: 'Oral · Tâch
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 async function loadSubs() {
   const list = await staffList().catch(() => []);
-  return LIVE ? list : [...list, ...demoSubmissions()];
+  return list;
 }
 const studentName = (x) => x.first_name || (STUDENTS.find((s) => s.id === x.user_id)?.name) || (x.email ? x.email.split('@')[0] : 'Élève');
 function corrections() {
@@ -254,7 +239,6 @@ function wireCorrections(main) {
     if (!blob && !text.trim()) { err.textContent = 'Ajoutez un retour vocal ou un commentaire écrit.'; err.hidden = false; return; }
     send.disabled = true; send.textContent = 'Envoi…';
     try {
-      if (String(sub.id).startsWith('demo-')) Object.assign(sub, { status: 'corrigee', feedback_text: text.trim() || null, feedback_audio_path: blob ? URL.createObjectURL(blob) : null, nclc, reviewer: ME.email, corrected_at: new Date().toISOString() });
       else { await staffCorrect(sub, { text, blob, nclc }); SUBS = await loadSubs(); }
       corrOpen = null; toast('Correction envoyée à l’élève.'); render();
     } catch (ex) { send.disabled = false; send.textContent = 'Envoyer la correction'; err.textContent = ex.message || 'Envoi impossible.'; err.hidden = false; }
@@ -337,11 +321,18 @@ window.addEventListener('hashchange', render);
 
 /* ---------------- Démarrage ---------------- */
 (async () => {
-  if (LIVE) {
-    const user = await getUser();
-    if (!user) { location.replace('connexion.html?next=admin.html'); return; }
+  if (!LIVE) { app.innerHTML = `<main class="screen"><div class="empty"><h1>Serveur non configuré</h1><p>L’espace équipe fonctionne uniquement avec la vraie base de données.</p></div></main>`; return; }
+  let user = null;
+  try { user = await getUser(); } catch (e) { user = null; }
+  if (!user) { location.replace('connexion.html?next=admin.html'); return; }
+  try { ME = await rpc('staff_me'); }
+  catch (e) {
+    if (/fetch|network|Failed/i.test(e.message)) {
+      app.innerHTML = `<main class="screen"><div class="empty"><h1>Connexion au serveur impossible</h1><p>Vérifiez votre connexion internet, puis réessayez.</p><button type="button" class="btn btn--blue" onclick="location.reload()">Réessayer</button></div></main>`;
+      return;
+    }
+    ME = null;
   }
-  try { ME = await rpc('staff_me'); } catch (e) { ME = null; }
   if (!ME) {
     app.innerHTML = `<main class="screen"><div class="empty"><h1>Accès réservé à l’équipe</h1><p>Votre adresse n’a pas encore reçu d’accès. Demandez à l’administrateur de TCF Club de l’ajouter, puis reconnectez-vous avec cette même adresse.</p><a class="btn" href="tableau-de-bord.html">Aller à mon espace élève</a></div></main>`;
     return;

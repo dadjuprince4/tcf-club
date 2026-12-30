@@ -3,7 +3,7 @@
    La connexion n'est demandée qu'au moment de confirmer ; le choix est gardé
    dans l'adresse (?e=…&s=…&go=1). Report d'une séance : ?r=<identifiant>.
    ========================================================================== */
-import { T, esc, TZ, tzCity, catalog, book, reschedule, mine, maybeLogged, errorText, errorCode, dayLong, weekday, dayNum, monthName, hour24, time, dayKeyOf, face, titleOf, googleURL, downloadICS } from './data.js';
+import { T, esc, TZ, tzCity, catalog, book, reschedule, mine, waitStatus, waitJoin, maybeLogged, errorText, errorCode, dayLong, weekday, dayNum, monthName, hour24, time, dayKeyOf, face, titleOf, googleURL, downloadICS } from './data.js';
 
 const root = document.getElementById('rs');
 const Q = new URLSearchParams(location.search);
@@ -163,7 +163,35 @@ function done(b) {
 }
 
 function emptyState() {
-  root.innerHTML = `<div class="rs-head"><h1>${T('Réservez votre examen blanc oral', 'Book your mock speaking test')}</h1></div><section class="rs-empty"><div class="rs-stack is-big">${C.examiners.map((e) => face(e)).join('')}</div><h2>${T('Les premiers horaires arrivent bientôt', 'The first times are coming soon')}</h2><p>${T('Nos examinateurs préparent leur agenda. En attendant, enregistrez une tâche d’expression orale : elle est corrigée par un examinateur.', 'Our examiners are setting up their calendars. In the meantime, record a speaking task: it is reviewed by an examiner.')}</p><a class="btn btn--lg" href="expression-orale.html">${T('S’entraîner à l’oral', 'Practise speaking')}</a></section>`;
+  const n = C.examiners.length;
+  root.innerHTML = `<div class="rs-head"><h1>${T('Réservez votre examen blanc oral', 'Book your mock speaking test')}</h1></div>
+  <section class="rs-empty rs-soon">
+    <div class="rs-soon__cal" aria-hidden="true"><span></span><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="rs-stack is-big">${C.examiners.map((e, k) => `<span style="--k:${k}">${face(e)}</span>`).join('')}</div>
+    <h2>${T('Les premiers horaires arrivent bientôt', 'The first times are coming soon')}</h2>
+    <p>${n ? T(`${n} examinateur${n > 1 ? 's' : ''} prépare${n > 1 ? 'nt' : ''} leur agenda.`, `${n} examiner${n > 1 ? 's are' : ' is'} setting up their calendar.`) + ' ' : ''}${T('Laissez-nous vous prévenir dès qu’une séance est réservable.', 'Let us tell you as soon as a session can be booked.')}</p>
+    <div class="rs-soon__act" id="wl"><button type="button" class="btn btn--lg" id="wl-go" disabled>${T('Me prévenir', 'Notify me')}</button></div>
+    <ul class="rs-facts rs-soon__facts"><li>${ic.clock}<span>${T('40 minutes en visio', '40 minutes by video')}</span></li><li>${ic.check}<span>${T('Deux simulations de l’épreuve orale', 'Two simulations of the speaking test')}</span></li><li>${ic.check}<span>${T('Retour détaillé et NCLC estimé', 'Detailed feedback and estimated CLB')}</span></li></ul>
+    <a class="rs-soon__alt" href="expression-orale.html">${T('En attendant, s’entraîner à l’oral', 'Meanwhile, practise speaking')} →</a>
+  </section>`;
+  const box = document.getElementById('wl');
+  const paint = (on) => {
+    box.innerHTML = on
+      ? `<p class="rs-soon__ok" role="status"><span aria-hidden="true">✓</span>${T('C’est noté : vous recevrez une notification dès l’ouverture.', 'Done: you will get a notification as soon as it opens.')}</p><button type="button" class="cx-btn" id="wl-off">${T('Ne plus me prévenir', 'Stop notifying me')}</button>`
+      : `<button type="button" class="btn btn--lg" id="wl-go">${T('Me prévenir', 'Notify me')}</button>`;
+    box.querySelector('#wl-go')?.addEventListener('click', join);
+    box.querySelector('#wl-off')?.addEventListener('click', async () => { try { await waitJoin(false); paint(false); } catch (e) { /* rien */ } });
+  };
+  const join = async () => {
+    const b = box.querySelector('#wl-go'); b.disabled = true;
+    try {
+      const { getUser } = await import('../app/auth.js');
+      if (!(await getUser())) { location.href = 'connexion.html?next=' + encodeURIComponent('reserver.html?wl=1'); return; }
+      await waitJoin(true); paint(true);
+      import('../app/notify.js').then((m) => { const d = document.createElement('div'); d.className = 'rs-done__push'; box.after(d); m.pushCTA(d, { text: T('Activez les notifications sur ce téléphone pour être prévenu tout de suite.', 'Turn on notifications on this phone to hear right away.') }); }).catch(() => {});
+    } catch (e) { b.disabled = false; }
+  };
+  (async () => { const on = maybeLogged() ? await waitStatus() : false; if (!on && Q.get('wl') === '1' && maybeLogged()) { history.replaceState(null, '', 'reserver.html'); await join.call(null).catch(() => {}); return; } paint(on); })();
 }
 
 /* ---------------- Démarrage ---------------- */

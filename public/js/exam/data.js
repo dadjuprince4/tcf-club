@@ -75,6 +75,15 @@ export const book = (examiner, start, note) => rpc('exam_book', { p_examiner: ex
 export const reschedule = (id, examiner, start) => rpc('exam_reschedule', { p_id: id, p_examiner: examiner, p_start: start });
 export const cancel = (id) => rpc('exam_cancel', { p_id: id });
 export const mine = () => rpc('exam_my_bookings');
+/* Liste d'attente : prévenir l'élève dès que des horaires sont publiés */
+async function wlTable() { const { supabase, getUser } = await import('../app/auth.js'); const u = await getUser(); if (!u) return null; return { db: (await supabase()).from('exam_waitlist'), u }; }
+export async function waitStatus() { if (!LIVE) return false; try { const x = await wlTable(); if (!x) return false; const { data } = await x.db.select('user_id').eq('user_id', x.u.id).maybeSingle(); return !!data; } catch (e) { return false; } }
+export async function waitJoin(on = true) {
+  if (!LIVE) return on;
+  const x = await wlTable(); if (!x) throw new Error('connexion requise');
+  const { error } = on ? await x.db.upsert({ user_id: x.u.id }) : await x.db.delete().eq('user_id', x.u.id);
+  if (error) throw error; return on;
+}
 
 /* Un élève est-il connecté ? (lecture locale rapide, sans réseau) */
 export function maybeLogged() {

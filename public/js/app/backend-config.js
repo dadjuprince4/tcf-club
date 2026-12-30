@@ -29,6 +29,9 @@ async function reachable() {
 }
 let cached = null;
 try { cached = sessionStorage.getItem('tcfclub.live'); } catch (e) { /* rien */ }
-export const LIVE = !PREVIEW ? CONFIGURED : (cached === null ? await reachable() : cached === '1');
-try { if (PREVIEW) sessionStorage.setItem('tcfclub.live', LIVE ? '1' : '0'); else sessionStorage.removeItem('tcfclub.live'); } catch (e) { /* rien */ }
+/* L'espace équipe (et sa page de connexion) travaille TOUJOURS sur les vraies données, même dans l'aperçu */
+const PATH = (typeof location !== 'undefined' && location.pathname + location.search) || '';
+export const STAFF_PAGE = /\/admin(\.html)?(\?|$)|next=admin/.test(PATH);
+export const LIVE = (!PREVIEW || STAFF_PAGE) ? CONFIGURED : (cached === null ? await reachable() : cached === '1');
+try { if (PREVIEW && !STAFF_PAGE) sessionStorage.setItem('tcfclub.live', LIVE ? '1' : '0'); else sessionStorage.removeItem('tcfclub.live'); } catch (e) { /* rien */ }
 if (CONFIGURED && !LIVE) console.info('TCF Club : serveur injoignable ici, mode prototype.');
