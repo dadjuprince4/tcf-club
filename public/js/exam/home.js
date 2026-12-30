@@ -1,4 +1,4 @@
-/* Accueil : prochaine disponibilité de chaque examinateur (les noms sont déjà dans le HTML, la page reste lisible sans réseau) */
+/* Accueil : prochaine disponibilité de chaque professeur (les noms sont déjà dans le HTML, la page reste lisible sans réseau) */
 export function initExaminers() {
   const box = document.getElementById('ex-cards'); if (!box) return;
   const go = async () => {

@@ -29,12 +29,12 @@ const manifest = await loadManifest();
 const manifestCE = await loadManifest('ce');
 let SUBS = []; try { SUBS = await listMine(); } catch (e) { SUBS = []; }
 let SESSIONS = []; try { SESSIONS = await mySessions(); } catch (e) { SESSIONS = []; }
-/* Le NCLC donné par un examinateur en séance compte comme une évaluation de l'oral */
+/* Le NCLC donné par un professeur en séance compte comme une évaluation de l'oral */
 SESSIONS.filter((x) => x.status === 'terminee' && x.nclc).forEach((x) => SUBS.push({ kind: 'eo', status: 'corrigee', nclc: x.nclc, corrected_at: x.ends_at }));
 function sessionHTML() {
   const b = SESSIONS.filter((x) => x.status === 'confirmee' && new Date(x.ends_at) > new Date()).at(-1);
   if (b) return `<a class="card ms-dash fade-in" style="--d:1" href="mes-seances.html">${face(b.examiner)}<span><small>${T('Séance avec', 'Session with')} ${esc(b.examiner.name)} · ${esc(untilText(b.starts_at))}</small><b>${esc(dayLong(b.starts_at))}, ${esc(hourOf(b.starts_at))}</b></span>${icon('chevron')}</a>`;
-  return `<a class="card ms-dash fade-in" style="--d:1" href="reserver.html"><span class="ms-empty__ic">${icon('video')}</span><span><b>${T('Passez l’oral avec un examinateur', 'Take the speaking test with an examiner')}</b><small>${T('40 minutes en visio, avec un retour détaillé', '40 minutes by video, with detailed feedback')}</small></span>${icon('chevron')}</a>`;
+  return `<a class="card ms-dash fade-in" style="--d:1" href="reserver.html"><span class="ms-empty__ic">${icon('video')}</span><span><b>${T('Passez l’oral avec un professeur', 'Take the speaking test with a teacher')}</b><small>${T('50 minutes en visio, avec un retour détaillé', '50 minutes by video, with detailed feedback')}</small></span>${icon('chevron')}</a>`;
 }
 const giftSub = SUBS.find((x) => x.kind === 'ee' && x.task === 1);
 const lastNclc = (k) => (SUBS.filter((x) => x.kind === k && x.status === 'corrigee' && x.nclc).sort((a, b) => String(b.corrected_at).localeCompare(String(a.corrected_at)))[0] || {}).nclc ?? null;
@@ -147,7 +147,7 @@ function giftHTML() {
     const at = new Date(g.created_at || P.gift.at).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long' });
     return `<section class="card gift-card fade-in" style="--d:1" id="correction" aria-labelledby="g-t"><div class="card__head"><h2 id="g-t">Votre correction offerte</h2><span class="pill ${done ? 'pill--ok' : 'pill--amber'}">${done ? 'Corrigée' : 'Envoyée'}</span></div>
       <p>Texte envoyé le ${esc(at)} (${P.gift?.words || words(g.body || '')} mots). ${done ? '' : 'Stéphane vous répond ici sous 48 h.'}</p>
-      ${done ? `<div class="or-fb"><div class="or-fb__head"><span class="or-fb__av">S</span><div><b>Retour de l’examinateur</b><small>${g.nclc ? `NCLC estimé : ${g.nclc}` : ''}</small></div></div>
+      ${done ? `<div class="or-fb"><div class="or-fb__head"><span class="or-fb__av">S</span><div><b>Retour du professeur</b><small>${g.nclc ? `NCLC estimé : ${g.nclc}` : ''}</small></div></div>
         ${g.feedback_audio_path ? `<button type="button" class="btn btn--sm" data-fbplay="${esc(g.feedback_audio_path)}">${icon('play')} Écouter le retour vocal</button>` : ''}
         ${g.feedback_text || P.gift?.feedback ? `<p class="or-fb__txt">${esc(g.feedback_text || P.gift.feedback)}</p>` : ''}</div>` : ''}</section>`;
   }
@@ -239,7 +239,7 @@ function readyHTML() {
   else if (R.verdict === 'tight') { h = 'Votre date est serrée.'; d = `Il vous faudrait environ ${pl(R.weeksNeeded, 'semaine', 'semaines')} à ${R.perWeek} h par semaine, il vous en reste ${R.weeksLeft}. ${R.hoursIfTight ? `Passez à ${R.hoursIfTight} h par semaine, ou envisagez une date plus tard.` : 'Envisagez une date plus tard.'}`; }
   else { h = R.weeksNeeded ? `Il vous manque environ ${pl(R.weeksNeeded, 'semaine', 'semaines')}.` : 'Vous y êtes presque.'; d = `À ${R.perWeek} h par semaine, pour atteindre le NCLC ${R.goal} en compréhension.${R.weeksLeft !== null ? ` Il vous reste ${pl(R.weeksLeft, 'semaine', 'semaines')} : c’est jouable.` : ''}`; }
   const ST = { ready: ['Prêt ✓', 'ok'], almost: ['Presque', 'amber'], work: ['À travailler', 'red'], unknown: ['Pas encore mesuré', 'grey'], pending: ['Pas encore évaluée', 'grey'] };
-  const note = (s) => s.status === 'pending' ? (s.id === 'eo' ? 'Enregistrez une tâche pour la faire évaluer' : 'Faites corriger un texte pour l’évaluer') : s.source === 'human' ? `Évalué par l’examinateur · ${s.label}` : s.source === 'exam' ? `${pl(s.exams, 'examen blanc', 'examens blancs')} · ${s.label}` : s.source === 'test' ? `Test de niveau · ${s.label}` : 'Aucun résultat';
+  const note = (s) => s.status === 'pending' ? (s.id === 'eo' ? 'Enregistrez une tâche pour la faire évaluer' : 'Faites corriger un texte pour l’évaluer') : s.source === 'human' ? `Évalué par le professeur · ${s.label}` : s.source === 'exam' ? `${pl(s.exams, 'examen blanc', 'examens blancs')} · ${s.label}` : s.source === 'test' ? `Test de niveau · ${s.label}` : 'Aucun résultat';
   let cta;
   if (R.verdict === 'unknown') cta = `<a class="btn btn--sm" href="test-niveau.html">Faire le test de niveau (3 min)</a>`;
   else if (R.verdict === 'estimate') cta = `<a class="btn btn--sm" href="tests.html">Passer un examen blanc</a>`;

@@ -229,7 +229,7 @@ function explainBlock(q, i) {
     <p class="explain__verdict">${ok ? '✓ Bonne réponse.' : a === undefined ? `Sans réponse. La bonne réponse est ${LETTERS[q.answer]}.` : `✗ Pas tout à fait. La bonne réponse est ${LETTERS[q.answer]}.`}</p>
     ${q.explanation ? `<div><h3>Pourquoi ?</h3><p data-noi18n>${esc(EN && q.explanation_en ? q.explanation_en : q.explanation)}</p></div>` : ''}
     ${tr}
-    ${q.verified === true || series.verified === true ? '<p class="badge-ok">✓ Corrigé validé par un examinateur</p>' : '<p class="badge-wait">Corrigé en cours de validation par l’équipe pédagogique.</p>'}
+    ${q.verified === true || series.verified === true ? '<p class="badge-ok">✓ Corrigé validé par un professeur</p>' : '<p class="badge-wait">Corrigé en cours de validation par l’équipe pédagogique.</p>'}
     ${q.vocab?.length ? `<div><h3>Mots importants</h3><ul class="vocab">${q.vocab.map(([w, m, e]) => `<li data-noi18n><b>${esc(w)}</b> : ${esc(EN && e ? e : m)}</li>`).join('')}</ul></div>` : ''}
   </section>`;
 }

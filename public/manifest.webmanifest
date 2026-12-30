@@ -1,7 +1,7 @@
 {
  "name": "TCF Club",
  "short_name": "TCF Club",
- "description": "Préparation au TCF Canada avec un examinateur formé",
+ "description": "Préparation au TCF Canada avec un professeur formé",
  "start_url": "/tableau-de-bord.html",
  "scope": "/",
  "display": "standalone",

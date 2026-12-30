@@ -19,7 +19,7 @@ export const BADGES = {
   streak_30: ['🏆', 'Un mois sans lâcher', 'Travailler 30 jours de suite'],
   goal_1: ['✅', 'Objectif atteint', 'Atteindre son objectif du jour'],
   mastered_10: ['🧠', '10 erreurs vaincues', 'Acquérir 10 questions du carnet'],
-  first_oral: ['🎙️', 'Première prise de parole', 'Envoyer un oral à l’examinateur'],
+  first_oral: ['🎙️', 'Première prise de parole', 'Envoyer un oral au professeur'],
   daily_7: ['☀️', 'Fidèle au défi', 'Réussir 7 défis du jour']
 };
 

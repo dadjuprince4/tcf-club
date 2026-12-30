@@ -1,6 +1,6 @@
 /* ==========================================================================
    Expression orale : l'élève s'enregistre sur les 3 tâches du TCF Canada,
-   comme le jour J, puis l'envoie. L'examinateur répond par un message vocal.
+   comme le jour J, puis l'envoie. Le professeur répond par un message vocal.
    Durées (TCF Canada) : tâche 1 = 2 min ; tâche 2 = 2 min de préparation + 3 min 30 ;
    tâche 3 = 4 min 30. Sujets rédigés par TCF Club (à valider par l'équipe).
    ========================================================================== */
@@ -122,8 +122,8 @@ function home(msg = '') {
   <section class="or-hero fade-in">
     <div><span class="eyebrow-sm">Correction humaine</span>
       <h1>Expression orale</h1>
-      <p>Enregistrez-vous sur une tâche, dans les conditions du jour J. Notre examinateur vous répond par un <b>message vocal</b> : ce qui va, ce qui coince, et quoi travailler.</p></div>
-    <ul class="or-promise"><li>${icon('mic')}<span>Votre voix, chronométrée comme à l’examen</span></li><li>${icon('chat')}<span>Un retour vocal d’un examinateur formé</span></li><li>${icon('target')}<span>Un NCLC estimé pour votre jauge</span></li></ul>
+      <p>Enregistrez-vous sur une tâche, dans les conditions du jour J. Notre professeur vous répond par un <b>message vocal</b> : ce qui va, ce qui coince, et quoi travailler.</p></div>
+    <ul class="or-promise"><li>${icon('mic')}<span>Votre voix, chronométrée comme à l’examen</span></li><li>${icon('chat')}<span>Un retour vocal d’un professeur formé</span></li><li>${icon('target')}<span>Un NCLC estimé pour votre jauge</span></li></ul>
   </section>
   ${msg ? `<p class="toast-inline" role="status">${msg}</p><div class="push-slot" id="push-cta"></div>` : ''}
   ${recorderSupported() ? '' : '<p class="lt-error">Votre navigateur ne permet pas l’enregistrement. Essayez avec Chrome, Edge ou Safari à jour.</p>'}
@@ -292,7 +292,7 @@ function itemHTML(m) {
     <p class="or-item__sub" data-noi18n>${esc(m.subject)}</p>
     <p class="note-small">Envoyé le ${esc(dt(m.created_at))}${m.duration ? ` · ${fmt(m.duration)}` : ''}</p>
     <div class="or-audio"><span>Mon enregistrement</span><button type="button" class="btn btn--sm btn--outline" data-play="${esc(m.audio_path || '')}">Écouter</button></div>
-    ${done ? `<div class="or-fb"><div class="or-fb__head"><span class="or-fb__av">S</span><div><b>Retour de l’examinateur</b><small>${esc(dt(m.corrected_at))}${m.nclc ? ` · NCLC estimé : ${m.nclc}` : ''}</small></div></div>
+    ${done ? `<div class="or-fb"><div class="or-fb__head"><span class="or-fb__av">S</span><div><b>Retour du professeur</b><small>${esc(dt(m.corrected_at))}${m.nclc ? ` · NCLC estimé : ${m.nclc}` : ''}</small></div></div>
       ${m.feedback_audio_path ? `<button type="button" class="btn btn--sm" data-play="${esc(m.feedback_audio_path)}">${icon('play')} Écouter le retour vocal</button>` : ''}
       ${m.feedback_text ? `<p class="or-fb__txt">${esc(m.feedback_text)}</p>` : ''}</div>` : '<p class="note-small">Correction sous 48 h. Vous la retrouverez ici.</p>'}
   </li>`;
@@ -339,7 +339,7 @@ function session_() {
       ${S.phase === 'prep' ? '<button type="button" class="btn btn--sm btn--outline" id="skip">Je suis prêt, commencer</button>' : ''}
     </div>
     ${S.phase === 'done' ? `<div class="card or-review"><audio controls src="${S.url}" class="or-player"></audio>
-      <div class="or-actions"><button type="button" class="btn btn--outline" id="redo">Recommencer</button><button type="button" class="btn btn--blue" id="send">Envoyer à l’examinateur ${icon('arrow')}</button></div>
+      <div class="or-actions"><button type="button" class="btn btn--outline" id="redo">Recommencer</button><button type="button" class="btn btn--blue" id="send">Envoyer au professeur ${icon('arrow')}</button></div>
       <p class="lt-error" id="err" hidden role="alert"></p></div>` : ''}
   </section>`;
   document.getElementById('back').addEventListener('click', stopAll);
@@ -388,7 +388,7 @@ async function send() {
     await submit({ kind: 'eo', task: S.n, subject: S.subject, blob: S.blob, duration: S.duration });
     logActivity({ xp: 40, badge: 'first_oral', kind: 'oral' });
     URL.revokeObjectURL(S.url); S = null;
-    await loadMine(); home('Envoyé ! L’examinateur vous répondra ici, par message vocal.');
+    await loadMine(); home('Envoyé ! Le professeur vous répondra ici, par message vocal.');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch (e) {
     btn.disabled = false; btn.textContent = 'Réessayer l’envoi';

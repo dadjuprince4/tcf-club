@@ -52,7 +52,7 @@ function applySiteConfig() {
   if (SITE.coachPhoto) {
     const img = $('#coach-photo');
     img.src = SITE.coachPhoto;
-    img.alt = 'Stéphane, examinateur formé TCF et TEF';
+    img.alt = 'Stéphane, professeur formé au TCF et au TEF';
     $('#coach-badge').hidden = true;
   }
 

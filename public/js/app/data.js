@@ -6,7 +6,7 @@ export const NAV = [
     { id: 'dashboard', label: 'Tableau de bord', icon: 'home', href: 'tableau-de-bord.html' },
     { id: 'tests', label: 'Tests de compréhension', icon: 'headphones', href: 'tests.html' },
     { id: 'oral', label: 'Expression orale', icon: 'mic', href: 'expression-orale.html' },
-    { id: 'seances', label: 'Séances avec un examinateur', icon: 'video', href: 'mes-seances.html' },
+    { id: 'seances', label: 'Séances avec un professeur', icon: 'video', href: 'mes-seances.html' },
     { id: 'revision', label: 'Carnet d’erreurs', icon: 'list', href: 'revision.html' },
     { id: 'jourj', label: 'Répétition du jour J', icon: 'flag', href: 'jour-j.html' },
     { id: 'test', label: 'Test de niveau', icon: 'target', href: 'test-niveau.html' }

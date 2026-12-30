@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Séances en visio avec un examinateur : accès aux données + outils communs
+   Séances en visio avec un professeur : accès aux données + outils communs
    - Site en ligne : fonctions Supabase « exam_* » (règles vérifiées côté serveur)
    - Aperçu hors ligne : horaires d'EXEMPLE calculés dans ce navigateur (demo.js)
    ========================================================================== */
@@ -39,7 +39,7 @@ export function untilText(iso) {
 /* ---------------- Affichage ---------------- */
 const TONE = { adrien: 0, emmanuel: 2, durel: 1, ulrich: 0, elohim: 2 };
 export const face = (e, cls = '') => `<span class="ex-face ${cls}" data-tone="${TONE[e.slug] ?? (e.slug || '').length % 3}" aria-hidden="true" data-noi18n>${e.photo ? `<img src="${esc(e.photo)}" alt="">` : esc((e.name || '?').slice(0, 1).toUpperCase())}</span>`;
-const TITLE_EN = { 'Examinateur d’expression orale': 'Speaking examiner', 'Examinatrice d’expression orale': 'Speaking examiner' };
+const TITLE_EN = { 'Professeur d’expression orale': 'Speaking teacher', 'Professeure d’expression orale': 'Speaking teacher' };
 export const titleOf = (e) => (isEN() ? TITLE_EN[e.title] || e.title : e.title);
 
 /* ---------------- Erreurs ---------------- */

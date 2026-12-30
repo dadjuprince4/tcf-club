@@ -46,7 +46,7 @@ function render() {
       <li><span>1</span><div><b>Compréhension orale</b><small>Série ${nCO} · 35 min · une seule écoute</small></div></li>
       <li><span>2</span><div><b>Pause de 2 minutes</b><small>Eau, respiration, on repart</small></div></li>
       <li><span>3</span><div><b>Compréhension écrite</b><small>Série ${nCE} · 60 min</small></div></li>
-      <li><span>4</span><div><b>Expression orale</b><small><a class="jj-link" href="expression-orale.html">Enregistrez vos 3 tâches</a>, corrigées par l’examinateur</small></div></li>
+      <li><span>4</span><div><b>Expression orale</b><small><a class="jj-link" href="expression-orale.html">Enregistrez vos 3 tâches</a>, corrigées par le professeur</small></div></li>
     </ol>
     <a class="btn btn--lg" href="test.html?serie=co-${nCO}&amp;mode=examen&amp;then=ce-${nCE}">Lancer la répétition (1 h 35) ${icon('arrow')}</a>
     <p class="note-small">Choisissez un moment calme, casque sur les oreilles, téléphone en mode avion. Vos erreurs iront dans votre carnet.</p>

@@ -157,7 +157,7 @@ function account() {
       <li>Votre niveau estimé en écoute et en lecture</li>
       <li>Le nombre de semaines qu’il vous faut avant l’examen</li>
       <li>La 1<sup>re</sup> semaine de votre plan, offerte</li>
-      <li>Une correction d’écrit par notre examinateur, offerte</li>
+      <li>Une correction d’écrit par notre professeur, offerte</li>
     </ul>
     <a class="btn btn--lg btn--block" href="connexion.html?next=test-niveau.html" id="go-account">Créer mon compte gratuit</a>
     <p class="note-small lt-center">Avec Google ou votre e-mail · 1 minute · sans carte bancaire. Vos réponses sont gardées.</p>
@@ -203,7 +203,7 @@ function result() {
     <div class="lt-plan"><h2>Votre 1<sup>re</sup> semaine, offerte</h2><ol>${plan.map((p) => `<li>${p}</li>`).join('')}</ol></div>
     <div class="lt-gift">
       <span class="lt-gift__tag">Offert</span>
-      <h2>Une correction de votre écrit par Stéphane, examinateur formé TCF et TEF</h2>
+      <h2>Une correction de votre écrit par Stéphane, professeur formé au TCF et au TEF</h2>
       <p>Rédigez la tâche 1 d’expression écrite (60 à 120 mots). Vous recevez sous 48 h une correction détaillée et une note sur 20, faite par un humain, pas par une machine.</p>
       <a class="btn btn--lg btn--block" href="tableau-de-bord.html#correction" data-cta="correction">Recevoir ma correction offerte</a>
       <a class="btn btn--block btn--ghost-light" href="tableau-de-bord.html" data-cta="espace">Ouvrir mon espace élève</a>

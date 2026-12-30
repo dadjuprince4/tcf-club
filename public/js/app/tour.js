@@ -37,14 +37,14 @@ const TOURS = {
     fr: ['S’entraîner', 'Les séries de compréhension orale et écrite, en mode entraînement (avec explications) ou examen (chronométré).'],
     en: ['Practice', 'Listening and reading series, in practice mode (with explanations) or exam mode (timed).'] },
   { at: ['.side__link[href="expression-orale.html"]', '.tab[href="expression-orale.html"]'], e: '🎙️',
-    fr: ['Expression orale', 'Enregistrez-vous comme le jour J. Un examinateur vous répond par message vocal.'],
-    en: ['Speaking', 'Record yourself like on exam day. An examiner replies with a voice message.'] },
+    fr: ['Expression orale', 'Enregistrez-vous comme le jour J. Un professeur vous répond par message vocal.'],
+    en: ['Speaking', 'Record yourself like on exam day. A teacher replies with a voice message.'] },
   { at: ['.side__link[href="revision.html"]', '#more-btn'], e: '🧠',
     fr: ['Carnet d’erreurs', 'Vos erreurs reviennent au bon moment pour ne plus jamais les refaire.'],
     en: ['Mistakes notebook', 'Your mistakes come back at the right time so you never make them again.'] },
   { at: ['#app-side .bell', '#app-top .bell', '.bell'], e: '🔔',
-    fr: ['Vos notifications', 'Les corrections de votre examinateur arrivent ici. Activez les alertes dans votre profil pour les recevoir sur votre téléphone.'],
-    en: ['Your notifications', 'Your examiner’s corrections arrive here. Turn on alerts in your profile to get them on your phone.'] },
+    fr: ['Vos notifications', 'Les corrections de votre professeur arrivent ici. Activez les alertes dans votre profil pour les recevoir sur votre téléphone.'],
+    en: ['Your notifications', 'Your teacher’s corrections arrive here. Turn on alerts in your profile to get them on your phone.'] },
   { at: ['.lang-switch'], e: '🌍',
     fr: ['Langue et thème', 'Passez de l’anglais au français, et du mode clair au mode sombre pour réviser le soir.'],
     en: ['Language and theme', 'Switch between English and French, and between light and dark mode for evening study.'] },
@@ -121,8 +121,8 @@ const TOURS = {
   ],
   oral: [
     { at: null, e: '🎙️',
-      fr: ['L’expression orale', 'Ici, vous vous enregistrez et un examinateur vous répond par message vocal.'],
-      en: ['Speaking', 'Here you record yourself and an examiner replies with a voice message.'] },
+      fr: ['L’expression orale', 'Ici, vous vous enregistrez et un professeur vous répond par message vocal.'],
+      en: ['Speaking', 'Here you record yourself and a teacher replies with a voice message.'] },
     { at: ['.or-tasks .or-task'], e: '1️⃣',
       fr: ['Les 3 tâches', 'Ce sont les 3 tâches de l’examen. Commencez par la tâche 1 : deux minutes, sans préparation.'],
       en: ['The 3 tasks', 'These are the 3 exam tasks. Start with task 1: two minutes, no preparation.'] },
@@ -130,8 +130,8 @@ const TOURS = {
       fr: ['Lancez-vous', 'Ce bouton ouvre la tâche avec un sujet. Vous pouvez changer de sujet avant de commencer.'],
       en: ['Get started', 'This button opens the task with a topic. You can change the topic before you start.'] },
     { at: ['#or-m'], e: '📬',
-      fr: ['Vos enregistrements', 'Vos envois et les réponses vocales de l’examinateur arrivent ici. Vous êtes prévenu dès qu’une correction est prête.'],
-      en: ['Your recordings', 'Your submissions and the examiner’s voice replies arrive here. You’re notified as soon as a correction is ready.'] }
+      fr: ['Vos enregistrements', 'Vos envois et les réponses vocales du professeur arrivent ici. Vous êtes prévenu dès qu’une correction est prête.'],
+      en: ['Your recordings', 'Your submissions and the teacher’s voice replies arrive here. You’re notified as soon as a correction is ready.'] }
   ],
   'oral-rec': [
     { at: ['.or-subject'], e: '📝',
@@ -141,8 +141,8 @@ const TOURS = {
       fr: ['Le micro', 'Appuyez pour commencer à parler, et encore une fois pour arrêter. Autorisez le micro si votre navigateur le demande.'],
       en: ['The microphone', 'Press to start speaking, and again to stop. Allow the microphone if your browser asks.'] },
     { at: ['#clock'], e: '⏱️', last: true,
-      fr: ['Le temps', 'Le chrono vous montre le temps qui reste. Ensuite, vous réécoutez et vous envoyez à l’examinateur.'],
-      en: ['Time', 'The timer shows the time left. Afterwards, you listen back and send it to the examiner.'] }
+      fr: ['Le temps', 'Le chrono vous montre le temps qui reste. Ensuite, vous réécoutez et vous envoyez au professeur.'],
+      en: ['Time', 'The timer shows the time left. Afterwards, you listen back and send it to the teacher.'] }
   ],
   revision: [
     { at: ['.rv-lead'], e: '🧠',
@@ -174,8 +174,8 @@ const TOURS = {
       fr: ['Votre profil', 'Vos informations servent à construire votre plan : objectif, date d’examen, jours de travail.'],
       en: ['Your profile', 'Your details build your plan: goal, exam date, study days.'] },
     { at: ['#push-cta', '#n-rem'], e: '🔔',
-      fr: ['Les alertes', 'Activez les alertes pour être prévenu sur votre téléphone quand l’examinateur vous répond.'],
-      en: ['Alerts', 'Turn on alerts to be told on your phone when the examiner replies.'] },
+      fr: ['Les alertes', 'Activez les alertes pour être prévenu sur votre téléphone quand le professeur vous répond.'],
+      en: ['Alerts', 'Turn on alerts to be told on your phone when the teacher replies.'] },
     { at: ['#n-goal'], e: '🎯',
       fr: ['Votre objectif du jour', 'Choisissez combien de questions faire chaque jour. Mieux vaut peu mais tous les jours.'],
       en: ['Your daily goal', 'Choose how many questions to do each day. Little but often works best.'] },

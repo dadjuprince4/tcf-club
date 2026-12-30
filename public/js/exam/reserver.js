@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Page de réservation (publique) : examinateur → jour → heure → confirmation
+   Page de réservation (publique) : professeur → jour → heure → confirmation
    La connexion n'est demandée qu'au moment de confirmer ; le choix est gardé
    dans l'adresse (?e=…&s=…&go=1). Report d'une séance : ?r=<identifiant>.
    ========================================================================== */
@@ -15,7 +15,7 @@ let C = null, moving = null, upcoming = null;
 const sel = { who: '', day: '', start: '', ex: '' };
 const by = (id) => C.examiners.find((e) => e.id === id);
 const list = () => (sel.who ? [by(sel.who)] : C.examiners);
-/* { jour → { heure ISO → [examinateurs libres] } } */
+/* { jour → { heure ISO → [professeurs libres] } } */
 function agenda() {
   const out = new Map();
   list().forEach((e) => e.slots.forEach((s) => {
@@ -35,7 +35,7 @@ const total = () => C.examiners.reduce((n, e) => n + e.slots.length, 0);
 
 /* ---------------- Morceaux ---------------- */
 function whoHTML() {
-  return `<div class="rs-who" role="radiogroup" aria-label="${T('Choisir un examinateur', 'Choose an examiner')}">
+  return `<div class="rs-who" role="radiogroup" aria-label="${T('Choisir un professeur', 'Choose a teacher')}">
     <button type="button" class="rs-chip" role="radio" data-who="" aria-checked="${!sel.who}"><span class="rs-stack">${C.examiners.slice(0, 3).map((e) => face(e, 'is-xs')).join('')}</span><span><b>${T('Peu importe', 'Anyone')}</b><small>${T('le plus de choix', 'most choice')}</small></span></button>
     ${C.examiners.map((e) => `<button type="button" class="rs-chip" role="radio" data-who="${esc(e.id)}" aria-checked="${sel.who === e.id}"${e.slots.length ? '' : ' data-empty'}>${face(e, 'is-sm')}<span><b data-noi18n>${esc(e.name)}</b><small>${e.slots.length ? T(`${e.slots.length} créneau${e.slots.length > 1 ? 'x' : ''}`, `${e.slots.length} slot${e.slots.length > 1 ? 's' : ''}`) : T('complet', 'fully booked')}</small></span></button>`).join('')}
   </div>${sel.who && by(sel.who).bio ? `<p class="rs-bio" data-noi18n>${esc(by(sel.who).bio)}</p>` : ''}`;
@@ -47,7 +47,7 @@ function daysHTML(A) {
 }
 function timesHTML(A) {
   const d = A.get(sel.day);
-  if (!d) return `<p class="rs-none">${T('Aucun horaire libre avec cet examinateur pour le moment. Essayez « Peu importe ».', 'No free times with this examiner for now. Try “Anyone”.')}</p>`;
+  if (!d) return `<p class="rs-none">${T('Aucun horaire libre avec ce professeur pour le moment. Essayez « Peu importe ».', 'No free times with this teacher for now. Try “Anyone”.')}</p>`;
   const all = [...d].sort((a, b) => a[0].localeCompare(b[0]));
   const G = [[T('Matin', 'Morning'), (h) => h < 12], [T('Après-midi', 'Afternoon'), (h) => h >= 12 && h < 18], [T('Soir', 'Evening'), (h) => h >= 18]];
   return `<h3 class="rs-date">${esc(dayLong(all[0][0]))}</h3>${G.map(([l, ok]) => { const L = all.filter(([t]) => ok(hour24(t))); return L.length ? `<div class="rs-group"><p>${l}</p><div class="rs-times">${L.map(([t, who]) => `<button type="button" class="rs-time" data-start="${t}" aria-pressed="${sel.start === t}"><b>${esc(time(t))}</b>${sel.who ? '' : `<span class="rs-stack">${who.slice(0, 3).map((e) => face(e, 'is-xs')).join('')}</span><span class="sr-only">${who.map((e) => esc(e.name)).join(', ')}</span>`}</button>`).join('')}</div></div>` : ''; }).join('')}`;
@@ -62,8 +62,8 @@ function sideHTML(A) {
       ${free.length > 1 ? `<fieldset class="rs-pick"><legend>${T('Libres à cette heure', 'Free at this time')}</legend>${free.map((x) => `<button type="button" data-ex="${esc(x.id)}" aria-pressed="${x.id === e.id}">${face(x, 'is-xs')}<span data-noi18n>${esc(x.name)}</span></button>`).join('')}</fieldset>` : ''}
       <ul class="rs-facts"><li>${ic.cal}<span><b>${esc(dayLong(sel.start))}</b></span></li><li>${ic.clock}<span><b>${esc(time(sel.start))} – ${esc(time(endAt))}</b><small>${T('heure de', 'time in')} ${esc(tzCity())}</small></span></li><li>${ic.video}<span>${T('En visio, lien dans « Mes séances »', 'By video, link in “My sessions”')}</span></li></ul>`
       : `<p class="rs-hint">${T('Choisissez un jour, puis une heure.', 'Choose a day, then a time.')}</p>
-      <ul class="rs-facts"><li>${ic.clock}<span>${T('40 minutes en visio', '40 minutes by video')}</span></li><li>${ic.check}<span>${T('Deux simulations de l’épreuve orale', 'Two simulations of the speaking test')}</span></li><li>${ic.check}<span>${T('Retour détaillé et NCLC estimé', 'Detailed feedback and estimated CLB')}</span></li></ul>`}
-    ${moving || upcoming || !e ? '' : `<label class="rs-note" for="note">${T('Un message pour votre examinateur', 'A message for your examiner')} <small>(${T('facultatif', 'optional')})</small><textarea id="note" rows="3" maxlength="600" placeholder="${T('Ex. : je bloque sur la tâche 3.', 'E.g. I struggle with task 3.')}">${esc(store.get())}</textarea></label>`}
+      <ul class="rs-facts"><li>${ic.clock}<span>${T('50 minutes en visio', '50 minutes by video')}</span></li><li>${ic.check}<span>${T('Deux simulations de l’épreuve orale', 'Two simulations of the speaking test')}</span></li><li>${ic.check}<span>${T('Retour détaillé et NCLC estimé', 'Detailed feedback and estimated CLB')}</span></li></ul>`}
+    ${moving || upcoming || !e ? '' : `<label class="rs-note" for="note">${T('Un message pour votre professeur', 'A message for your teacher')} <small>(${T('facultatif', 'optional')})</small><textarea id="note" rows="3" maxlength="600" placeholder="${T('Ex. : je bloque sur la tâche 3.', 'E.g. I struggle with task 3.')}">${esc(store.get())}</textarea></label>`}
     <p class="lt-error" id="err" role="alert" hidden></p>
     ${upcoming && !moving
       ? (canMove() ? `<button type="button" class="btn btn--lg btn--block" id="swap"${e ? '' : ' disabled'}>${T('Déplacer ma séance ici', 'Move my session here')}</button>` : `<a class="btn btn--lg btn--block" href="mes-seances.html">${T('Voir ma séance', 'See my session')}</a>`)
@@ -82,7 +82,7 @@ function render(focusTimes) {
   const left = document.getElementById('strip')?.scrollLeft;
   const whoLeft = root.querySelector('.rs-who')?.scrollLeft || 0;
   root.innerHTML = `<div class="rs-head"><h1>${moving ? T('Déplacer votre séance', 'Move your session') : T('Réservez votre examen blanc oral', 'Book your mock speaking test')}</h1>
-      <p>${T('En visio, avec un examinateur. Choisissez l’horaire qui vous arrange.', 'By video, with an examiner. Choose the time that suits you.')}${C.demo ? ` <span class="demo-badge">${T('Horaires d’exemple', 'Sample times')}</span>` : ''}</p></div>
+      <p>${T('En visio, avec un professeur. Choisissez l’horaire qui vous arrange.', 'By video, with a teacher. Choose the time that suits you.')}${C.demo ? ` <span class="demo-badge">${T('Horaires d’exemple', 'Sample times')}</span>` : ''}</p></div>
     ${bannerHTML()}
     <div class="rs-grid"><section class="rs-main" aria-label="${T('Horaires', 'Times')}">
       ${whoHTML()}
@@ -175,9 +175,9 @@ function emptyState() {
     <div class="rs-soon__cal" aria-hidden="true"><span></span><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="rs-stack is-big">${C.examiners.map((e, k) => `<span style="--k:${k}">${face(e)}</span>`).join('')}</div>
     <h2>${upcoming ? T('De nouveaux horaires arrivent bientôt', 'New times are coming soon') : T('Les premiers horaires arrivent bientôt', 'The first times are coming soon')}</h2>
-    <p>${n ? T(`${n} examinateur${n > 1 ? 's' : ''} prépare${n > 1 ? 'nt' : ''} leur agenda.`, `${n} examiner${n > 1 ? 's are' : ' is'} setting up their calendar.`) + ' ' : ''}${T('Laissez-nous vous prévenir dès qu’une séance est réservable.', 'Let us tell you as soon as a session can be booked.')}</p>
+    <p>${n ? T(`${n} professeur${n > 1 ? 's' : ''} prépare${n > 1 ? 'nt' : ''} leur agenda.`, `${n} teacher${n > 1 ? 's are' : ' is'} setting up their calendar.`) + ' ' : ''}${T('Laissez-nous vous prévenir dès qu’une séance est réservable.', 'Let us tell you as soon as a session can be booked.')}</p>
     <div class="rs-soon__act" id="wl"><button type="button" class="btn btn--lg" id="wl-go" disabled>${T('Me prévenir', 'Notify me')}</button></div>
-    <ul class="rs-facts rs-soon__facts"><li>${ic.clock}<span>${T('40 minutes en visio', '40 minutes by video')}</span></li><li>${ic.check}<span>${T('Deux simulations de l’épreuve orale', 'Two simulations of the speaking test')}</span></li><li>${ic.check}<span>${T('Retour détaillé et NCLC estimé', 'Detailed feedback and estimated CLB')}</span></li></ul>
+    <ul class="rs-facts rs-soon__facts"><li>${ic.clock}<span>${T('50 minutes en visio', '50 minutes by video')}</span></li><li>${ic.check}<span>${T('Deux simulations de l’épreuve orale', 'Two simulations of the speaking test')}</span></li><li>${ic.check}<span>${T('Retour détaillé et NCLC estimé', 'Detailed feedback and estimated CLB')}</span></li></ul>
     <a class="rs-soon__alt" href="expression-orale.html">${T('En attendant, s’entraîner à l’oral', 'Meanwhile, practise speaking')} →</a>
   </section>`;
   const box = document.getElementById('wl');

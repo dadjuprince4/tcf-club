@@ -1,6 +1,6 @@
 /* ==========================================================================
    Espace équipe : séances en visio
-   Un responsable (droit « équipe ») voit tous les examinateurs ; un examinateur
+   Un responsable (droit « équipe ») voit tous les professeurs ; un professeur
    ne voit que ses propres séances, horaires et fiche (vérifié côté serveur).
    ========================================================================== */
 import { TZ, tzCity, dayLong, dayKeyOf, time, untilText, face } from '../exam/data.js';
@@ -11,9 +11,7 @@ import { pushCTA } from '../app/notify.js';
 const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const DAYS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
 const ZONES = [['Africa/Douala', 'Cameroun, Afrique centrale'], ['Africa/Abidjan', 'Côte d’Ivoire, Sénégal'], ['Africa/Casablanca', 'Maroc'], ['Europe/Paris', 'France, Belgique'], ['America/Halifax', 'Halifax, Moncton'], ['America/Toronto', 'Montréal, Toronto'], ['America/Winnipeg', 'Winnipeg'], ['America/Edmonton', 'Calgary, Edmonton'], ['America/Vancouver', 'Vancouver']];
-const HOURS = Array.from({ length: 37 }, (_, i) => `${String(5 + Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`);
 const hh = (t) => t.replace(/^0/, '').replace(':', ' h ').replace(/ 00$/, '');
-const opts = (cur) => [...new Set([...HOURS, cur])].sort().map((h) => `<option value="${h}"${h === cur ? ' selected' : ''}>${hh(h)}</option>`).join('');
 const wa = (p) => (p ? 'https://wa.me/' + p.replace(/[^\d]/g, '') : null);
 
 let S = null, ctx = null, tab = 'agenda', who = '', open = null, shareMail = '';
@@ -21,21 +19,21 @@ export async function loadExams(rpc) { try { S = await rpc('staff_exam_state'); 
 export const examTodo = () => (S ? S.bookings.filter((b) => b.status === 'confirmee' && new Date(b.ends_at) < new Date()).length : 0);
 export const examNext = () => (S ? S.bookings.filter((b) => b.status === 'confirmee' && new Date(b.ends_at) > new Date()) : []);
 const ex = (id) => S.examiners.find((e) => e.id === id) || {};
-const say = (e) => ({ 'lien ou contenu invalide': 'Lien refusé : collez un lien Google Meet, Zoom ou Teams qui commence par https://.', 'adresse deja utilisee': 'Cette adresse est déjà celle d’un autre examinateur.', 'adresse invalide': 'Adresse e-mail invalide.', 'horaires invalides': 'Le serveur a refusé ces horaires. Réessayez dans un instant ; si le message revient, prévenez l’administrateur.', 'retour vide': 'Écrivez un retour pour l’élève.' }[Object.keys({ 'lien ou contenu invalide': 1, 'adresse deja utilisee': 1, 'adresse invalide': 1, 'horaires invalides': 1, 'retour vide': 1 }).find((k) => e.message.includes(k))] || e.message);
+const say = (e) => ({ 'lien ou contenu invalide': 'Lien refusé : collez un lien Google Meet, Zoom ou Teams qui commence par https://.', 'adresse deja utilisee': 'Cette adresse est déjà celle d’un autre professeur.', 'adresse invalide': 'Adresse e-mail invalide.', 'horaires invalides': 'Le serveur a refusé ces horaires. Réessayez dans un instant ; si le message revient, prévenez l’administrateur.', 'retour vide': 'Écrivez un retour pour l’élève.' }[Object.keys({ 'lien ou contenu invalide': 1, 'adresse deja utilisee': 1, 'adresse invalide': 1, 'horaires invalides': 1, 'retour vide': 1 }).find((k) => e.message.includes(k))] || e.message);
 /* ---------------- Horaires : enregistrement automatique ----------------
-   Un brouillon par examinateur. Les envois partent l'un après l'autre : changer d'onglet
-   ou d'examinateur juste après un clic ne perd jamais une modification. */
+   Un brouillon par professeur. Les envois partent l'un après l'autre : changer d'onglet
+   ou de professeur juste après un clic ne perd jamais une modification. */
 const drafts = {}, dirty = new Set();
-let saveT = null, saving = false, saveErr = '', savedOnce = false, undo = null;
-const draftOf = (id) => (drafts[id] ||= (ex(id).availability || []).map((a) => ({ ...a })));
+let saveT = null, saving = false, saveErr = '', savedOnce = false, undo = null, day = 0;
 const mins = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
-function weekCount(rows) {
-  const starts = new Set();
-  rows.forEach((r) => { for (let m = mins(r.start); m + S.rules.minutes <= mins(r.end); m += S.rules.step) starts.add(r.weekday + ':' + m); });
-  return starts.size;
-}
+const clock = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+const slot = (weekday, m) => ({ weekday, start: clock(m), end: clock(m + S.rules.minutes) });
+/* Un brouillon = une liste de créneaux. Une ancienne plage de 3 h est découpée en créneaux. */
+const draftOf = (id) => (drafts[id] ||= (ex(id).availability || []).flatMap((a) => {
+  const out = []; for (let m = mins(a.start); m + S.rules.minutes <= mins(a.end); m += S.rules.step) out.push(slot(a.weekday, m)); return out;
+}));
 function stateHTML() {
-  const n = weekCount(draftOf(who)), count = n ? `${n} séance${n > 1 ? 's' : ''} par semaine` : 'Aucune séance';
+  const n = draftOf(who).length, count = n ? `${n} créneau${n > 1 ? 'x' : ''} par semaine` : 'Aucun créneau';
   if (saveErr) return `<span class="hz-state is-err" role="alert">${esc(saveErr)} <button type="button" class="cx-btn" id="hz-retry">Réessayer</button></span>`;
   if (saving || dirty.size) return '<span class="hz-state is-busy" role="status">Enregistrement…</span>';
   return savedOnce ? `<span class="hz-state is-ok" role="status"><span class="hz-ok">✓</span> Enregistré · ${count}</span>` : `<span class="hz-state" role="status">${count}</span>`;
@@ -47,7 +45,7 @@ function paintState() {
 function queueSave(id) { dirty.add(id); saveErr = ''; clearTimeout(saveT); saveT = setTimeout(flush, 500); paintState(); }
 async function flush() {
   clearTimeout(saveT); if (saving || !dirty.size) return;
-  const id = [...dirty][0], rows = draftOf(id).filter((r) => r.end > r.start).map(({ weekday, start, end }) => ({ weekday, start, end }));
+  const id = [...dirty][0], rows = draftOf(id).map(({ weekday, start, end }) => ({ weekday, start, end }));
   dirty.delete(id); saving = true; saveErr = ''; paintState();
   try { await ctx.rpc('staff_exam_availability', { p_examiner: id, p_rows: rows }); ex(id).availability = rows; savedOnce = true; }
   catch (e) { dirty.add(id); saveErr = /fetch|network|load failed/i.test(e.message) ? 'Pas de connexion : horaires non enregistrés.' : 'Horaires non enregistrés.'; }
@@ -88,8 +86,10 @@ function agendaHTML() {
 }
 
 /* ---------------- Horaires ---------------- */
-const PRE = [['Matin', '09:00', '12:00'], ['Après-midi', '14:00', '17:00'], ['Soir', '18:00', '21:00']];
-const isPre = (r) => PRE.some(([, a, b]) => r.start === a && r.end === b);
+/* Débuts proposés : toutes les heures de 6 h à 22 h. « Autre heure » ajoute les demi-heures. */
+const PARTS = [['Matin', 360, 720], ['Après-midi', 720, 1080], ['Soir', 1080, 1440]];
+const GRID = Array.from({ length: 17 }, (_, i) => 360 + i * 60);
+const EXTRA = Array.from({ length: 37 }, (_, i) => 300 + i * 30).filter((m) => !GRID.includes(m));
 /* Ce qu'il manque encore pour que la séance puisse avoir lieu */
 function nextHTML() {
   const e = ex(who);
@@ -101,13 +101,15 @@ function paintNext() {
   x.innerHTML = nextHTML(); x.querySelector('#hz-link')?.addEventListener('click', () => { tab = 'fiche'; draw(); document.getElementById('p-url')?.focus(); });
 }
 function weekHTML(fresh = '') {
-  const e = ex(who), rows = draftOf(who);
+  const e = ex(who), rows = draftOf(who), of = (k) => rows.filter((r) => r.weekday === k), mine = of(day).map((r) => mins(r.start));
+  const all = [...new Set([...GRID, ...mine])].sort((a, b) => a - b), name = DAYS[day].toLowerCase();
+  const chip = (m) => { const on = mine.includes(m), a = hh(clock(m)), b = hh(clock(m + S.rules.minutes)); return `<button type="button" class="hz-chip hz-slot${fresh === String(m) ? ' is-new' : ''}" data-slot="${m}" aria-pressed="${on}" aria-label="${DAYS[day]}, ${a} à ${b}">${a}<small>à ${b}</small></button>`; };
   return `<div class="card__head"><h2 id="hz">Semaine habituelle</h2><span id="hz-state">${stateHTML()}</span></div>
-      <p class="note-small">Heure de ${esc(tzCity(e.timezone))}. Chaque séance dure ${S.rules.minutes} minutes ; une nouvelle peut commencer toutes les heures.</p>
-      <ul class="hz">${DAYS.map((d, k) => { const R = rows.map((r, i) => ({ ...r, i })).filter((r) => r.weekday === k), custom = R.filter((r) => !isPre(r)); return `<li${R.length ? ' class="is-open"' : ''}><b>${d}${R.length ? '' : '<small>Fermé</small>'}</b>
-        <div class="hz__r"><div class="hz__chips">${PRE.map(([l, a, b]) => { const on = R.some((r) => r.start === a && r.end === b), key = `${k}|${a}|${b}`; return `<button type="button" class="hz-chip${fresh === key ? ' is-new' : ''}" data-pre="${key}" aria-pressed="${on}" aria-label="${d}, ${l.toLowerCase()}, ${hh(a)} à ${hh(b)}">${on ? '✓ ' : ''}${l}<small>${hh(a)} – ${hh(b)}</small></button>`; }).join('')}<button type="button" class="hz-chip is-plus" data-add="${k}" aria-label="Ajouter une autre plage le ${d.toLowerCase()}">+ Autre plage</button></div>
-        ${custom.map((r) => `<span class="hz__x${fresh === 'x' + r.i ? ' is-new' : ''}"><select data-i="${r.i}" data-k="start" aria-label="${d}, début">${opts(r.start)}</select><em>à</em><select data-i="${r.i}" data-k="end" aria-label="${d}, fin">${opts(r.end)}</select><button type="button" class="hz__del" data-del="${r.i}" aria-label="Retirer cette plage du ${d.toLowerCase()}">${icon('close')}</button></span>`).join('')}</div></li>`; }).join('')}</ul>
-      <div class="sx__act">${rows.some((r) => r.weekday === 0) ? '<button type="button" class="btn btn--sm btn--outline" id="hz-copy">Copier lundi du mardi au vendredi</button>' : ''}${undo?.id === who ? '<button type="button" class="cx-btn" id="hz-undo">Annuler la copie</button>' : ''}</div>`;
+      <p class="note-small">Touchez les créneaux où vous êtes disponible. Un créneau = une séance de ${S.rules.minutes} minutes avec un élève. Heure de ${esc(tzCity(e.timezone))}.</p>
+      <div class="hz-days" role="tablist" aria-label="Jour de la semaine">${DAYS.map((d, k) => { const n = of(k).length; return `<button type="button" role="tab" data-day="${k}" aria-selected="${k === day}" aria-label="${d}, ${n} créneau${n > 1 ? 'x' : ''}"><span>${d.slice(0, 3)}</span><b>${n || '–'}</b></button>`; }).join('')}</div>
+      <div class="hz-panel" role="tabpanel" aria-label="${DAYS[day]}">${PARTS.map(([l, a, b]) => `<div class="hz-part"><h3>${l}</h3><div class="hz-grid">${all.filter((m) => (l === 'Matin' ? m < b : m >= a && m < b)).map(chip).join('')}</div></div>`).join('')}
+        <div class="hz-more"><label for="hz-extra">Autre heure de début</label><select id="hz-extra">${EXTRA.map((m) => `<option value="${m}"${m === 570 ? ' selected' : ''}>${hh(clock(m))} à ${hh(clock(m + S.rules.minutes))}</option>`).join('')}</select><button type="button" class="btn btn--sm btn--outline" id="hz-add">Ajouter</button></div></div>
+      <div class="sx__act">${mine.length ? `<button type="button" class="btn btn--sm btn--outline" id="hz-copy">${day < 5 ? `Copier ${name} du lundi au vendredi` : `Copier ${name} sur ${DAYS[11 - day].toLowerCase()}`}</button><button type="button" class="cx-btn is-danger" id="hz-clear">Vider ${name}</button>` : ''}${undo?.id === who ? '<button type="button" class="cx-btn" id="hz-undo">Annuler</button>' : ''}</div>`;
 }
 /* Redessine seulement la semaine : la démo ne redémarre pas et le bouton touché garde le focus */
 function paintWeek(fresh, focus) {
@@ -118,42 +120,33 @@ function paintWeek(fresh, focus) {
 function wireWeek(x) {
   const id = who, rows = draftOf(id), on = (q, fn) => x.querySelectorAll(q).forEach((b) => b.addEventListener('click', () => fn(b)));
   const done = (fresh, focus, keepUndo) => { if (!keepUndo) undo = null; queueSave(id); paintWeek(fresh, focus); };
-  const add = (t, m) => { const v = Math.min(23 * 60, Math.max(5 * 60, mins(t) + m)); return `${String(Math.floor(v / 60)).padStart(2, '0')}:${String(v % 60).padStart(2, '0')}`; };
-  on('[data-pre]', (b) => {
-    const [k, start, end] = b.dataset.pre.split('|'), weekday = Number(k), i = rows.findIndex((r) => r.weekday === weekday && r.start === start && r.end === end);
-    if (i >= 0) rows.splice(i, 1); else rows.push({ weekday, start, end });
-    done(b.dataset.pre, `[data-pre="${b.dataset.pre}"]`);
+  const remember = () => { undo = { id, rows: rows.map((r) => ({ ...r })) }; };
+  /* Ajouter un créneau retire ceux du même jour qu'il chevauche (9 h 30 remplace 9 h et 10 h) */
+  const put = (m) => { drafts[id] = [...rows.filter((r) => r.weekday !== day || Math.abs(mins(r.start) - m) >= S.rules.minutes), slot(day, m)]; done(String(m), `[data-slot="${m}"]`); };
+  on('[data-day]', (b) => { day = Number(b.dataset.day); paintWeek('', `[data-day="${day}"]`); });
+  on('[data-slot]', (b) => {
+    const m = Number(b.dataset.slot);
+    if (b.getAttribute('aria-pressed') === 'false') { put(m); return; }
+    drafts[id] = rows.filter((r) => r.weekday !== day || mins(r.start) !== m); done('', `[data-slot="${m}"]`);
   });
-  on('[data-add]', (b) => {
-    const k = Number(b.dataset.add), last = rows.filter((r) => r.weekday === k).map((r) => r.end).sort().at(-1) || '08:00', start = last < '22:00' ? last : '08:00';
-    rows.push({ weekday: k, start, end: add(start, 60) }); const i = rows.length - 1;
-    done('x' + i, `select[data-i="${i}"][data-k="start"]`);
-  });
-  on('[data-del]', (b) => { const k = rows[Number(b.dataset.del)].weekday; rows.splice(Number(b.dataset.del), 1); done('', `[data-add="${k}"]`); });
+  on('#hz-add', () => put(Number(x.querySelector('#hz-extra').value)));
   on('#hz-copy', () => {
-    undo = { id, rows: rows.map((r) => ({ ...r })) };
-    const m = rows.filter((r) => r.weekday === 0);
-    drafts[id] = [...rows.filter((r) => r.weekday === 0 || r.weekday > 4), ...[1, 2, 3, 4].flatMap((d) => m.map((r) => ({ ...r, weekday: d })))];
+    remember(); const to = day < 5 ? [0, 1, 2, 3, 4].filter((d) => d !== day) : [11 - day], m = rows.filter((r) => r.weekday === day);
+    drafts[id] = [...rows.filter((r) => !to.includes(r.weekday)), ...to.flatMap((d) => m.map((r) => ({ ...r, weekday: d })))];
     done('', '#hz-undo', true);
   });
-  on('#hz-undo', () => { drafts[id] = undo.rows; done('', '#hz-copy'); });
+  on('#hz-clear', () => { remember(); drafts[id] = rows.filter((r) => r.weekday !== day); done('', '#hz-undo', true); });
+  on('#hz-undo', () => { drafts[id] = undo.rows; done('', `[data-day="${day}"]`); });
   on('#hz-retry', () => flush());
-  x.querySelectorAll('select').forEach((s) => s.addEventListener('change', () => {
-    const r = rows[Number(s.dataset.i)]; r[s.dataset.k] = s.value;
-    /* Fin toujours après le début : l'autre heure se décale toute seule */
-    if (r.end <= r.start) { if (s.dataset.k === 'start') r.end = add(r.start, 60); else r.start = add(r.end, -60); }
-    if (r.end <= r.start) { r.start = '22:00'; r.end = '23:00'; }
-    done('', `select[data-i="${s.dataset.i}"][data-k="${s.dataset.k}"]`);
-  }));
 }
 function hoursHTML() {
   const e = ex(who);
   const help = (() => { try { return localStorage.getItem('tcfclub.hzHelp') !== '0'; } catch (x) { return true; } })();
   return `${help ? `<section class="card hz-demo" aria-labelledby="hzd"><button type="button" class="hz-demo__x" id="hzd-x" aria-label="Masquer l’aide">${icon('close')}</button>
       <div class="hz-demo__txt"><span class="eyebrow-sm">Mode d’emploi</span><h2 id="hzd">Vos horaires en 3 gestes</h2>
-        <ol><li><b>Touchez une plage</b> sous le jour : Matin, Après-midi ou Soir. Touchez-la encore pour la retirer.</li><li><b>Besoin d’autres heures ?</b> « Autre plage », puis choisissez le début et la fin.</li><li><b>C’est tout.</b> Chaque changement s’enregistre tout seul et apparaît aussitôt aux élèves.</li></ol></div>
-      <div class="hz-demo__scene" aria-hidden="true"><div class="hz-demo__day"><b>Lundi</b><div class="hz-demo__chips"><span class="c1">Matin<small>9 h – 12 h</small></span><span class="c2">Après-midi<small>14 h – 17 h</small></span><span>Soir<small>18 h – 21 h</small></span></div></div>
-        <div class="hz-demo__day hz-demo__copy"><b>Mar → Ven</b><div class="hz-demo__chips"><span class="c3">Matin</span><span class="c3">Après-midi</span></div></div>
+        <ol><li><b>Choisissez un jour.</b> Le chiffre indique combien de créneaux y sont ouverts.</li><li><b>Touchez vos créneaux.</b> Chacun dure ${S.rules.minutes} minutes et reçoit un seul élève. Touchez-le encore pour le retirer.</li><li><b>C’est tout.</b> Chaque changement s’enregistre tout seul et apparaît aussitôt aux élèves.</li></ol></div>
+      <div class="hz-demo__scene" aria-hidden="true"><div class="hz-demo__day"><b>Lundi</b><div class="hz-demo__chips"><span class="c1">9 h<small>à 9 h 50</small></span><span class="c2">10 h<small>à 10 h 50</small></span><span>11 h<small>à 11 h 50</small></span></div></div>
+        <div class="hz-demo__day hz-demo__copy"><b>Mar → Ven</b><div class="hz-demo__chips"><span class="c3">9 h</span><span class="c3">10 h</span></div></div>
         <span class="hz-demo__saved">✓ Enregistré</span><span class="hz-demo__hand"></span></div></section>` : '<button type="button" class="cx-btn hz-help" id="hzd-on">Voir le mode d’emploi</button>'}
     <div id="hz-next">${nextHTML()}</div>
     <section class="card" aria-labelledby="hz" id="hz-week">${weekHTML()}</section>
@@ -170,17 +163,17 @@ function profileHTML() {
     <div class="pf-field"><label for="p-bio">Présentation</label><textarea id="p-bio" rows="4" maxlength="600" placeholder="Expérience, façon de travailler, langues parlées…">${esc(e.bio)}</textarea></div>
     <div class="pf-field"><label for="p-url">Lien de visio</label><input id="p-url" type="url" inputmode="url" placeholder="https://meet.google.com/…" value="${esc(e.meeting_url)}"><small class="note-small">Google Meet, Zoom ou Teams. Visible seulement par les élèves qui ont réservé.</small></div>
     <div class="pf-field"><label for="p-tz">Fuseau horaire</label><select id="p-tz" class="cx-select">${Z.map(([z, l]) => `<option value="${esc(z)}"${z === e.timezone ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></div>
-    ${S.manager ? `<div class="pf-field"><label for="p-mail">Adresse e-mail de l’examinateur</label><input id="p-mail" type="email" placeholder="prenom@gmail.com" value="${esc(e.email)}"><small class="note-small">${e.connected ? 'Il s’est déjà connecté.' : 'Elle lui donne accès à ses séances, ses horaires et sa fiche, rien d’autre.'}</small></div>
+    ${S.manager ? `<div class="pf-field"><label for="p-mail">Adresse e-mail du professeur</label><input id="p-mail" type="email" placeholder="prenom@gmail.com" value="${esc(e.email)}"><small class="note-small">${e.connected ? 'Il s’est déjà connecté.' : 'Elle lui donne accès à ses séances, ses horaires et sa fiche, rien d’autre.'}</small></div>
     <label class="pf-switch"><input type="checkbox" id="p-on"${e.active ? ' checked' : ''}><span>Visible sur le site et ouvert aux réservations</span></label>` : ''}
     <p class="lt-error" id="p-err" hidden role="alert"></p><div class="sx__act"><button type="submit" class="btn btn--blue">Enregistrer la fiche</button></div></form>
-    ${shareMail && shareMail === e.email ? (() => { const link = new URL('admin.html#seances', location.href).href, m = `Bonjour ${e.name}, votre espace examinateur TCF Club est prêt. Connectez-vous avec l’adresse ${e.email} (Google ou code reçu par e-mail) ici : ${link}. Ajoutez vos horaires et votre lien de visio.`; return `<div class="card share" style="margin-top:14px"><h2>Prévenez ${esc(e.name)}</h2><p class="share__msg">${esc(m)}</p><div class="plan-row__actions"><button type="button" class="btn btn--sm" id="cp">Copier le message</button><a class="btn btn--sm btn--outline" href="https://wa.me/?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">Envoyer sur WhatsApp</a></div></div>`; })() : ''}`;
+    ${shareMail && shareMail === e.email ? (() => { const link = new URL('admin.html#seances', location.href).href, m = `Bonjour ${e.name}, votre espace professeur TCF Club est prêt. Connectez-vous avec l’adresse ${e.email} (Google ou code reçu par e-mail) ici : ${link}. Ajoutez vos horaires et votre lien de visio.`; return `<div class="card share" style="margin-top:14px"><h2>Prévenez ${esc(e.name)}</h2><p class="share__msg">${esc(m)}</p><div class="plan-row__actions"><button type="button" class="btn btn--sm" id="cp">Copier le message</button><a class="btn btn--sm btn--outline" href="https://wa.me/?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">Envoyer sur WhatsApp</a></div></div>`; })() : ''}`;
 }
 
 /* ---------------- Rendu ---------------- */
 function draw() {
   const box = document.getElementById('sx'); if (!box) return;
   if (tab !== 'agenda' && !who) who = S.me || S.examiners[0]?.id || '';
-  box.innerHTML = `<div class="page-head"><span class="eyebrow-sm">Examens blancs en visio</span><h1>Séances</h1><p>${S.manager ? 'Les réservations, les horaires et la fiche de chaque examinateur.' : 'Vos réservations, vos horaires et votre fiche.'} Heure de ${esc(tzCity(TZ))}.</p></div>
+  box.innerHTML = `<div class="page-head"><span class="eyebrow-sm">Examens blancs en visio</span><h1>Séances</h1><p>${S.manager ? 'Les réservations, les horaires et la fiche de chaque professeur.' : 'Vos réservations, vos horaires et votre fiche.'} Heure de ${esc(tzCity(TZ))}.</p></div>
     <div class="seg" role="tablist">${[['agenda', 'Réservations'], ['horaires', 'Horaires'], ['fiche', S.manager ? 'Fiches' : 'Ma fiche']].map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</button>`).join('')}</div>
     ${S.examiners.length > 1 ? `<div class="rs-who sx-who">${tab === 'agenda' ? `<button type="button" class="rs-chip is-all" data-who="" aria-checked="${!who}" role="radio"><span><b>Tous</b></span></button>` : ''}${S.examiners.map((e) => `<button type="button" class="rs-chip" role="radio" data-who="${esc(e.id)}" aria-checked="${who === e.id}">${face(e, 'is-sm')}<span><b>${esc(e.name)}</b>${e.active ? '' : '<small>masqué</small>'}</span></button>`).join('')}</div>` : ''}
     ${{ agenda: agendaHTML, horaires: hoursHTML, fiche: profileHTML }[tab]()}`;
@@ -225,7 +218,7 @@ function wire(box) {
   on('#ph-del', () => save({ photo: '' }, 'Photo retirée.').catch(perr));
   $('#prof')?.addEventListener('submit', async (e) => {
     e.preventDefault(); const v = (q) => $(q).value.trim(), p = { bio: v('#p-bio'), meeting_url: v('#p-url'), timezone: v('#p-tz') }, old = ex(who).email || '';
-    if (S.manager) { Object.assign(p, { title: v('#p-title') || 'Examinateur d’expression orale', active: $('#p-on').checked }); const m = v('#p-mail').toLowerCase(); if (m !== old) p.email = m; }
+    if (S.manager) { Object.assign(p, { title: v('#p-title') || 'Professeur d’expression orale', active: $('#p-on').checked }); const m = v('#p-mail').toLowerCase(); if (m !== old) p.email = m; }
     const btn = e.target.querySelector('[type=submit]'); btn.disabled = true;
     try { if (p.email) shareMail = p.email; await save(p, 'Fiche enregistrée.'); } catch (x) { shareMail = ''; btn.disabled = false; perr(x); }
   });

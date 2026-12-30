@@ -12,7 +12,7 @@ let L = [];
 const late = (b) => new Date(b.starts_at) - Date.now() < 24 * 3600000;
 function nextHTML(b) {
   return `<section class="card ms-next fade-in" aria-labelledby="nx">
-    <div class="ms-next__who">${face(b.examiner)}<div><span class="eyebrow-sm">${T('Prochaine séance', 'Next session')}</span><h2 id="nx">${esc(dayLong(b.starts_at))}, ${esc(time(b.starts_at))}</h2><p>${T('Avec', 'With')} <b data-noi18n>${esc(b.examiner.name)}</b> · 40 min · ${T('heure de', 'time in')} ${esc(tzCity())}</p></div><span class="pill pill--blue" id="until">${esc(untilText(b.starts_at))}</span></div>
+    <div class="ms-next__who">${face(b.examiner)}<div><span class="eyebrow-sm">${T('Prochaine séance', 'Next session')}</span><h2 id="nx">${esc(dayLong(b.starts_at))}, ${esc(time(b.starts_at))}</h2><p>${T('Avec', 'With')} <b data-noi18n>${esc(b.examiner.name)}</b> · ${Math.round((new Date(b.ends_at) - new Date(b.starts_at)) / 60000)} min · ${T('heure de', 'time in')} ${esc(tzCity())}</p></div><span class="pill pill--blue" id="until">${esc(untilText(b.starts_at))}</span></div>
     <div class="ms-next__act">${b.meeting_url ? `<a class="btn" href="${esc(b.meeting_url)}" target="_blank" rel="noopener">${icon('video')} ${T('Rejoindre la visio', 'Join the video call')}</a>` : `<p class="note-small">${T('Le lien de la visio apparaîtra ici avant la séance.', 'The video link will appear here before the session.')}</p>`}
       <a class="btn btn--outline btn--sm" href="${esc(googleURL(b))}" target="_blank" rel="noopener">${T('Google Agenda', 'Google Calendar')}</a><button type="button" class="btn btn--outline btn--sm" id="ics">.ics</button></div>
     ${b.note ? `<p class="ms-note"><small>${T('Votre message', 'Your message')}</small><span data-noi18n>${esc(b.note)}</span></p>` : ''}
@@ -29,7 +29,7 @@ function render() {
   const now = new Date(), up = L.filter((b) => b.status === 'confirmee' && new Date(b.ends_at) > now).sort((a, b) => a.starts_at.localeCompare(b.starts_at))[0];
   const past = L.filter((b) => b !== up);
   main.innerHTML = `<div class="page-head fade-in"><span class="eyebrow-sm">${T('Examens blancs en visio', 'Mock tests by video')}</span><h1>${T('Mes séances', 'My sessions')}</h1></div>
-    ${up ? nextHTML(up) : `<section class="card ms-empty fade-in"><span class="ms-empty__ic">${icon('video')}</span><div><h2>${T('Passez l’oral avec un examinateur', 'Take the speaking test with an examiner')}</h2><p>${T('40 minutes en visio : deux simulations, un retour détaillé et votre NCLC estimé.', '40 minutes by video: two simulations, detailed feedback and your estimated CLB.')}</p></div><a class="btn" href="reserver.html">${T('Choisir un horaire', 'Choose a time')} ${icon('arrow')}</a></section>`}
+    ${up ? nextHTML(up) : `<section class="card ms-empty fade-in"><span class="ms-empty__ic">${icon('video')}</span><div><h2>${T('Passez l’oral avec un professeur', 'Take the speaking test with a teacher')}</h2><p>${T('50 minutes en visio : deux simulations, un retour détaillé et votre NCLC estimé.', '50 minutes by video: two simulations, detailed feedback and your estimated CLB.')}</p></div><a class="btn" href="reserver.html">${T('Choisir un horaire', 'Choose a time')} ${icon('arrow')}</a></section>`}
     ${past.length ? `<h2 class="ms-h">${T('Séances passées', 'Past sessions')}</h2><ul class="ms-list">${past.map(pastHTML).join('')}</ul>` : ''}`;
   if (!up) return;
   document.getElementById('ics').addEventListener('click', () => downloadICS(up));

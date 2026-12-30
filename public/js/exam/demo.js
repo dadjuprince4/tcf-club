@@ -1,11 +1,11 @@
 /* Données d'EXEMPLE pour l'aperçu hors ligne : mêmes règles que le serveur, gardées dans ce navigateur. */
 const KEY = 'tcfclub.demo.exam.v1';
-const RULES = { minutes: 40, step: 60, notice_h: 12, days: 28, change_h: 24, max_upcoming: 1 };
+const RULES = { minutes: 50, step: 60, notice_h: 12, days: 28, change_h: 24, max_upcoming: 1 };
 const H = 3600000, DAY = 86400000, OFF = 1 * H; /* Douala = UTC+1 toute l'année */
 const R = (days, start, end) => days.map((weekday) => ({ weekday, start, end }));
 const fresh = () => {
   const ex = [['adrien', 'Adrien', [...R([0, 2, 4], '09:00', '12:00'), ...R([1, 3], '17:00', '21:00')]], ['emmanuel', 'Emmanuel', [...R([0, 1, 2, 3], '14:00', '18:00'), ...R([5], '09:00', '13:00')]], ['durel', 'Durel', R([1, 3, 5], '10:00', '15:00')], ['ulrich', 'Ulrich', [...R([0, 2, 4], '18:00', '22:00'), ...R([6], '14:00', '18:00')]], ['elohim', 'Elohim', R([2, 4, 5, 6], '08:00', '11:00')]]
-    .map(([slug, name, availability], i) => ({ id: 'ex-' + slug, slug, name, title: 'Examinateur d’expression orale', bio: '', photo: null, email: null, meeting_url: 'https://meet.google.com/exemple-tcf-club', timezone: 'Africa/Douala', active: true, sort: i + 1, availability, time_off: [], connected: false }));
+    .map(([slug, name, availability], i) => ({ id: 'ex-' + slug, slug, name, title: 'Professeur d’expression orale', bio: '', photo: null, email: null, meeting_url: 'https://meet.google.com/exemple-tcf-club', timezone: 'Africa/Douala', active: true, sort: i + 1, availability, time_off: [], connected: false }));
   return { ex, bk: [] };
 };
 let S;

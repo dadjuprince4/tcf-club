@@ -23,6 +23,9 @@ const PLAN_STATUS = { a_finaliser: ['À finaliser', 'pill--amber'], contacte: ['
 const PROGRAMS = { ee: 'Entrée express', peq: 'Québec', pcp: 'Province', cit: 'Citoyenneté', pt: 'Permis', nsp: 'À préciser' };
 let ME = null, STUDENTS = [], TEAM = [], SUBS = [], EXAMS = null, view = 'overview', filters = { q: '', status: '', plan: '' }, corrTab = 'todo', corrOpen = null;
 
+/* Un professeur ne voit que ses séances, ses élèves et leurs corrections (vérifié aussi côté serveur) */
+const isProf = () => ME.role === 'professeur';
+
 /* ---------------- Accès aux données ---------------- */
 async function rpc(name, args) {
   const sb = await supabase();
@@ -57,14 +60,14 @@ const wa = (phone) => (phone ? 'https://wa.me/' + phone.replace(/[^\d]/g, '') : 
 function shell() {
   const can = ME.perms || {};
   const todo = SUBS.filter((x) => x.status !== 'corrigee').length;
-  const items = [can.eleves ? ['overview', 'Vue d’ensemble', 'home'] : null, can.eleves ? ['students', 'Élèves', 'users'] : null, EXAMS ? ['seances', 'Séances', 'video', examTodo()] : null, can.corrections ? ['corrections', 'Corrections', 'pen', todo] : null, can.formules || can.eleves ? ['plans', 'Formules', 'gift'] : null, can.equipe ? ['team', 'Équipe et accès', 'target'] : null].filter(Boolean);
+  const items = [can.eleves ? ['overview', 'Vue d’ensemble', 'home'] : null, can.eleves ? ['students', isProf() ? 'Mes élèves' : 'Élèves', 'users'] : null, EXAMS ? ['seances', 'Séances', 'video', examTodo()] : null, can.corrections ? ['corrections', 'Corrections', 'pen', todo] : null, !isProf() && (can.formules || can.eleves) ? ['plans', 'Formules', 'gift'] : null, can.equipe ? ['team', 'Équipe et accès', 'target'] : null].filter(Boolean);
   const soon = [['Cours de groupe', 'chat'], ['Communauté', 'chat']];
   document.getElementById('adm-side').innerHTML = `
     <div class="side__brand"><a class="brand" href="index.html"><img class="brand__logo" src="assets/brand/tcf-club-horizontal-compact-blanc.svg" alt="TCF Club" width="152" height="34"><img class="brand__sym" src="assets/brand/tcf-club-symbole.svg" alt="" aria-hidden="true" width="40" height="34"></a></div>
-    <div class="side__me"><div class="side__me-top"><span class="avatar">${initial(ME.email)}</span><div><strong>${esc(ROLES[ME.role])}</strong><small>${esc(ME.email)}</small></div></div></div>
-    <nav class="side__nav" aria-label="Espace équipe"><div class="side__group"><p>Espace équipe</p>
+    <div class="side__me"><div class="side__me-top"><span class="avatar">${initial(ME.email)}</span><div><strong>${esc(isProf() && ME.name ? ME.name : ROLES[ME.role])}</strong><small>${esc(isProf() && ME.name ? ROLES[ME.role] : ME.email)}</small></div></div></div>
+    <nav class="side__nav" aria-label="Espace équipe"><div class="side__group"><p>${isProf() ? 'Espace professeur' : 'Espace équipe'}</p>
       ${items.map(([id, l, ic, n]) => `<a class="side__link" href="#${id}"${view === id ? ' aria-current="page"' : ''}>${icon(ic)}<span>${l}</span>${n ? `<b class="side__count">${n}</b>` : ''}</a>`).join('')}</div>
-      <div class="side__group"><p>Bientôt</p>${soon.map(([l, ic]) => `<span class="side__link is-off">${icon(ic)}<span>${l}</span></span>`).join('')}</div>
+      ${isProf() ? '' : `<div class="side__group"><p>Bientôt</p>${soon.map(([l, ic]) => `<span class="side__link is-off">${icon(ic)}<span>${l}</span></span>`).join('')}</div>`}
       <div class="side__group"><p>Compte</p><a class="side__link" href="tableau-de-bord.html">${icon('route')}<span>Espace élève</span></a><button type="button" class="side__link side__logout" data-logout>${icon('arrow')}<span>Se déconnecter</span></button></div></nav>`;
   document.getElementById('adm-tabs').innerHTML = items.map(([id, l, ic, n]) => `<a class="tab" href="#${id}"${view === id ? ' aria-current="page"' : ''}>${icon(ic)}<span>${l.replace('Équipe et accès', 'Équipe').replace('Vue d’ensemble', 'Accueil')}</span></a>`).join('');
   document.getElementById('adm-top').innerHTML = `<a class="brand" href="index.html"><img class="brand__logo" src="assets/brand/tcf-club-horizontal-compact.svg" alt="TCF Club · équipe" width="152" height="34"><img class="brand__sym" src="assets/brand/tcf-club-symbole.svg" alt="" aria-hidden="true" width="40" height="34"></a><div class="app-top__right"><button type="button" class="icon-btn" data-logout>Quitter</button></div>`;
@@ -79,13 +82,14 @@ function overview() {
   const idle = S.filter((s) => s.idle !== null && s.idle >= 6).length;
   const alerts = S.filter((s) => s.status === 'urgent' || (s.p.plan && (s.p.plan.status || 'a_finaliser') === 'a_finaliser')).slice(0, 6);
   const h = new Date().getHours();
-  return `<div class="page-head fade-in"><span class="eyebrow-sm">${new Date().toLocaleDateString('fr-CA', { weekday: 'long', day: 'numeric', month: 'long' })}</span><h1>${h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' : 'Bonsoir'} !</h1><p>Ce qui demande votre attention aujourd’hui.</p></div>
+  return `<div class="page-head fade-in"><span class="eyebrow-sm">${new Date().toLocaleDateString('fr-CA', { weekday: 'long', day: 'numeric', month: 'long' })}</span><h1>${h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' : 'Bonsoir'}${isProf() && ME.name ? ' ' + esc(ME.name) : ''} !</h1><p>Ce qui demande votre attention aujourd’hui.</p></div>
+  ${isProf() && !EXAMS ? '<div class="sx-warn"><b>Votre fiche de professeur n’est pas encore reliée à votre adresse.</b><p>Demandez à l’administrateur de la relier dans « Équipe et accès ». Vos séances et vos élèves apparaîtront ici.</p></div>' : ''}
   ${ME.perms.corrections && SUBS.some((x) => x.status !== 'corrigee') ? `<a class="corr-banner fade-in" href="#corrections"><span class="corr-banner__n">${SUBS.filter((x) => x.status !== 'corrigee').length}</span><span><b>Corrections en attente</b><small>Les élèves attendent votre retour (promis sous 48 h).</small></span>${icon('arrow')}</a>` : ''}
   ${examNext().length || examTodo() ? `<a class="corr-banner fade-in" href="#seances"><span class="corr-banner__n">${examNext().length + examTodo()}</span><span><b>Séances en visio</b><small>${examNext().length} à venir${examTodo() ? ` · ${examTodo()} retour${examTodo() > 1 ? 's' : ''} à écrire` : ''}</small></span>${icon('arrow')}</a>` : ''}
   <div class="kpis kpis--4">
-    <a class="kpi" href="#students"><span class="kpi__label">Élèves inscrits</span><span class="kpi__value">${S.length}</span><span class="kpi__sub">+${week} cette semaine</span></a>
+    <a class="kpi" href="#students"><span class="kpi__label">${isProf() ? 'Mes élèves' : 'Élèves inscrits'}</span><span class="kpi__value">${S.length}</span><span class="kpi__sub">${isProf() ? 'ils ont réservé avec vous' : `+${week} cette semaine`}</span></a>
     <a class="kpi" href="#students"><span class="kpi__label">Examens dans 30 jours</span><span class="kpi__value">${soonExam}</span><span class="kpi__sub">à accompagner de près</span></a>
-    <a class="kpi" href="#plans"><span class="kpi__label">Formules à finaliser</span><span class="kpi__value">${toFinalize}</span><span class="kpi__sub">élèves à recontacter</span></a>
+    ${isProf() ? `<a class="kpi" href="#seances"><span class="kpi__label">Séances à venir</span><span class="kpi__value">${examNext().length}</span><span class="kpi__sub">en visio</span></a>` : `<a class="kpi" href="#plans"><span class="kpi__label">Formules à finaliser</span><span class="kpi__value">${toFinalize}</span><span class="kpi__sub">élèves à recontacter</span></a>`}
     <a class="kpi" href="#students"><span class="kpi__label">Inactifs depuis 6 jours</span><span class="kpi__value">${idle}</span><span class="kpi__sub">à relancer</span></a>
   </div>
   <section class="card" style="margin-top:16px" aria-labelledby="al-t"><div class="card__head"><h2 id="al-t">Alertes</h2><span class="pill">${alerts.length}</span></div>
@@ -99,7 +103,7 @@ function studentRows(list) {
     <td><div class="who">${avatar(s)}<div><b>${esc(s.name)}</b>${s.is_staff ? ' <span class="pill">Équipe</span>' : ''}<small>${esc(s.email || 'contact masqué')}</small></div></div></td>
     <td>${s.p.goal ? 'NCLC ' + s.p.goal : '–'}<small>${esc(PROGRAMS[s.p.program] || '')}</small></td>
     <td>${s.level ? 'NCLC ' + s.level : s.last_exam ? s.last_exam.score + ' / 699' : '–'}</td>
-    <td>${s.p.plan ? `${esc(planById(s.p.plan.id)?.name || s.p.plan.name)}<small><span class="pill ${PLAN_STATUS[s.p.plan.status || 'a_finaliser'][1]}">${PLAN_STATUS[s.p.plan.status || 'a_finaliser'][0]}</span></small>` : '<small>Accès gratuit</small>'}</td>
+    ${isProf() ? '' : `<td>${s.p.plan ? `${esc(planById(s.p.plan.id)?.name || s.p.plan.name)}<small><span class="pill ${PLAN_STATUS[s.p.plan.status || 'a_finaliser'][1]}">${PLAN_STATUS[s.p.plan.status || 'a_finaliser'][0]}</span></small>` : '<small>Accès gratuit</small>'}</td>`}
     <td>${s.daysToExam === null ? '–' : s.daysToExam < 0 ? 'passé' : `dans ${s.daysToExam} j`}</td>
     <td>${s.answers} q.<small>${s.exams} examen${s.exams > 1 ? 's' : ''}</small></td>
     <td>${rel(s.lastAt)}</td>
@@ -111,14 +115,14 @@ function students() {
   const list = STUDENTS.filter((s) => (!q || `${s.name} ${s.email || ''} ${s.p.city || ''} ${s.p.country || ''}`.toLowerCase().includes(q))
     && (!filters.status || s.status === filters.status) && (!filters.plan || (filters.plan === 'none' ? !s.p.plan : s.p.plan?.id === filters.plan)))
     .sort((a, b) => (a.daysToExam ?? 9999) - (b.daysToExam ?? 9999));
-  return `<div class="page-head"><span class="eyebrow-sm">Élèves</span><h1>Mes élèves</h1><p>Triés par date d’examen la plus proche.</p></div>
+  return `<div class="page-head"><span class="eyebrow-sm">Élèves</span><h1>Mes élèves</h1><p>${isProf() ? 'Les élèves qui ont réservé une séance avec vous, triés par date d’examen.' : 'Triés par date d’examen la plus proche.'}</p></div>
   <div class="adm-filters">
     <input type="search" id="f-q" placeholder="Rechercher un nom, une ville…" value="${esc(filters.q)}" aria-label="Rechercher">
     <select id="f-status" aria-label="Statut"><option value="">Tous les statuts</option>${Object.entries(STATUS).map(([k, [l]]) => `<option value="${k}"${filters.status === k ? ' selected' : ''}>${l}</option>`).join('')}</select>
-    <select id="f-plan" aria-label="Formule"><option value="">Toutes les formules</option><option value="none"${filters.plan === 'none' ? ' selected' : ''}>Accès gratuit</option>${['comprehension', 'programme', 'groupe', 'complete'].map((id) => `<option value="${id}"${filters.plan === id ? ' selected' : ''}>${esc(planById(id).name)}</option>`).join('')}</select>
+    ${isProf() ? '' : `<select id="f-plan" aria-label="Formule"><option value="">Toutes les formules</option><option value="none"${filters.plan === 'none' ? ' selected' : ''}>Accès gratuit</option>${['comprehension', 'programme', 'groupe', 'complete'].map((id) => `<option value="${id}"${filters.plan === id ? ' selected' : ''}>${esc(planById(id).name)}</option>`).join('')}</select>`}
   </div>
-  <div class="card adm-table-wrap"><table class="adm-table"><thead><tr><th>Élève</th><th>Objectif</th><th>Niveau</th><th>Formule</th><th>Examen</th><th>Travail</th><th>Activité</th><th>Statut</th></tr></thead>
-  <tbody>${list.length ? studentRows(list) : '<tr><td colspan="8" class="trend-empty">Aucun élève ne correspond.</td></tr>'}</tbody></table></div>`;
+  <div class="card adm-table-wrap"><table class="adm-table"><thead><tr><th>Élève</th><th>Objectif</th><th>Niveau</th>${isProf() ? '' : '<th>Formule</th>'}<th>Examen</th><th>Travail</th><th>Activité</th><th>Statut</th></tr></thead>
+  <tbody>${list.length ? studentRows(list) : `<tr><td colspan="8" class="trend-empty">${isProf() && !STUDENTS.length ? 'Vos élèves apparaîtront ici dès leur première réservation avec vous.' : 'Aucun élève ne correspond.'}</td></tr>`}</tbody></table></div>`;
 }
 
 function plans() {
@@ -132,20 +136,25 @@ function plans() {
   </article>`; }).join('')}</div>` : '<div class="empty"><p>Aucun élève n’a encore choisi de formule.</p></div>'}`;
 }
 
+const cardOf = (email) => EXAMS?.examiners.find((e) => e.email === email);
 function team() {
+  const free = (EXAMS?.examiners || []).filter((e) => !e.email);
   return `<div class="page-head"><span class="eyebrow-sm">Équipe et accès</span><h1>Donner un accès</h1><p>Inscrivez l’adresse e-mail d’un membre de l’équipe. Il se connecte avec cette adresse (Google ou code e-mail) et accède à l’espace avec les droits choisis.</p></div>
   <form class="card invite" id="invite" novalidate>
     <div class="invite__row"><div class="pf-field"><label for="inv-email">Adresse e-mail</label><input id="inv-email" type="email" placeholder="prenom@gmail.com" required></div>
     <div class="pf-field"><label for="inv-role">Rôle</label><select id="inv-role" class="cx-select">${(ME.role === 'owner' ? ['professeur', 'assistante', 'admin'] : ['professeur', 'assistante']).map((r) => `<option value="${r}">${ROLES[r]}</option>`).join('')}</select></div></div>
-    <fieldset class="perm-set"><legend>Droits (préréglés selon le rôle, ajustables)</legend>${PERMS.map(([k, l]) => `<label class="pf-switch"><input type="checkbox" data-perm="${k}"${ROLE_PERMS.professeur[k] ? ' checked' : ''}><span>${l}</span></label>`).join('')}</fieldset>
+    <div id="inv-prof"><div class="invite__row"><div class="pf-field"><label for="inv-ex">Fiche du professeur</label><select id="inv-ex" class="cx-select"><option value="">Choisir…</option>${free.map((e) => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('')}<option value="new">+ Nouveau professeur</option></select></div>
+      <div class="pf-field" id="inv-name-f" hidden><label for="inv-name">Nom affiché aux élèves</label><input id="inv-name" maxlength="40" placeholder="Prénom" autocomplete="off"></div></div>
+      <div class="invite__info"><b>Ce qu’il verra</b><ul><li>ses séances, ses horaires et sa fiche</li><li>les élèves qui ont réservé avec lui, et leurs productions à corriger</li></ul><b>Ce qu’il ne verra pas</b><ul class="is-no"><li>les autres professeurs, leurs élèves et leurs séances</li><li>les formules, l’équipe et les accès</li></ul></div></div>
+    <fieldset class="perm-set" id="inv-perms" hidden><legend>Droits (préréglés selon le rôle, ajustables)</legend>${PERMS.map(([k, l]) => `<label class="pf-switch"><input type="checkbox" data-perm="${k}"${ROLE_PERMS.professeur[k] ? ' checked' : ''}><span>${l}</span></label>`).join('')}</fieldset>
     <p class="lt-error" id="inv-err" hidden role="alert"></p>
     <button type="submit" class="btn">Donner l’accès</button>
   </form>
   <div id="share" class="card share" hidden></div>
   <section class="card" style="margin-top:14px" aria-labelledby="tm-t"><div class="card__head"><h2 id="tm-t">Membres</h2><span class="pill">${TEAM.length}</span></div>
-  <ul class="members">${TEAM.map((t) => `<li><span class="avatar avatar--sm">${initial(t.email)}</span><div><b>${esc(t.email)}</b><small>${esc(ROLES[t.role])} · ${t.accepted_at ? 'actif depuis ' + rel(new Date(t.accepted_at)) : 'invitation en attente'}</small>
-    ${t.role !== 'owner' ? `<span class="chips-mini">${PERMS.filter(([k]) => ({ ...ROLE_PERMS[t.role], ...(t.perms || {}) })[k]).map(([, l]) => `<i>${esc(l.split(' ').slice(0, 2).join(' '))}</i>`).join('')}</span>` : ''}</div>
-    ${t.role !== 'owner' && (ME.role === 'owner' || t.role !== 'admin') ? `<div class="members__act"><button type="button" class="cx-link" data-share="${esc(t.email)}">Lien</button><button type="button" class="cx-link is-danger" data-remove="${esc(t.email)}">Retirer</button></div>` : ''}</li>`).join('')}</ul></section>`;
+  <ul class="members">${TEAM.map((t) => `<li><span class="avatar avatar--sm">${initial(t.email)}</span><div><b>${esc(t.email)}</b><small>${esc(ROLES[t.role])}${cardOf(t.email) ? ` · fiche ${esc(cardOf(t.email).name)}` : ''} · ${t.accepted_at ? 'actif depuis ' + rel(new Date(t.accepted_at)) : 'invitation en attente'}</small>
+    ${t.role === 'professeur' ? (cardOf(t.email) ? '<span class="chips-mini"><i>Ses séances</i><i>Ses élèves</i><i>Leurs corrections</i></span>' : '<span class="lt-error">Pas encore relié à une fiche : il ne voit aucun élève.</span>') : t.role !== 'owner' ? `<span class="chips-mini">${PERMS.filter(([k]) => ({ ...ROLE_PERMS[t.role], ...(t.perms || {}) })[k]).map(([, l]) => `<i>${esc(l.split(' ').slice(0, 2).join(' '))}</i>`).join('')}</span>` : ''}</div>
+    ${t.role !== 'owner' && (ME.role === 'owner' || t.role !== 'admin') ? `<div class="members__act">${t.role === 'professeur' && !cardOf(t.email) ? `<button type="button" class="cx-link" data-link="${esc(t.email)}">Relier</button>` : ''}<button type="button" class="cx-link" data-share="${esc(t.email)}">Lien</button><button type="button" class="cx-link is-danger" data-remove="${esc(t.email)}">Retirer</button></div>` : ''}</li>`).join('')}</ul></section>`;
 }
 
 /* ---------------- Fiche élève ---------------- */
@@ -251,7 +260,7 @@ function render() {
   view = (location.hash.slice(1) || home);
   if (home === 'seances' && ['overview', 'students', 'plans'].includes(view)) view = home;
   if (view === 'seances' && !EXAMS) view = 'overview';
-  if (view === 'team' && !ME.perms.equipe) view = 'overview';
+  if ((view === 'team' && !ME.perms.equipe) || (view === 'plans' && isProf())) view = 'overview';
   shell();
   mountBell(document.querySelector('#adm-side .side__me-top'), { staff: true });
   mountBell(document.getElementById('adm-top'), { staff: true });
@@ -282,20 +291,32 @@ function wire(main) {
   const inv = main.querySelector('#invite');
   if (inv) {
     const role = inv.querySelector('#inv-role');
-    role.addEventListener('change', () => inv.querySelectorAll('[data-perm]').forEach((c) => { c.checked = !!ROLE_PERMS[role.value][c.dataset.perm]; }));
+    const pick = inv.querySelector('#inv-ex'), nameF = inv.querySelector('#inv-name-f');
+    const sync = () => { const prof = role.value === 'professeur'; inv.querySelector('#inv-prof').hidden = !prof; inv.querySelector('#inv-perms').hidden = prof; inv.querySelectorAll('[data-perm]').forEach((c) => { c.checked = !!ROLE_PERMS[role.value][c.dataset.perm]; }); };
+    role.addEventListener('change', sync); sync();
+    pick.addEventListener('change', () => { nameF.hidden = pick.value !== 'new'; if (!nameF.hidden) nameF.querySelector('input').focus(); });
+    main.querySelectorAll('[data-link]').forEach((b) => b.addEventListener('click', () => { inv.querySelector('#inv-email').value = b.dataset.link; role.value = 'professeur'; sync(); inv.scrollIntoView({ block: 'start', behavior: 'smooth' }); pick.focus({ preventScroll: true }); }));
     inv.addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = inv.querySelector('#inv-email').value.trim().toLowerCase(), err = inv.querySelector('#inv-err');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Adresse e-mail invalide.'; err.hidden = false; return; }
+      const prof = role.value === 'professeur', name = inv.querySelector('#inv-name').value.trim(), btn = inv.querySelector('[type=submit]');
+      if (prof && !pick.value) { err.textContent = 'Choisissez la fiche du professeur, ou « Nouveau professeur ».'; err.hidden = false; pick.focus(); return; }
+      if (prof && pick.value === 'new' && name.length < 2) { err.textContent = 'Indiquez le nom du professeur.'; err.hidden = false; return; }
       const perms = {}; inv.querySelectorAll('[data-perm]').forEach((c) => { perms[c.dataset.perm] = c.checked; });
-      try { await rpc('team_upsert', { member_email: email, member_role: role.value, member_perms: perms }); TEAM = await rpc('team_list'); render(); share(email); }
-      catch (x) { err.textContent = x.message; err.hidden = false; }
+      btn.disabled = true; err.hidden = true;
+      try {
+        if (prof) { await rpc('team_add_professor', { member_email: email, p_examiner: pick.value === 'new' ? null : pick.value, p_name: name || null }); EXAMS = await loadExams(rpc); }
+        else await rpc('team_upsert', { member_email: email, member_role: role.value, member_perms: perms });
+        TEAM = await rpc('team_list'); render(); share(email);
+      }
+      catch (x) { btn.disabled = false; err.textContent = { 'fiche deja reliee': 'Cette fiche est déjà reliée à une autre adresse.', 'nom invalide': 'Le nom doit avoir entre 2 et 40 lettres.', 'adresse invalide': 'Adresse e-mail invalide.' }[x.message] || x.message; err.hidden = false; }
     });
   }
   main.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', () => share(b.dataset.share)));
   main.querySelectorAll('[data-remove]').forEach((b) => b.addEventListener('click', async () => {
     if (!confirm(`Retirer l’accès de ${b.dataset.remove} ?`)) return;
-    try { await rpc('team_remove', { member_email: b.dataset.remove }); TEAM = await rpc('team_list'); render(); } catch (x) { alert(x.message); }
+    try { await rpc('team_remove', { member_email: b.dataset.remove }); EXAMS = await loadExams(rpc); TEAM = await rpc('team_list'); render(); } catch (x) { alert(x.message); }
   }));
 }
 
@@ -303,7 +324,8 @@ function wire(main) {
 function share(email) {
   const box = document.getElementById('share'); if (!box) return;
   const link = new URL('admin.html', location.href).href;
-  const msg = `Bonjour, je vous ai donné accès à l’espace équipe de TCF Club. Connectez-vous avec l’adresse ${email} (avec Google ou le code reçu par e-mail) ici : ${link}`;
+  const card = cardOf(email);
+  const msg = `Bonjour${card ? ' ' + card.name : ''}, je vous ai donné accès à ${card ? 'votre espace professeur' : 'l’espace équipe'} TCF Club. Connectez-vous avec l’adresse ${email} (avec Google ou le code reçu par e-mail) ici : ${link}`;
   box.hidden = false;
   box.innerHTML = `<h2>Accès donné à ${esc(email)}</h2><p class="note-small">Envoyez-lui ce message :</p><p class="share__msg">${esc(msg)}</p>
     <div class="plan-row__actions"><button type="button" class="btn btn--sm" id="copy">Copier le message</button><a class="btn btn--sm btn--outline" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Envoyer sur WhatsApp</a><a class="btn btn--sm btn--outline" href="mailto:${esc(email)}?subject=${encodeURIComponent('Votre accès à l’espace équipe TCF Club')}&body=${encodeURIComponent(msg)}">Envoyer par e-mail</a></div>`;
