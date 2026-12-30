@@ -160,9 +160,9 @@ html[data-theme="dark"] .rs-soon__cal i { background: #22364D; }
 .hz-chip { display: inline-grid; justify-items: start; gap: 1px; min-height: 48px; padding: 6px 14px; border-radius: 14px; border: 1.5px solid var(--grey-200); background: var(--white); color: var(--ink); font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; transition: transform .15s, background .2s, border-color .2s; }
 .hz-chip small { font-weight: 500; font-size: 12px; color: var(--grey-500); }
 .hz-chip:hover { border-color: var(--blue); } .hz-chip:active { transform: scale(.96); }
-.hz-chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; animation: hz-pop .3s var(--ease); } .hz-chip[aria-pressed="true"] small { color: rgba(255,255,255,.8); }
+.hz-chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; } .hz-chip.is-new { animation: hz-pop .3s var(--ease); } .hz-chip[aria-pressed="true"] small { color: rgba(255,255,255,.8); }
 .hz-chip.is-plus { border-style: dashed; color: var(--blue); align-content: center; }
-.hz__x { animation: hz-in .3s var(--ease) both; }
+.hz__x.is-new { animation: hz-in .3s var(--ease) both; }
 .hz-state { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--grey-100); font-size: 13px; font-weight: 600; color: var(--grey-700, #3B4A5C); }
 .hz-state.is-busy { background: var(--blue-50); color: var(--blue); } .hz-state.is-busy::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: hz-spin .7s linear infinite; }
 .hz-state.is-ok { background: #E8F6EE; color: #146C3C; animation: hz-pop .3s var(--ease); } .hz-ok { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #1F9D55; color: #fff; font-size: 11px; }
@@ -196,3 +196,13 @@ html[data-theme="dark"] .hz-demo { background: linear-gradient(135deg, #12263C, 
 html[data-theme="dark"] .hz-state { background: #22364D; color: #C9D6E3; } html[data-theme="dark"] .hz-state.is-ok { background: #12301F; color: #8FE0B0; }
 html[data-theme="dark"] .hz-demo ol { color: #C9D6E3; }
 @media (prefers-reduced-motion: reduce) { .hz-demo *, .hz-chip, .hz-state { animation: none !important; } .hz-demo__copy, .hz-demo__saved { opacity: 1; } .hz-demo__hand { display: none; } }
+
+/* Horaires : jour fermé, prochaine étape */
+.hz li > b { display: flex; align-items: baseline; gap: 8px; } .hz li > b small { font-weight: 500; font-size: 13px; } .hz li:not(.is-open) > b { color: var(--grey-500); }
+@media (min-width: 768px) { .hz li > b { display: grid; gap: 0; } }
+.hz-chip:focus-visible, .hz__x select:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.hz-state .cx-btn { min-height: 32px; margin-left: 4px; color: inherit; text-decoration: underline; }
+.hz-next { display: grid; justify-items: start; gap: 8px; animation: hz-in .35s var(--ease) both; } .hz-next p { font-size: 14.5px; }
+@media (prefers-reduced-motion: reduce) { .hz-next, .hz__x { animation: none !important; } }
+#hz-week .card__head { flex-wrap: wrap; gap: 8px 12px; } .hz-ok { flex: none; }
+.hz-demo ol { list-style: decimal; }

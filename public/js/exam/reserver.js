@@ -30,6 +30,7 @@ function days() {
   for (let i = 0; i <= n; i += 1) { const d = new Date(Date.now() + i * 86400000); out.push([dayKeyOf(d), d]); }
   return out;
 }
+const canMove = () => !!upcoming && new Date(upcoming.starts_at) - Date.now() > C.rules.change_h * 3600000;
 const total = () => C.examiners.reduce((n, e) => n + e.slots.length, 0);
 
 /* ---------------- Morceaux ---------------- */
@@ -62,11 +63,15 @@ function sideHTML(A) {
       <ul class="rs-facts"><li>${ic.cal}<span><b>${esc(dayLong(sel.start))}</b></span></li><li>${ic.clock}<span><b>${esc(time(sel.start))} – ${esc(time(endAt))}</b><small>${T('heure de', 'time in')} ${esc(tzCity())}</small></span></li><li>${ic.video}<span>${T('En visio, lien dans « Mes séances »', 'By video, link in “My sessions”')}</span></li></ul>`
       : `<p class="rs-hint">${T('Choisissez un jour, puis une heure.', 'Choose a day, then a time.')}</p>
       <ul class="rs-facts"><li>${ic.clock}<span>${T('40 minutes en visio', '40 minutes by video')}</span></li><li>${ic.check}<span>${T('Deux simulations de l’épreuve orale', 'Two simulations of the speaking test')}</span></li><li>${ic.check}<span>${T('Retour détaillé et NCLC estimé', 'Detailed feedback and estimated CLB')}</span></li></ul>`}
-    ${moving || !e ? '' : `<label class="rs-note" for="note">${T('Un message pour votre examinateur', 'A message for your examiner')} <small>(${T('facultatif', 'optional')})</small><textarea id="note" rows="3" maxlength="600" placeholder="${T('Ex. : je bloque sur la tâche 3.', 'E.g. I struggle with task 3.')}">${esc(store.get())}</textarea></label>`}
+    ${moving || upcoming || !e ? '' : `<label class="rs-note" for="note">${T('Un message pour votre examinateur', 'A message for your examiner')} <small>(${T('facultatif', 'optional')})</small><textarea id="note" rows="3" maxlength="600" placeholder="${T('Ex. : je bloque sur la tâche 3.', 'E.g. I struggle with task 3.')}">${esc(store.get())}</textarea></label>`}
     <p class="lt-error" id="err" role="alert" hidden></p>
-    <button type="button" class="btn btn--lg btn--block" id="go"${e ? '' : ' disabled'}>${moving ? T('Déplacer ma séance', 'Move my session') : T('Confirmer ma séance', 'Confirm my session')}</button>
+    ${upcoming && !moving
+      ? (canMove() ? `<button type="button" class="btn btn--lg btn--block" id="swap"${e ? '' : ' disabled'}>${T('Déplacer ma séance ici', 'Move my session here')}</button>` : `<a class="btn btn--lg btn--block" href="mes-seances.html">${T('Voir ma séance', 'See my session')}</a>`)
+      : `<button type="button" class="btn btn--lg btn--block" id="go"${e ? '' : ' disabled'}>${moving ? T('Déplacer ma séance', 'Move my session') : T('Confirmer ma séance', 'Confirm my session')}</button>`}
     <p class="rs-rule">${sel.start && new Date(sel.start) - Date.now() < 24 * 3600000 ? T('Cette séance commence dans moins de 24 h : vous ne pourrez plus la déplacer ni l’annuler.', 'This session starts in less than 24 h: you will not be able to move or cancel it.') : T('Report ou annulation possible jusqu’à 24 h avant.', 'Reschedule or cancel up to 24 h before.')}</p>`;
 }
+
+const bannerHTML = () => `${upcoming && !moving ? `<div class="rs-banner">${face(upcoming.examiner, 'is-sm')}<p><b>${T('Vous avez déjà une séance', 'You already have a session')}</b> ${esc(dayLong(upcoming.starts_at))}, ${esc(time(upcoming.starts_at))}.</p><a class="btn btn--sm btn--outline" href="mes-seances.html">${T('Voir ma séance', 'See my session')}</a></div>` : ''}`;
 
 /* ---------------- Rendu ---------------- */
 function render(focusTimes) {
@@ -78,7 +83,7 @@ function render(focusTimes) {
   const whoLeft = root.querySelector('.rs-who')?.scrollLeft || 0;
   root.innerHTML = `<div class="rs-head"><h1>${moving ? T('Déplacer votre séance', 'Move your session') : T('Réservez votre examen blanc oral', 'Book your mock speaking test')}</h1>
       <p>${T('En visio, avec un examinateur. Choisissez l’horaire qui vous arrange.', 'By video, with an examiner. Choose the time that suits you.')}${C.demo ? ` <span class="demo-badge">${T('Horaires d’exemple', 'Sample times')}</span>` : ''}</p></div>
-    ${upcoming && !moving ? `<div class="rs-banner">${face(upcoming.examiner, 'is-sm')}<p><b>${T('Vous avez déjà une séance', 'You already have a session')}</b> ${esc(dayLong(upcoming.starts_at))}, ${esc(time(upcoming.starts_at))}.</p><a class="btn btn--sm btn--outline" href="mes-seances.html">${T('Voir ma séance', 'See my session')}</a></div>` : ''}
+    ${bannerHTML()}
     <div class="rs-grid"><section class="rs-main" aria-label="${T('Horaires', 'Times')}">
       ${whoHTML()}
       <div class="rs-month"><b id="month"></b><span>${T('Heure de', 'Time in')} ${esc(tzCity())}</span></div>
@@ -111,8 +116,9 @@ function wire() {
   on('[data-scroll]', (b) => document.getElementById('strip').scrollBy({ left: Number(b.dataset.scroll) * 320, behavior: 'smooth' }));
   document.getElementById('note')?.addEventListener('input', (e) => store.set(e.target.value));
   document.getElementById('go')?.addEventListener('click', confirm);
+  document.getElementById('swap')?.addEventListener('click', () => { moving = upcoming; render('#go'); url(); });
   document.getElementById('bar-go')?.addEventListener('click', () => document.getElementById('side').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
-  const bar = root.querySelector('.rs-bar'), go = document.getElementById('go');
+  const bar = root.querySelector('.rs-bar'), go = document.getElementById('go') || document.getElementById('swap');
   if (bar && go && 'IntersectionObserver' in window) new IntersectionObserver(([x]) => bar.classList.toggle('is-off', x.isIntersecting)).observe(go);
 }
 function url(extra = {}) {
@@ -164,11 +170,11 @@ function done(b) {
 
 function emptyState() {
   const n = C.examiners.length;
-  root.innerHTML = `<div class="rs-head"><h1>${T('Réservez votre examen blanc oral', 'Book your mock speaking test')}</h1></div>
+  root.innerHTML = `<div class="rs-head"><h1>${T('Réservez votre examen blanc oral', 'Book your mock speaking test')}</h1></div>${bannerHTML()}
   <section class="rs-empty rs-soon">
     <div class="rs-soon__cal" aria-hidden="true"><span></span><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="rs-stack is-big">${C.examiners.map((e, k) => `<span style="--k:${k}">${face(e)}</span>`).join('')}</div>
-    <h2>${T('Les premiers horaires arrivent bientôt', 'The first times are coming soon')}</h2>
+    <h2>${upcoming ? T('De nouveaux horaires arrivent bientôt', 'New times are coming soon') : T('Les premiers horaires arrivent bientôt', 'The first times are coming soon')}</h2>
     <p>${n ? T(`${n} examinateur${n > 1 ? 's' : ''} prépare${n > 1 ? 'nt' : ''} leur agenda.`, `${n} examiner${n > 1 ? 's are' : ' is'} setting up their calendar.`) + ' ' : ''}${T('Laissez-nous vous prévenir dès qu’une séance est réservable.', 'Let us tell you as soon as a session can be booked.')}</p>
     <div class="rs-soon__act" id="wl"><button type="button" class="btn btn--lg" id="wl-go" disabled>${T('Me prévenir', 'Notify me')}</button></div>
     <ul class="rs-facts rs-soon__facts"><li>${ic.clock}<span>${T('40 minutes en visio', '40 minutes by video')}</span></li><li>${ic.check}<span>${T('Deux simulations de l’épreuve orale', 'Two simulations of the speaking test')}</span></li><li>${ic.check}<span>${T('Retour détaillé et NCLC estimé', 'Detailed feedback and estimated CLB')}</span></li></ul>
@@ -187,9 +193,12 @@ function emptyState() {
     try {
       const { getUser } = await import('../app/auth.js');
       if (!(await getUser())) { location.href = 'connexion.html?next=' + encodeURIComponent('reserver.html?wl=1'); return; }
-      await waitJoin(true); paint(true);
+      await waitJoin(true); paint(true); box.nextElementSibling?.classList.contains('rs-done__push') && box.nextElementSibling.remove();
       import('../app/notify.js').then((m) => { const d = document.createElement('div'); d.className = 'rs-done__push'; box.after(d); m.pushCTA(d, { text: T('Activez les notifications sur ce téléphone pour être prévenu tout de suite.', 'Turn on notifications on this phone to hear right away.') }); }).catch(() => {});
-    } catch (e) { b.disabled = false; }
+    } catch (e) {
+      b.disabled = false; box.querySelector('.lt-error')?.remove();
+      b.insertAdjacentHTML('afterend', `<p class="lt-error" role="alert">${esc(errorText(e))}</p>`);
+    }
   };
   (async () => { const on = maybeLogged() ? await waitStatus() : false; if (!on && Q.get('wl') === '1' && maybeLogged()) { history.replaceState(null, '', 'reserver.html'); await join.call(null).catch(() => {}); return; } paint(on); })();
 }
