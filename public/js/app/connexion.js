@@ -10,7 +10,8 @@ import { LIVE } from './backend-config.js';
 
 const root = document.getElementById('cx');
 const params = new URLSearchParams(location.search);
-const next = (params.get('next') || 'tableau-de-bord.html').replace(/^\/+/, '');
+/* L'hébergeur retire « .html » des adresses : on le remet pour revenir à la bonne page */
+const next = (params.get('next') || 'tableau-de-bord.html').replace(/^\/+/, '').replace(/^([a-z0-9-]+)(?=\?|$)/i, '$1.html');
 const safeNext = /^[a-z0-9-]+\.html(\?[^#]*)?$/i.test(next) ? next : 'tableau-de-bord.html';
 const forTeam = safeNext.startsWith('admin.html');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
