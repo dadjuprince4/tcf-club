@@ -21,7 +21,7 @@ export async function loadExams(rpc) { try { S = await rpc('staff_exam_state'); 
 export const examTodo = () => (S ? S.bookings.filter((b) => b.status === 'confirmee' && new Date(b.ends_at) < new Date()).length : 0);
 export const examNext = () => (S ? S.bookings.filter((b) => b.status === 'confirmee' && new Date(b.ends_at) > new Date()) : []);
 const ex = (id) => S.examiners.find((e) => e.id === id) || {};
-const say = (e) => ({ 'lien ou contenu invalide': 'Lien refusé : collez un lien Google Meet, Zoom ou Teams qui commence par https://.', 'adresse deja utilisee': 'Cette adresse est déjà celle d’un autre examinateur.', 'adresse invalide': 'Adresse e-mail invalide.', 'horaires invalides': 'Vérifiez les horaires : la fin doit être après le début.', 'retour vide': 'Écrivez un retour pour l’élève.' }[Object.keys({ 'lien ou contenu invalide': 1, 'adresse deja utilisee': 1, 'adresse invalide': 1, 'horaires invalides': 1, 'retour vide': 1 }).find((k) => e.message.includes(k))] || e.message);
+const say = (e) => ({ 'lien ou contenu invalide': 'Lien refusé : collez un lien Google Meet, Zoom ou Teams qui commence par https://.', 'adresse deja utilisee': 'Cette adresse est déjà celle d’un autre examinateur.', 'adresse invalide': 'Adresse e-mail invalide.', 'horaires invalides': 'Le serveur a refusé ces horaires. Réessayez dans un instant ; si le message revient, prévenez l’administrateur.', 'retour vide': 'Écrivez un retour pour l’élève.' }[Object.keys({ 'lien ou contenu invalide': 1, 'adresse deja utilisee': 1, 'adresse invalide': 1, 'horaires invalides': 1, 'retour vide': 1 }).find((k) => e.message.includes(k))] || e.message);
 async function reload() { await loadExams(ctx.rpc); draw(); ctx.refresh(); }
 
 /* ---------------- Séances ---------------- */
@@ -119,10 +119,17 @@ function wire(box) {
   on('[data-add]', (b) => { const k = Number(b.dataset.add), last = draft.rows.filter((r) => r.weekday === k).map((r) => r.end).sort().at(-1); const start = last && last < '21:00' ? last : last ? '05:00' : '09:00'; const h = Number(start.slice(0, 2)); draft.rows.push({ weekday: k, start, end: `${String(Math.min(23, h + 3)).padStart(2, '0')}:00` }); touch(); });
   on('[data-del]', (b) => { draft.rows.splice(Number(b.dataset.del), 1); touch(); });
   on('#hz-copy', () => { const m = draft.rows.filter((r) => r.weekday === 0); draft.rows = [...draft.rows.filter((r) => r.weekday === 0 || r.weekday > 4), ...[1, 2, 3, 4].flatMap((d) => m.map((r) => ({ ...r, weekday: d })))]; touch(); });
-  box.querySelectorAll('.hz select').forEach((s) => s.addEventListener('change', () => { draft.rows[Number(s.dataset.i)][s.dataset.k] = s.value; touch(); }));
+  box.querySelectorAll('.hz select').forEach((s) => s.addEventListener('change', () => {
+    const r = draft.rows[Number(s.dataset.i)], add = (t, m) => { const [h, k] = t.split(':').map(Number), x = Math.min(23 * 60, Math.max(5 * 60, h * 60 + k + m)); return `${String(Math.floor(x / 60)).padStart(2, '0')}:${String(x % 60).padStart(2, '0')}`; };
+    r[s.dataset.k] = s.value;
+    /* Fin toujours après le début : on décale l'autre heure automatiquement */
+    if (r.end <= r.start) { if (s.dataset.k === 'start') r.end = add(r.start, 60); else r.start = add(r.end, -60); }
+    if (r.end <= r.start) { r.start = '22:00'; r.end = '23:00'; }
+    touch();
+  }));
   on('#hz-save', async (b) => {
     const err = $('#hz-err'); b.disabled = true;
-    try { if (draft.rows.some((r) => r.end <= r.start)) throw new Error('horaires invalides'); await ctx.rpc('staff_exam_availability', { p_examiner: who, p_rows: draft.rows.map(({ weekday, start, end }) => ({ weekday, start, end })) }); draft = null; ctx.toast('Horaires enregistrés.'); await reload(); }
+    try { const bad = draft.rows.find((r) => r.end <= r.start); if (bad) throw new Error(`${DAYS[bad.weekday]} : la fin (${hh(bad.end)}) doit être après le début (${hh(bad.start)}).`); await ctx.rpc('staff_exam_availability', { p_examiner: who, p_rows: draft.rows.map(({ weekday, start, end }) => ({ weekday, start, end })) }); draft = null; ctx.toast('Horaires enregistrés.'); await reload(); }
     catch (e) { err.textContent = say(e); err.hidden = false; b.disabled = false; }
   });
   const off = async (d, v) => { if (!leave()) return; draft = null; try { await ctx.rpc('staff_exam_day_off', { p_examiner: who, p_day: d, p_off: v }); await reload(); } catch (e) { window.alert(say(e)); } };
