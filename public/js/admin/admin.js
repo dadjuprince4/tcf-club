@@ -239,7 +239,7 @@ function wireCorrections(main) {
     if (!blob && !text.trim()) { err.textContent = 'Ajoutez un retour vocal ou un commentaire écrit.'; err.hidden = false; return; }
     send.disabled = true; send.textContent = 'Envoi…';
     try {
-      else { await staffCorrect(sub, { text, blob, nclc }); SUBS = await loadSubs(); }
+      await staffCorrect(sub, { text, blob, nclc }); SUBS = await loadSubs();
       corrOpen = null; toast('Correction envoyée à l’élève.'); render();
     } catch (ex) { send.disabled = false; send.textContent = 'Envoyer la correction'; err.textContent = ex.message || 'Envoi impossible.'; err.hidden = false; }
   });
