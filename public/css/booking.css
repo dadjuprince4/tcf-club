@@ -153,3 +153,46 @@ html[data-theme="dark"] .rs-soon__ok { background: #12301F; color: #8FE0B0; }
 html[data-theme="dark"] .rs-soon__facts { background: #16283D; }
 html[data-theme="dark"] .rs-soon__cal i { background: #22364D; }
 @media (prefers-reduced-motion: reduce) { .rs-soon, .rs-soon *, .rs-soon__cal { animation: none !important; } }
+
+/* Horaires simplifiés : plages toutes prêtes, enregistrement automatique, mode d'emploi animé */
+.hz__r { display: grid; gap: 8px; }
+.hz__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.hz-chip { display: inline-grid; justify-items: start; gap: 1px; min-height: 48px; padding: 6px 14px; border-radius: 14px; border: 1.5px solid var(--grey-200); background: var(--white); color: var(--ink); font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; transition: transform .15s, background .2s, border-color .2s; }
+.hz-chip small { font-weight: 500; font-size: 12px; color: var(--grey-500); }
+.hz-chip:hover { border-color: var(--blue); } .hz-chip:active { transform: scale(.96); }
+.hz-chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; animation: hz-pop .3s var(--ease); } .hz-chip[aria-pressed="true"] small { color: rgba(255,255,255,.8); }
+.hz-chip.is-plus { border-style: dashed; color: var(--blue); align-content: center; }
+.hz__x { animation: hz-in .3s var(--ease) both; }
+.hz-state { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--grey-100); font-size: 13px; font-weight: 600; color: var(--grey-700, #3B4A5C); }
+.hz-state.is-busy { background: var(--blue-50); color: var(--blue); } .hz-state.is-busy::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: hz-spin .7s linear infinite; }
+.hz-state.is-ok { background: #E8F6EE; color: #146C3C; animation: hz-pop .3s var(--ease); } .hz-ok { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #1F9D55; color: #fff; font-size: 11px; }
+.hz-state.is-err { background: var(--red-50); color: var(--red); }
+.hz-help { margin-bottom: 12px; }
+.hz-demo { position: relative; display: grid; gap: 18px; margin-bottom: 14px; background: linear-gradient(135deg, var(--blue-50), var(--white)); border-color: var(--blue-100, #D6E4F3); animation: hz-in .4s var(--ease) both; }
+.hz-demo__x { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--grey-500); cursor: pointer; } .hz-demo__x:hover { background: var(--grey-100); }
+.hz-demo h2 { margin: 4px 0 8px; font-size: 1.125rem; }
+.hz-demo ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--grey-700, #3B4A5C); font-size: 14px; }
+.hz-demo__scene { position: relative; display: grid; gap: 10px; padding: 14px; border-radius: 16px; background: var(--white); border: 1px solid var(--grey-100); overflow: hidden; min-height: 168px; }
+.hz-demo__day { display: grid; gap: 6px; } .hz-demo__day b { font-size: 13px; color: var(--ink); }
+.hz-demo__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.hz-demo__chips span { display: inline-grid; padding: 5px 10px; border-radius: 10px; border: 1.5px solid var(--grey-200); font-size: 12px; font-weight: 600; color: var(--ink); background: var(--white); }
+.hz-demo__chips small { font-weight: 500; font-size: 10.5px; color: var(--grey-500); }
+.hz-demo__chips .c1 { animation: hz-d1 9s infinite; } .hz-demo__chips .c2 { animation: hz-d2 9s infinite; }
+.hz-demo__copy { animation: hz-d3 9s infinite; } .hz-demo__copy .c3 { background: var(--blue); border-color: var(--blue); color: #fff; }
+.hz-demo__saved { position: absolute; right: 12px; bottom: 12px; padding: 4px 10px; border-radius: 999px; background: #E8F6EE; color: #146C3C; font-size: 12px; font-weight: 700; animation: hz-d4 9s infinite; }
+.hz-demo__hand { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: rgba(200,32,47,.85); box-shadow: 0 0 0 6px rgba(200,32,47,.2); animation: hz-hand 9s infinite; pointer-events: none; }
+@keyframes hz-hand { 0% { left: 70%; top: 80%; opacity: 0; } 8% { opacity: 1; } 14%, 20% { left: 40px; top: 46px; } 17% { transform: scale(.7); } 20% { transform: scale(1); } 32%, 38% { left: 120px; top: 46px; } 35% { transform: scale(.7); } 38% { transform: scale(1); } 55% { left: 70%; top: 80%; opacity: 1; } 62%, 100% { opacity: 0; left: 70%; top: 80%; } }
+@keyframes hz-d1 { 0%, 17% { background: var(--white); color: var(--ink); border-color: var(--grey-200); } 18%, 92% { background: var(--blue); color: #fff; border-color: var(--blue); } }
+@keyframes hz-d2 { 0%, 35% { background: var(--white); color: var(--ink); border-color: var(--grey-200); } 36%, 92% { background: var(--blue); color: #fff; border-color: var(--blue); } }
+@keyframes hz-d3 { 0%, 45% { opacity: 0; transform: translateY(8px); } 50%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes hz-d4 { 0%, 56% { opacity: 0; transform: scale(.7); } 60%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes hz-pop { 50% { transform: scale(1.06); } }
+@keyframes hz-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes hz-spin { to { transform: rotate(360deg); } }
+@media (min-width: 900px) { .hz-demo { grid-template-columns: 1.2fr 1fr; align-items: center; } }
+html[data-theme="dark"] .hz-chip, html[data-theme="dark"] .hz-demo__scene, html[data-theme="dark"] .hz-demo__chips span { background: #16283D; border-color: #2A4058; color: #E6EDF5; }
+html[data-theme="dark"] .hz-chip[aria-pressed="true"], html[data-theme="dark"] .hz-demo__copy .c3 { background: #2A6AAE; border-color: #2A6AAE; }
+html[data-theme="dark"] .hz-demo { background: linear-gradient(135deg, #12263C, #0F1E30); border-color: #22364D; }
+html[data-theme="dark"] .hz-state { background: #22364D; color: #C9D6E3; } html[data-theme="dark"] .hz-state.is-ok { background: #12301F; color: #8FE0B0; }
+html[data-theme="dark"] .hz-demo ol { color: #C9D6E3; }
+@media (prefers-reduced-motion: reduce) { .hz-demo *, .hz-chip, .hz-state { animation: none !important; } .hz-demo__copy, .hz-demo__saved { opacity: 1; } .hz-demo__hand { display: none; } }
