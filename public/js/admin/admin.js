@@ -11,6 +11,7 @@ import { planById } from '../plans.js';
 import { demoStudents, demoTeam, demoSubmissions } from './demo.js';
 import { staffList, staffCorrect, audioUrl, recorderSupported, startRecorder } from '../app/corrections.js';
 import { mountBell, pushCTA } from '../app/notify.js';
+import { loadExams, examTodo, examNext, seancesView, mountSeances } from './seances.js';
 
 injectIcons();
 const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -21,7 +22,7 @@ const PERMS = [['eleves', 'Voir les élèves et leur progression'], ['contacts',
 const ROLE_PERMS = { admin: { eleves: true, contacts: true, formules: true, notes: true, corrections: true, equipe: true }, professeur: { eleves: true, contacts: true, formules: false, notes: true, corrections: true, equipe: false }, assistante: { eleves: true, contacts: true, formules: true, notes: true, corrections: false, equipe: false } };
 const PLAN_STATUS = { a_finaliser: ['À finaliser', 'pill--amber'], contacte: ['Contacté', 'pill--blue'], finalisee: ['Finalisée', 'pill--ok'], annulee: ['Annulée', ''] };
 const PROGRAMS = { ee: 'Entrée express', peq: 'Québec', pcp: 'Province', cit: 'Citoyenneté', pt: 'Permis', nsp: 'À préciser' };
-let ME = null, STUDENTS = [], TEAM = [], SUBS = [], view = 'overview', filters = { q: '', status: '', plan: '' }, corrTab = 'todo', corrOpen = null;
+let ME = null, STUDENTS = [], TEAM = [], SUBS = [], EXAMS = null, view = 'overview', filters = { q: '', status: '', plan: '' }, corrTab = 'todo', corrOpen = null;
 
 /* ---------------- Accès aux données ---------------- */
 async function rpc(name, args) {
@@ -32,7 +33,8 @@ async function rpc(name, args) {
   return data;
 }
 const demo = { students: demoStudents(), team: demoTeam(), notes: {} };
-function demoRpc(name, a = {}) {
+async function demoRpc(name, a = {}) {
+  if (name.startsWith('staff_exam_')) return (await import('../exam/demo.js')).call(name, a);
   if (name === 'staff_me') return { email: 'vous@tcfclub.ca', role: 'owner', perms: ROLE_PERMS.admin };
   if (name === 'staff_students') return demo.students;
   if (name === 'team_list') return demo.team;
@@ -70,7 +72,7 @@ const wa = (phone) => (phone ? 'https://wa.me/' + phone.replace(/[^\d]/g, '') : 
 function shell() {
   const can = ME.perms || {};
   const todo = SUBS.filter((x) => x.status !== 'corrigee').length;
-  const items = [['overview', 'Vue d’ensemble', 'home'], ['students', 'Élèves', 'users'], can.corrections ? ['corrections', 'Corrections', 'pen', todo] : null, can.formules || can.eleves ? ['plans', 'Formules', 'gift'] : null, can.equipe ? ['team', 'Équipe et accès', 'target'] : null].filter(Boolean);
+  const items = [can.eleves ? ['overview', 'Vue d’ensemble', 'home'] : null, can.eleves ? ['students', 'Élèves', 'users'] : null, EXAMS ? ['seances', 'Séances', 'video', examTodo()] : null, can.corrections ? ['corrections', 'Corrections', 'pen', todo] : null, can.formules || can.eleves ? ['plans', 'Formules', 'gift'] : null, can.equipe ? ['team', 'Équipe et accès', 'target'] : null].filter(Boolean);
   const soon = [['Cours de groupe', 'chat'], ['Communauté', 'chat']];
   document.getElementById('adm-side').innerHTML = `
     <div class="side__brand"><a class="brand" href="index.html"><img class="brand__logo" src="assets/brand/tcf-club-horizontal-compact-blanc.svg" alt="TCF Club" width="152" height="34"><img class="brand__sym" src="assets/brand/tcf-club-symbole.svg" alt="" aria-hidden="true" width="40" height="34"></a></div>
@@ -94,6 +96,7 @@ function overview() {
   const h = new Date().getHours();
   return `<div class="page-head fade-in"><span class="eyebrow-sm">${new Date().toLocaleDateString('fr-CA', { weekday: 'long', day: 'numeric', month: 'long' })}</span><h1>${h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' : 'Bonsoir'} !</h1><p>Ce qui demande votre attention aujourd’hui.</p></div>
   ${ME.perms.corrections && SUBS.some((x) => x.status !== 'corrigee') ? `<a class="corr-banner fade-in" href="#corrections"><span class="corr-banner__n">${SUBS.filter((x) => x.status !== 'corrigee').length}</span><span><b>Corrections en attente</b><small>Les élèves attendent votre retour (promis sous 48 h).</small></span>${icon('arrow')}</a>` : ''}
+  ${examNext().length || examTodo() ? `<a class="corr-banner fade-in" href="#seances"><span class="corr-banner__n">${examNext().length + examTodo()}</span><span><b>Séances en visio</b><small>${examNext().length} à venir${examTodo() ? ` · ${examTodo()} retour${examTodo() > 1 ? 's' : ''} à écrire` : ''}</small></span>${icon('arrow')}</a>` : ''}
   <div class="kpis kpis--4">
     <a class="kpi" href="#students"><span class="kpi__label">Élèves inscrits</span><span class="kpi__value">${S.length}</span><span class="kpi__sub">+${week} cette semaine</span></a>
     <a class="kpi" href="#students"><span class="kpi__label">Examens dans 30 jours</span><span class="kpi__value">${soonExam}</span><span class="kpi__sub">à accompagner de près</span></a>
@@ -260,17 +263,27 @@ function wireCorrections(main) {
 
 /* ---------------- Rendu et événements ---------------- */
 function render() {
-  view = (location.hash.slice(1) || 'overview');
+  const home = ME.perms.eleves || !EXAMS ? 'overview' : 'seances';
+  view = (location.hash.slice(1) || home);
+  if (home === 'seances' && ['overview', 'students', 'plans'].includes(view)) view = home;
+  if (view === 'seances' && !EXAMS) view = 'overview';
   if (view === 'team' && !ME.perms.equipe) view = 'overview';
   shell();
   mountBell(document.querySelector('#adm-side .side__me-top'), { staff: true });
   mountBell(document.getElementById('adm-top'), { staff: true });
   const main = document.getElementById('adm-main');
   if (view === 'corrections' && !ME.perms.corrections) view = 'overview';
-  main.innerHTML = { overview, students, plans, team, corrections }[view]?.() ?? overview();
+  main.innerHTML = { overview, students, plans, team, corrections, seances: seancesView }[view]?.() ?? overview();
   main.focus({ preventScroll: true });
   wire(main);
+  if (view === 'seances') mountSeances({ rpc, toast, refresh: () => shellOnly() });
   if (view === 'corrections') { wireCorrections(main); pushCTA(main.querySelector('#push-cta'), { staff: true }); }
+}
+
+function shellOnly() {
+  shell();
+  mountBell(document.querySelector('#adm-side .side__me-top'), { staff: true });
+  mountBell(document.getElementById('adm-top'), { staff: true });
 }
 
 function wire(main) {
@@ -334,6 +347,7 @@ window.addEventListener('hashchange', render);
     return;
   }
   STUDENTS = (await rpc('staff_students').catch(() => [])).map(enrich);
+  EXAMS = await loadExams(rpc);
   if (ME.perms.equipe) TEAM = await rpc('team_list').catch(() => []);
   if (ME.perms.corrections) SUBS = await loadSubs();
   render();

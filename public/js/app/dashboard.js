@@ -14,6 +14,7 @@ import { NCLC_MIN, nclcFor, nclcLabel } from './scoring.js';
 import { loadManifest } from './series/index.js';
 import { mountTour } from './tour.js';
 import { planById } from '../plans.js';
+import { mine as mySessions, T, face, dayLong, time as hourOf, untilText } from '../exam/data.js';
 
 const session = await boot();
 initShell(session);
@@ -27,6 +28,14 @@ const DAYS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dima
 const manifest = await loadManifest();
 const manifestCE = await loadManifest('ce');
 let SUBS = []; try { SUBS = await listMine(); } catch (e) { SUBS = []; }
+let SESSIONS = []; try { SESSIONS = await mySessions(); } catch (e) { SESSIONS = []; }
+/* Le NCLC donné par un examinateur en séance compte comme une évaluation de l'oral */
+SESSIONS.filter((x) => x.status === 'terminee' && x.nclc).forEach((x) => SUBS.push({ kind: 'eo', status: 'corrigee', nclc: x.nclc, corrected_at: x.ends_at }));
+function sessionHTML() {
+  const b = SESSIONS.filter((x) => x.status === 'confirmee' && new Date(x.ends_at) > new Date()).at(-1);
+  if (b) return `<a class="card ms-dash fade-in" style="--d:1" href="mes-seances.html">${face(b.examiner)}<span><small>${T('Séance avec', 'Session with')} ${esc(b.examiner.name)} · ${esc(untilText(b.starts_at))}</small><b>${esc(dayLong(b.starts_at))}, ${esc(hourOf(b.starts_at))}</b></span>${icon('chevron')}</a>`;
+  return `<a class="card ms-dash fade-in" style="--d:1" href="reserver.html"><span class="ms-empty__ic">${icon('video')}</span><span><b>${T('Passez l’oral avec un examinateur', 'Take the speaking test with an examiner')}</b><small>${T('40 minutes en visio, avec un retour détaillé', '40 minutes by video, with detailed feedback')}</small></span>${icon('chevron')}</a>`;
+}
 const giftSub = SUBS.find((x) => x.kind === 'ee' && x.task === 1);
 const lastNclc = (k) => (SUBS.filter((x) => x.kind === k && x.status === 'corrigee' && x.nclc).sort((a, b) => String(b.corrected_at).localeCompare(String(a.corrected_at)))[0] || {}).nclc ?? null;
 
@@ -277,6 +286,8 @@ function render() {
   ${todayHTML()}
 
   <section class="card resume-card fade-in" style="--d:1" aria-label="Votre prochaine étape">${resumeHTML()}</section>
+
+  ${sessionHTML()}
 
   ${readyHTML()}
 

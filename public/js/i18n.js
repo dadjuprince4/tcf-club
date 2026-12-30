@@ -8,6 +8,8 @@
    Choix : localStorage « tcfclub.lang », sinon langue du navigateur.
    ========================================================================== */
 import { EN, PATTERNS } from './i18n-en.js';
+import { EN_BOOKING } from './i18n-booking.js';
+for (const k in EN_BOOKING) if (EN[k] === undefined) EN[k] = EN_BOOKING[k];
 
 const KEY = 'tcfclub.lang';
 export function getLang() {

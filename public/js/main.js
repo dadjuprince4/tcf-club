@@ -10,6 +10,7 @@ import { initQuiz } from './quiz.js';
 import { initReveal } from './reveal.js';
 import { initTimeline } from './timeline.js';
 import { initAccountHeader } from './account-header.js';
+import { initExaminers } from './exam/home.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -118,3 +119,4 @@ initPlan();
 initQuiz();
 initReveal();
 initTimeline();
+initExaminers();

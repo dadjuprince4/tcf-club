@@ -20,6 +20,7 @@ export const ROUTES = {
   '/test-co-examen':       { label: 'Série complète de compréhension orale', built: true, file: 'test.html?serie=co-1&mode=examen' },
   '/test-co-entrainement': { label: 'Mode entraînement', built: true, file: 'test.html?serie=co-1&mode=entrainement' },
   '/simulateur':           { label: "Simulateur d'examen", built: true, file: 'test-niveau.html' },
+  '/examen-oral':          { label: 'Examen blanc oral en visio', built: true, file: 'reserver.html' },
   '/sujets':               { label: "Sujets d'entraînement", built: false },
   '/guide-examen':         { label: "Le guide de l'examen", built: false },
   '/qui-sommes-nous':      { label: 'Qui sommes-nous', built: false },

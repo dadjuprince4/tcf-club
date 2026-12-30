@@ -64,10 +64,10 @@ async function markAllRead() {
 }
 
 /* Bloc « activer les alertes », réutilisable (profil, oral, corrections) */
-export async function pushCTA(el, { staff = false } = {}) {
+export async function pushCTA(el, { staff = false, text = '' } = {}) {
   if (!el) return;
   const st = await pushState();
-  const txt = staff ? 'Recevez une alerte sur ce téléphone à chaque production envoyée par un élève.' : 'Recevez une alerte sur ce téléphone dès que votre correction arrive.';
+  const txt = text || (staff ? 'Recevez une alerte sur ce téléphone à chaque production envoyée par un élève.' : 'Recevez une alerte sur ce téléphone dès que votre correction arrive.');
   const map = {
     preview: '<p class="note-small">Les alertes sur téléphone fonctionnent sur le site en ligne (pas dans l’aperçu).</p>',
     unsupported: '<p class="note-small">Ce navigateur ne permet pas les alertes. Essayez Chrome sur Android, ou Safari sur iPhone.</p>',
@@ -80,9 +80,9 @@ export async function pushCTA(el, { staff = false } = {}) {
   el.querySelector('.push-go')?.addEventListener('click', async (e) => {
     e.target.disabled = true; e.target.textContent = 'Activation…';
     try { await enablePush(); } catch (err) { el.insertAdjacentHTML('beforeend', `<p class="lt-error">${esc(err.message)}</p>`); }
-    pushCTA(el, { staff });
+    pushCTA(el, { staff, text });
   });
-  el.querySelector('.push-off')?.addEventListener('click', async () => { await disablePush(); pushCTA(el, { staff }); });
+  el.querySelector('.push-off')?.addEventListener('click', async () => { await disablePush(); pushCTA(el, { staff, text }); });
 }
 
 /* Cloche avec compteur et liste */
