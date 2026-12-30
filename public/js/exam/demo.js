@@ -62,6 +62,7 @@ const API = {
   exam_my_bookings: () => S.bk.filter((b) => b.user_id === uid()).map((b) => { const e = ex(b.examiner_id); return { ...b, meeting_url: b.status === 'confirmee' && Date.parse(b.ends_at) > Date.now() ? e.meeting_url : null, examiner: { id: e.id, slug: e.slug, name: e.name, title: e.title, photo: e.photo } }; }).sort((a, b) => b.starts_at.localeCompare(a.starts_at)),
   staff_exam_state: () => ({ manager: true, me: null, rules: RULES, examiners: S.ex, bookings: [...S.bk].sort((a, b) => a.starts_at.localeCompare(b.starts_at)) }),
   staff_exam_save: (a) => { Object.assign(ex(a.p_examiner), a.p); },
+  staff_exam_availability_tz: (a) => { Object.assign(ex(a.p_examiner), { availability: a.p_rows, timezone: a.p_tz }); },
   staff_exam_availability: (a) => { ex(a.p_examiner).availability = a.p_rows; },
   staff_exam_day_off: (a) => { const e = ex(a.p_examiner); e.time_off = e.time_off.filter((d) => d !== a.p_day); if (a.p_off) e.time_off.push(a.p_day); e.time_off.sort(); },
   staff_exam_cancel: (a) => { Object.assign(S.bk.find((b) => b.id === a.p_id), { status: 'annulee', cancelled_by: 'equipe', cancel_reason: a.p_reason }); },

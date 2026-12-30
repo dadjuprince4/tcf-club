@@ -5,6 +5,7 @@ import { NAV, TABS } from './data.js';
 import { signOut } from './auth.js';
 import { mountBell } from './notify.js';
 import { streakChip } from './engage.js';
+import { setProfile } from './store.js';
 
 const brand = `<a class="brand" href="index.html" aria-label="TCF Club : retour au site"><img class="brand__logo" src="assets/brand/tcf-club-horizontal-compact.svg" alt="TCF Club" width="152" height="34"><img class="brand__sym" src="assets/brand/tcf-club-symbole.svg" alt="" aria-hidden="true" width="40" height="34"></a>`;
 const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -38,6 +39,9 @@ export function initShell({ user, profile }) {
   const page = document.body.dataset.page;
   const name = profile.firstName || user.email;
   const left = daysLeft(profile);
+  /* Le fuseau suit l'appareil : les rappels arrivent à la bonne heure locale, même après un déménagement */
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  if (zone && profile.updatedAt && profile.timezone !== zone) { profile.timezone = zone; setProfile({ timezone: zone }); }
 
   document.getElementById('app-side').innerHTML = `
     <div class="side__brand">${brand}</div>

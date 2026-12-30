@@ -23,7 +23,7 @@ export const BADGES = {
   daily_7: ['☀️', 'Fidèle au défi', 'Réussir 7 défis du jour']
 };
 
-const tz = () => { const p = load().profile || {}; return p.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone; };
+const tz = () => Intl.DateTimeFormat().resolvedOptions().timeZone || (load().profile || {}).timezone || 'UTC';
 export const dayKey = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: tz(), year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
 const prevDay = (k) => { const d = new Date(k + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
 

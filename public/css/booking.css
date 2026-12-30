@@ -225,3 +225,7 @@ html[data-theme="dark"] .hz-demo ol { color: #C9D6E3; }
 .invite__info { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--grey-50); font-size: 14.5px; } .invite__info b { color: var(--ink); } .invite__info ul { margin: 4px 0 10px; } .invite__info ul:last-child { margin-bottom: 0; }
 .invite__info li { position: relative; padding: 2px 0 2px 22px; } .invite__info li::before { content: "✓"; position: absolute; left: 2px; color: var(--ok); font-weight: 700; } .invite__info .is-no li::before { content: "✕"; color: var(--red); }
 #hz-copy { white-space: normal; max-width: 100%; text-align: center; }
+
+/* Heure locale détectée */
+.hz-tz { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: var(--grey-50); font-size: 14px; color: var(--grey-500); animation: hz-pop .3s var(--ease); } .hz-tz b { color: var(--ink); } .hz-tz svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--blue); }
+@media (prefers-reduced-motion: reduce) { .hz-tz { animation: none; } }

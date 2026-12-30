@@ -24,8 +24,7 @@ const LANGS = ['Français', 'Anglais', 'Arabe', 'Espagnol', 'Portugais', 'Lingal
 const PROGRAMS = [['ee', 'Entrée express (résidence permanente)'], ['peq', 'Québec (PEQ, Arrima)'], ['pcp', 'Programme d’une province'], ['cit', 'Citoyenneté canadienne'], ['pt', 'Permis d’études ou de travail'], ['nsp', 'Je ne sais pas encore']];
 const SKILLS = [['co', 'Compréhension orale'], ['ce', 'Compréhension écrite'], ['ee', 'Expression écrite'], ['eo', 'Expression orale']];
 const DAYS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
-const ZONES = ['Africa/Douala', 'Africa/Abidjan', 'Africa/Dakar', 'Africa/Casablanca', 'Africa/Algiers', 'Africa/Tunis', 'Africa/Kinshasa', 'Africa/Lagos', 'Indian/Antananarivo', 'America/Port-au-Prince', 'Europe/Paris', 'Europe/Brussels', 'Asia/Beirut', 'America/Toronto', 'America/Montreal', 'America/Vancouver'];
-if (!P.timezone) P.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Douala';
+P.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || P.timezone || 'Africa/Douala';
 if (!P.notify) P.notify = { email: true, whatsapp: false };
 
 /* Champs utiles comptés dans la jauge « profil complété » */
@@ -80,7 +79,7 @@ function render() {
     <div class="pf-grid">
       ${field('country', 'Pays de résidence', select('country', COUNTRIES, P.country))}
       ${field('city', 'Ville', `<input id="city" autocomplete="address-level2" value="${esc(P.city)}" placeholder="Ex. : Douala">`)}
-      ${field('timezone', 'Fuseau horaire', select('timezone', ZONES.includes(P.timezone) ? ZONES : [P.timezone, ...ZONES], P.timezone), 'Vos cours et votre compte à rebours suivent ce fuseau.')}
+      <div class="pf-field"><span class="pf-label">Votre heure locale</span><p class="pf-auto"><b data-noi18n>${esc(P.timezone.split('/').pop().replace(/_/g, ' '))}</b> <span>Détectée automatiquement par votre appareil.</span></p></div>
     </div>
   </section>
 
@@ -143,7 +142,7 @@ function readForm() {
   const v = (id) => document.getElementById(id)?.value ?? '';
   Object.assign(P, {
     firstName: v('firstName').trim(), lastName: v('lastName').trim(), phone: v('phone').trim(), nativeLang: v('nativeLang'),
-    country: v('country'), city: v('city').trim(), timezone: v('timezone'), program: v('program'),
+    country: v('country'), city: v('city').trim(), program: v('program'),
     examDate: v('examDate'), examTime: v('examTime') || '09:00', examCenter: v('examCenter').trim(), why: v('why').trim(),
     notify: { email: document.getElementById('n-email').checked, whatsapp: document.getElementById('n-wa').checked, reminders: document.getElementById('n-rem').checked },
     dailyGoal: Number(document.getElementById('n-goal').value) || 10

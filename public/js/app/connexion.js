@@ -144,7 +144,7 @@ function profile(user) {
        <p class="lt-lead">Votre professeur vous appellera par votre prénom.</p>
        <div class="lt-form"><label for="fn">Prénom</label><input id="fn" autocomplete="given-name" value="${esc(P.firstName)}" placeholder="Votre prénom" required></div>
        <div class="lt-form"><label for="ct">Pays où vous vivez</label><select id="ct" class="cx-select"><option value="">Choisir…</option>${COUNTRIES.map((c) => `<option${P.country === c ? ' selected' : ''}>${c}</option>`).join('')}</select>
-       <p class="note-small">Il sert à caler vos cours et votre compte à rebours sur votre fuseau horaire.</p></div>`,
+       <p class="note-small">Votre heure locale, elle, est détectée automatiquement par votre appareil.</p></div>`,
       `<h1 id="o-t">Votre projet au Canada</h1>
        <fieldset class="lt-field"><legend>Pour quel programme passez-vous le TCF ?</legend><div class="cx-list">${PROGRAMS.map(([v, l]) => chip('program', v, l, P.program === v)).join('')}</div></fieldset>
        <fieldset class="lt-field"><legend>Votre objectif</legend><div class="chips">${[5, 7, 9].map((v) => `<button type="button" class="chip chip--tall" data-f="goal" data-v="${v}" aria-pressed="${P.goal === v}"><b>NCLC ${v}</b><small>${{ 5: 'environ B1', 7: 'environ B2', 9: 'environ C1' }[v]}</small></button>`).join('')}</div></fieldset>

@@ -919,3 +919,4 @@ html[data-theme="dark"] .subj-dlg { background: #131E2B; }
 .subj-dlg__hero { overflow: hidden; }
 .bank-card__foot > span:first-child { display: inline-flex; align-items: center; gap: 4px; }
 .bank-card__foot > span:first-child svg { margin: 0; }
+.pf-auto { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-height: 48px; padding: 12px 14px; border-radius: 12px; background: var(--grey-50); font-size: 14px; color: var(--grey-500); } .pf-auto b { color: var(--ink); font-size: 16px; }

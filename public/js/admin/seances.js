@@ -10,12 +10,20 @@ import { pushCTA } from '../app/notify.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const DAYS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
-const ZONES = [['Africa/Douala', 'Cameroun, Afrique centrale'], ['Africa/Abidjan', 'Côte d’Ivoire, Sénégal'], ['Africa/Casablanca', 'Maroc'], ['Europe/Paris', 'France, Belgique'], ['America/Halifax', 'Halifax, Moncton'], ['America/Toronto', 'Montréal, Toronto'], ['America/Winnipeg', 'Winnipeg'], ['America/Edmonton', 'Calgary, Edmonton'], ['America/Vancouver', 'Vancouver']];
 const hh = (t) => t.replace(/^0/, '').replace(':', ' h ').replace(/ 00$/, '');
 const wa = (p) => (p ? 'https://wa.me/' + p.replace(/[^\d]/g, '') : null);
 
 let S = null, ctx = null, tab = 'agenda', who = '', open = null, shareMail = '';
-export async function loadExams(rpc) { try { S = await rpc('staff_exam_state'); } catch (e) { /* réseau coupé : on garde les dernières données connues */ } return S; }
+export async function loadExams(rpc) {
+  try { S = await rpc('staff_exam_state'); } catch (e) { return S; /* réseau coupé : on garde les dernières données connues */ }
+  /* Un professeur qui ouvre son espace : son fuseau suit son appareil. Ses créneaux gardent le même moment réel. */
+  const m = S.me && !dirty.has(S.me) && !saving ? ex(S.me) : null;
+  if (m?.id && m.timezone !== TZ && zoneOf(m.id) === TZ) {
+    const rows = toZone(m, TZ);
+    try { await rpc('staff_exam_availability_tz', { p_examiner: m.id, p_rows: rows, p_tz: TZ }); m.availability = rows; m.timezone = TZ; delete drafts[m.id]; } catch (e) { /* réessayé à la prochaine ouverture */ }
+  }
+  return S;
+}
 export const examTodo = () => (S ? S.bookings.filter((b) => b.status === 'confirmee' && new Date(b.ends_at) < new Date()).length : 0);
 export const examNext = () => (S ? S.bookings.filter((b) => b.status === 'confirmee' && new Date(b.ends_at) > new Date()) : []);
 const ex = (id) => S.examiners.find((e) => e.id === id) || {};
@@ -29,9 +37,28 @@ const mins = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m
 const clock = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 const slot = (weekday, m) => ({ weekday, start: clock(m), end: clock(m + S.rules.minutes) });
 /* Un brouillon = une liste de créneaux. Une ancienne plage de 3 h est découpée en créneaux. */
-const draftOf = (id) => (drafts[id] ||= (ex(id).availability || []).flatMap((a) => {
+const slotsOf = (e) => (e.availability || []).flatMap((a) => {
   const out = []; for (let m = mins(a.start); m + S.rules.minutes <= mins(a.end); m += S.rules.step) out.push(slot(a.weekday, m)); return out;
-}));
+});
+/* Fuseaux : chacun règle les horaires à l'heure de l'endroit où il se trouve (heure de l'appareil).
+   Les créneaux sont traduits d'un fuseau à l'autre, donc le moment réel de la séance ne bouge pas. */
+const WEEK = 7 * 1440;
+const offset = (tz, d = new Date()) => {
+  const q = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(d).map((x) => [x.type, Number(x.value)]));
+  return Math.round((Date.UTC(q.year, q.month - 1, q.day, q.hour, q.minute) - d.getTime()) / 60000);
+};
+function toZone(e, tz) {
+  if (e.timezone === tz) return slotsOf(e);
+  const gap = offset(tz) - offset(e.timezone);
+  return slotsOf(e).map((r) => { const t = (((r.weekday * 1440 + mins(r.start) + gap) % WEEK) + WEEK) % WEEK; return slot(Math.floor(t / 1440), t % 1440); });
+}
+/* L'heure de l'appareil, sauf : fiche d'un professeur déjà connecté (son heure à lui), ou créneau qui passerait minuit */
+function zoneOf(id) {
+  const e = ex(id); if (e.connected && id !== S.me) return e.timezone;
+  return toZone(e, TZ).some((r) => mins(r.start) + S.rules.minutes >= 1440) ? e.timezone : TZ;
+}
+const zones = {};
+const draftOf = (id) => { if (!drafts[id]) { zones[id] = zoneOf(id); drafts[id] = toZone(ex(id), zones[id]); } return drafts[id]; };
 function stateHTML() {
   const n = draftOf(who).length, count = n ? `${n} créneau${n > 1 ? 'x' : ''} par semaine` : 'Aucun créneau';
   if (saveErr) return `<span class="hz-state is-err" role="alert">${esc(saveErr)} <button type="button" class="cx-btn" id="hz-retry">Réessayer</button></span>`;
@@ -45,9 +72,9 @@ function paintState() {
 function queueSave(id) { dirty.add(id); saveErr = ''; clearTimeout(saveT); saveT = setTimeout(flush, 500); paintState(); }
 async function flush() {
   clearTimeout(saveT); if (saving || !dirty.size) return;
-  const id = [...dirty][0], rows = draftOf(id).map(({ weekday, start, end }) => ({ weekday, start, end }));
+  const id = [...dirty][0], tz = zones[id], rows = draftOf(id).map(({ weekday, start, end }) => ({ weekday, start, end }));
   dirty.delete(id); saving = true; saveErr = ''; paintState();
-  try { await ctx.rpc('staff_exam_availability', { p_examiner: id, p_rows: rows }); ex(id).availability = rows; savedOnce = true; }
+  try { await ctx.rpc('staff_exam_availability_tz', { p_examiner: id, p_rows: rows, p_tz: tz }); Object.assign(ex(id), { availability: rows, timezone: tz }); savedOnce = true; }
   catch (e) { dirty.add(id); saveErr = /fetch|network|load failed/i.test(e.message) ? 'Pas de connexion : horaires non enregistrés.' : 'Horaires non enregistrés.'; }
   saving = false; paintState();
   if (saveErr) return;
@@ -100,12 +127,14 @@ function paintNext() {
   const x = document.getElementById('hz-next'); if (!x) return;
   x.innerHTML = nextHTML(); x.querySelector('#hz-link')?.addEventListener('click', () => { tab = 'fiche'; draw(); document.getElementById('p-url')?.focus(); });
 }
+const zoneNote = (e) => (e.connected && e.id !== S.me ? ` : l’heure de ${esc(e.name)}, pas la vôtre.` : ' : c’est dans cette heure que ces créneaux sont enregistrés.');
 function weekHTML(fresh = '') {
   const e = ex(who), rows = draftOf(who), of = (k) => rows.filter((r) => r.weekday === k), mine = of(day).map((r) => mins(r.start));
   const all = [...new Set([...GRID, ...mine])].sort((a, b) => a - b), name = DAYS[day].toLowerCase();
   const chip = (m) => { const on = mine.includes(m), a = hh(clock(m)), b = hh(clock(m + S.rules.minutes)); return `<button type="button" class="hz-chip hz-slot${fresh === String(m) ? ' is-new' : ''}" data-slot="${m}" aria-pressed="${on}" aria-label="${DAYS[day]}, ${a} à ${b}">${a}<small>à ${b}</small></button>`; };
   return `<div class="card__head"><h2 id="hz">Semaine habituelle</h2><span id="hz-state">${stateHTML()}</span></div>
-      <p class="note-small">Touchez les créneaux où vous êtes disponible. Un créneau = une séance de ${S.rules.minutes} minutes avec un élève. Heure de ${esc(tzCity(e.timezone))}.</p>
+      <p class="note-small">Touchez les créneaux où vous êtes disponible. Un créneau = une séance de ${S.rules.minutes} minutes avec un élève. </p>
+      <p class="hz-tz">${icon('clock')}<span><b>Heure de ${esc(tzCity(zones[who]))}</b>${zones[who] === TZ ? ', détectée sur votre appareil. Chaque élève voit vos créneaux à son heure à lui.' : zoneNote(e)}</span></p>
       <div class="hz-days" role="tablist" aria-label="Jour de la semaine">${DAYS.map((d, k) => { const n = of(k).length; return `<button type="button" role="tab" data-day="${k}" aria-selected="${k === day}" aria-label="${d}, ${n} créneau${n > 1 ? 'x' : ''}"><span>${d.slice(0, 3)}</span><b>${n || '–'}</b></button>`; }).join('')}</div>
       <div class="hz-panel" role="tabpanel" aria-label="${DAYS[day]}">${PARTS.map(([l, a, b]) => `<div class="hz-part"><h3>${l}</h3><div class="hz-grid">${all.filter((m) => (l === 'Matin' ? m < b : m >= a && m < b)).map(chip).join('')}</div></div>`).join('')}
         <div class="hz-more"><label for="hz-extra">Autre heure de début</label><select id="hz-extra">${EXTRA.map((m) => `<option value="${m}"${m === 570 ? ' selected' : ''}>${hh(clock(m))} à ${hh(clock(m + S.rules.minutes))}</option>`).join('')}</select><button type="button" class="btn btn--sm btn--outline" id="hz-add">Ajouter</button></div></div>
@@ -157,12 +186,11 @@ function hoursHTML() {
 
 /* ---------------- Fiche ---------------- */
 function profileHTML() {
-  const e = ex(who), Z = ZONES.some(([z]) => z === e.timezone) ? ZONES : [...ZONES, [e.timezone, tzCity(e.timezone)]];
+  const e = ex(who);
   return `<form class="card sx-prof" id="prof" novalidate><div class="sx-photo">${face(e)}<div><label class="btn btn--sm btn--outline" for="ph">${e.photo ? 'Changer la photo' : 'Ajouter une photo'}</label><input type="file" id="ph" accept="image/*" class="sr-only">${e.photo ? '<button type="button" class="cx-btn is-danger" id="ph-del">Retirer</button>' : ''}<small>Visage bien visible, fond simple.</small></div></div>
     ${S.manager ? `<div class="pf-field"><label for="p-title">Titre affiché</label><input id="p-title" maxlength="80" value="${esc(e.title)}"></div>` : ''}
     <div class="pf-field"><label for="p-bio">Présentation</label><textarea id="p-bio" rows="4" maxlength="600" placeholder="Expérience, façon de travailler, langues parlées…">${esc(e.bio)}</textarea></div>
     <div class="pf-field"><label for="p-url">Lien de visio</label><input id="p-url" type="url" inputmode="url" placeholder="https://meet.google.com/…" value="${esc(e.meeting_url)}"><small class="note-small">Google Meet, Zoom ou Teams. Visible seulement par les élèves qui ont réservé.</small></div>
-    <div class="pf-field"><label for="p-tz">Fuseau horaire</label><select id="p-tz" class="cx-select">${Z.map(([z, l]) => `<option value="${esc(z)}"${z === e.timezone ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></div>
     ${S.manager ? `<div class="pf-field"><label for="p-mail">Adresse e-mail du professeur</label><input id="p-mail" type="email" placeholder="prenom@gmail.com" value="${esc(e.email)}"><small class="note-small">${e.connected ? 'Il s’est déjà connecté.' : 'Elle lui donne accès à ses séances, ses horaires et sa fiche, rien d’autre.'}</small></div>
     <label class="pf-switch"><input type="checkbox" id="p-on"${e.active ? ' checked' : ''}><span>Visible sur le site et ouvert aux réservations</span></label>` : ''}
     <p class="lt-error" id="p-err" hidden role="alert"></p><div class="sx__act"><button type="submit" class="btn btn--blue">Enregistrer la fiche</button></div></form>
@@ -217,7 +245,7 @@ function wire(box) {
   });
   on('#ph-del', () => save({ photo: '' }, 'Photo retirée.').catch(perr));
   $('#prof')?.addEventListener('submit', async (e) => {
-    e.preventDefault(); const v = (q) => $(q).value.trim(), p = { bio: v('#p-bio'), meeting_url: v('#p-url'), timezone: v('#p-tz') }, old = ex(who).email || '';
+    e.preventDefault(); const v = (q) => $(q).value.trim(), p = { bio: v('#p-bio'), meeting_url: v('#p-url') }, old = ex(who).email || '';
     if (S.manager) { Object.assign(p, { title: v('#p-title') || 'Professeur d’expression orale', active: $('#p-on').checked }); const m = v('#p-mail').toLowerCase(); if (m !== old) p.email = m; }
     const btn = e.target.querySelector('[type=submit]'); btn.disabled = true;
     try { if (p.email) shareMail = p.email; await save(p, 'Fiche enregistrée.'); } catch (x) { shareMail = ''; btn.disabled = false; perr(x); }
