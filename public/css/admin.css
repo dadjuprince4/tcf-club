@@ -91,6 +91,14 @@
 .corr__fb { display: grid; gap: 8px; padding: 12px; border-radius: 12px; background: #F0FAF4; } .corr__fb small { color: var(--grey-500); font-weight: 700; } .corr__fb p { margin: 0; }
 .corr-player { width: 100%; max-width: 440px; height: 40px; }
 .corr > .btn { justify-self: start; }
+.corr-given { display: flex; align-items: center; gap: 8px; margin: 0; padding: 9px 12px; border-radius: 12px; background: var(--blue-50); color: var(--ink); font-size: 14px; }
+.corr-given svg { width: 18px; height: 18px; flex: none; }
+.corr-assign { display: grid; gap: 6px; padding-top: 12px; border-top: 1px dashed var(--grey-200); }
+.corr-assign select { flex: 1 1 200px; max-width: 340px; min-width: 0; min-height: 44px; padding: 8px 12px; border-radius: 12px; border: 1.5px solid var(--grey-200); font: inherit; font-size: 15px; background: var(--white, #fff); color: var(--ink); }
+.corr { transition: opacity .28s ease, transform .28s ease; }
+.corr.is-leaving { opacity: 0; transform: translateX(28px); }
+@media (prefers-reduced-motion: reduce) { .corr { transition: none; } }
+@media (max-width: 640px) { .members li { flex-wrap: wrap; } .members__act { flex-basis: 100%; flex-wrap: wrap; padding-left: 48px; gap: 4px 16px; } .members__act .cx-link { min-height: 40px; } }
 .corr-form { display: grid; gap: 10px; padding-top: 4px; border-top: 1px dashed #E5EBF2; }
 .corr-rec { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .corr-rec__btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--ink); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }

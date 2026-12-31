@@ -17,14 +17,20 @@ const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const app = document.getElementById('adm');
 const DAY = 86400000;
 const ROLES = { owner: 'Administrateur principal', admin: 'Administrateur', professeur: 'Professeur', assistante: 'Assistante' };
-const PERMS = [['eleves', 'Voir les élèves et leur progression'], ['contacts', 'Voir les e-mails et numéros WhatsApp'], ['formules', 'Gérer le suivi des formules'], ['notes', 'Écrire des notes de suivi'], ['corrections', 'Corriger l’écrit et l’oral'], ['equipe', 'Gérer les accès de l’équipe']];
-const ROLE_PERMS = { admin: { eleves: true, contacts: true, formules: true, notes: true, corrections: true, equipe: true }, professeur: { eleves: true, contacts: true, formules: false, notes: true, corrections: true, equipe: false }, assistante: { eleves: true, contacts: true, formules: true, notes: true, corrections: false, equipe: false } };
+const PERMS = [['eleves', 'Voir les élèves et leur progression', 'Élèves'], ['contacts', 'Voir les e-mails et numéros WhatsApp', 'Contacts'], ['formules', 'Gérer le suivi des formules', 'Formules'], ['notes', 'Écrire des notes de suivi', 'Notes'], ['repartir', 'Voir tous les envois et les confier à un professeur', 'Répartit les corrections'], ['corrections', 'Corriger l’écrit et l’oral', 'Corrige'], ['equipe', 'Gérer les accès de l’équipe', 'Équipe']];
+const ROLE_PERMS = { admin: { eleves: true, contacts: true, formules: true, notes: true, repartir: true, corrections: true, equipe: true }, professeur: { eleves: true, contacts: true, formules: false, notes: true, repartir: false, corrections: true, equipe: false }, assistante: { eleves: true, contacts: true, formules: true, notes: true, repartir: true, corrections: false, equipe: false } };
 const PLAN_STATUS = { a_finaliser: ['À finaliser', 'pill--amber'], contacte: ['Contacté', 'pill--blue'], finalisee: ['Finalisée', 'pill--ok'], annulee: ['Annulée', ''] };
 const PROGRAMS = { ee: 'Entrée express', peq: 'Québec', pcp: 'Province', cit: 'Citoyenneté', pt: 'Permis', nsp: 'À préciser' };
-let ME = null, STUDENTS = [], TEAM = [], SUBS = [], EXAMS = null, view = 'overview', filters = { q: '', status: '', plan: '' }, corrTab = 'todo', corrOpen = null;
+let ME = null, STUDENTS = [], TEAM = [], SUBS = [], EXAMS = null, view = 'overview', filters = { q: '', status: '', plan: '' }, corrTab = 'todo', corrOpen = null, PROFS = [];
 
-/* Un professeur ne voit que ses séances, ses élèves et leurs corrections (vérifié aussi côté serveur) */
+/* Un professeur ne voit que ses séances, ses élèves et les corrections qu’on lui confie (vérifié aussi côté serveur) */
 const isProf = () => ME.role === 'professeur';
+/* Répartir : voir tous les envois et les confier à un professeur */
+const canDispatch = () => !!ME.perms.repartir;
+const canCorr = () => !!(ME.perms.corrections || ME.perms.repartir);
+const isDone = (x) => x.status === 'corrigee';
+/* Ce qui attend une action de ma part : à répartir (ou confié à moi) pour les responsables, à corriger pour un professeur */
+const corrWaiting = () => SUBS.filter((x) => !isDone(x) && (!canDispatch() || !x.assigned_to || x.assigned_to === ME.email));
 
 /* ---------------- Accès aux données ---------------- */
 async function rpc(name, args) {
@@ -59,8 +65,8 @@ const wa = (phone) => (phone ? 'https://wa.me/' + phone.replace(/[^\d]/g, '') : 
 /* ---------------- Coquille ---------------- */
 function shell() {
   const can = ME.perms || {};
-  const todo = SUBS.filter((x) => x.status !== 'corrigee').length;
-  const items = [can.eleves ? ['overview', 'Vue d’ensemble', 'home'] : null, can.eleves ? ['students', isProf() ? 'Mes élèves' : 'Élèves', 'users'] : null, EXAMS ? ['seances', 'Séances', 'video', examTodo()] : null, can.corrections ? ['corrections', 'Corrections', 'pen', todo] : null, !isProf() && (can.formules || can.eleves) ? ['plans', 'Formules', 'gift'] : null, can.equipe ? ['team', 'Équipe et accès', 'target'] : null].filter(Boolean);
+  const todo = corrWaiting().length;
+  const items = [can.eleves ? ['overview', 'Vue d’ensemble', 'home'] : null, can.eleves ? ['students', isProf() ? 'Mes élèves' : 'Élèves', 'users'] : null, EXAMS ? ['seances', 'Séances', 'video', examTodo()] : null, canCorr() ? ['corrections', 'Corrections', 'pen', todo] : null, !isProf() && (can.formules || can.eleves) ? ['plans', 'Formules', 'gift'] : null, can.equipe ? ['team', 'Équipe et accès', 'target'] : null].filter(Boolean);
   const soon = [['Cours de groupe', 'chat'], ['Communauté', 'chat']];
   document.getElementById('adm-side').innerHTML = `
     <div class="side__brand"><a class="brand" href="index.html"><img class="brand__logo" src="assets/brand/tcf-club-horizontal-compact-blanc.svg" alt="TCF Club" width="152" height="34"><img class="brand__sym" src="assets/brand/tcf-club-symbole.svg" alt="" aria-hidden="true" width="40" height="34"></a></div>
@@ -84,7 +90,7 @@ function overview() {
   const h = new Date().getHours();
   return `<div class="page-head fade-in"><span class="eyebrow-sm">${new Date().toLocaleDateString('fr-CA', { weekday: 'long', day: 'numeric', month: 'long' })}</span><h1>${h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' : 'Bonsoir'}${isProf() && ME.name ? ' ' + esc(ME.name) : ''} !</h1><p>Ce qui demande votre attention aujourd’hui.</p></div>
   ${isProf() && !EXAMS ? '<div class="sx-warn"><b>Votre fiche de professeur n’est pas encore reliée à votre adresse.</b><p>Demandez à l’administrateur de la relier dans « Équipe et accès ». Vos séances et vos élèves apparaîtront ici.</p></div>' : ''}
-  ${ME.perms.corrections && SUBS.some((x) => x.status !== 'corrigee') ? `<a class="corr-banner fade-in" href="#corrections"><span class="corr-banner__n">${SUBS.filter((x) => x.status !== 'corrigee').length}</span><span><b>Corrections en attente</b><small>Les élèves attendent votre retour (promis sous 48 h).</small></span>${icon('arrow')}</a>` : ''}
+  ${canCorr() && corrWaiting().length ? `<a class="corr-banner fade-in" href="#corrections"><span class="corr-banner__n">${corrWaiting().length}</span><span><b>${canDispatch() ? 'Envois à répartir' : 'Corrections en attente'}</b><small>${canDispatch() ? 'Corrigez-les ou confiez-les à un professeur (retour promis sous 48 h).' : 'Les élèves attendent votre retour (promis sous 48 h).'}</small></span>${icon('arrow')}</a>` : ''}
   ${examNext().length || examTodo() ? `<a class="corr-banner fade-in" href="#seances"><span class="corr-banner__n">${examNext().length + examTodo()}</span><span><b>Séances en visio</b><small>${examNext().length} à venir${examTodo() ? ` · ${examTodo()} retour${examTodo() > 1 ? 's' : ''} à écrire` : ''}</small></span>${icon('arrow')}</a>` : ''}
   <div class="kpis kpis--4">
     <a class="kpi" href="#students"><span class="kpi__label">${isProf() ? 'Mes élèves' : 'Élèves inscrits'}</span><span class="kpi__value">${S.length}</span><span class="kpi__sub">${isProf() ? 'ils ont réservé avec vous' : `+${week} cette semaine`}</span></a>
@@ -145,7 +151,7 @@ function team() {
     <div class="pf-field"><label for="inv-role">Rôle</label><select id="inv-role" class="cx-select">${(ME.role === 'owner' ? ['professeur', 'assistante', 'admin'] : ['professeur', 'assistante']).map((r) => `<option value="${r}">${ROLES[r]}</option>`).join('')}</select></div></div>
     <div id="inv-prof"><div class="invite__row"><div class="pf-field"><label for="inv-ex">Fiche du professeur</label><select id="inv-ex" class="cx-select"><option value="">Choisir…</option>${free.map((e) => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('')}<option value="new">+ Nouveau professeur</option></select></div>
       <div class="pf-field" id="inv-name-f" hidden><label for="inv-name">Nom affiché aux élèves</label><input id="inv-name" maxlength="40" placeholder="Prénom" autocomplete="off"></div></div>
-      <div class="invite__info"><b>Ce qu’il verra</b><ul><li>ses séances, ses horaires et sa fiche</li><li>les élèves qui ont réservé avec lui, et leurs productions à corriger</li></ul><b>Ce qu’il ne verra pas</b><ul class="is-no"><li>les autres professeurs, leurs élèves et leurs séances</li><li>les formules, l’équipe et les accès</li></ul></div></div>
+      <div class="invite__info"><b>Ce qu’il verra</b><ul><li>ses séances, ses horaires et sa fiche</li><li>les élèves qui ont réservé avec lui</li><li>les corrections que vous lui confiez, et seulement celles-là</li></ul><b>Ce qu’il ne verra pas</b><ul class="is-no"><li>les textes et les enregistrements qui ne lui sont pas confiés</li><li>les autres professeurs, leurs élèves et leurs séances</li><li>les formules, l’équipe et les accès</li></ul></div></div>
     <fieldset class="perm-set" id="inv-perms" hidden><legend>Droits (préréglés selon le rôle, ajustables)</legend>${PERMS.map(([k, l]) => `<label class="pf-switch"><input type="checkbox" data-perm="${k}"${ROLE_PERMS.professeur[k] ? ' checked' : ''}><span>${l}</span></label>`).join('')}</fieldset>
     <p class="lt-error" id="inv-err" hidden role="alert"></p>
     <button type="submit" class="btn">Donner l’accès</button>
@@ -153,8 +159,8 @@ function team() {
   <div id="share" class="card share" hidden></div>
   <section class="card" style="margin-top:14px" aria-labelledby="tm-t"><div class="card__head"><h2 id="tm-t">Membres</h2><span class="pill">${TEAM.length}</span></div>
   <ul class="members">${TEAM.map((t) => `<li><span class="avatar avatar--sm">${initial(t.email)}</span><div><b>${esc(t.email)}</b><small>${esc(ROLES[t.role])}${cardOf(t.email) ? ` · fiche ${esc(cardOf(t.email).name)}` : ''} · ${t.accepted_at ? 'actif depuis ' + rel(new Date(t.accepted_at)) : 'invitation en attente'}</small>
-    ${t.role === 'professeur' ? (cardOf(t.email) ? '<span class="chips-mini"><i>Ses séances</i><i>Ses élèves</i><i>Leurs corrections</i></span>' : '<span class="lt-error">Pas encore relié à une fiche : il ne voit aucun élève.</span>') : t.role !== 'owner' ? `<span class="chips-mini">${PERMS.filter(([k]) => ({ ...ROLE_PERMS[t.role], ...(t.perms || {}) })[k]).map(([, l]) => `<i>${esc(l.split(' ').slice(0, 2).join(' '))}</i>`).join('')}</span>` : ''}</div>
-    ${t.role !== 'owner' && (ME.role === 'owner' || t.role !== 'admin') ? `<div class="members__act">${t.role === 'professeur' && !cardOf(t.email) ? `<button type="button" class="cx-link" data-link="${esc(t.email)}">Relier</button>` : ''}<button type="button" class="cx-link" data-share="${esc(t.email)}">Lien</button><button type="button" class="cx-link is-danger" data-remove="${esc(t.email)}">Retirer</button></div>` : ''}</li>`).join('')}</ul></section>`;
+    ${t.role === 'professeur' ? (cardOf(t.email) ? `<span class="chips-mini"><i>Ses séances</i><i>Ses élèves</i><i>${t.perms?.repartir ? 'Répartit les corrections' : 'Corrections confiées'}</i></span>` : `<span class="lt-error">Pas encore relié à une fiche : il ne voit aucun élève.</span>${t.perms?.repartir ? '<span class="chips-mini"><i>Répartit les corrections</i></span>' : ''}`) : t.role !== 'owner' ? `<span class="chips-mini">${PERMS.filter(([k]) => ({ ...ROLE_PERMS[t.role], ...(t.perms || {}) })[k]).map(([, , l]) => `<i>${esc(l)}</i>`).join('')}</span>` : ''}</div>
+    ${t.role !== 'owner' && (ME.role === 'owner' || t.role !== 'admin') ? `<div class="members__act">${t.role === 'professeur' && !cardOf(t.email) ? `<button type="button" class="cx-link" data-link="${esc(t.email)}">Relier</button>` : ''}${t.role === 'professeur' ? `<button type="button" class="cx-link" data-dispatch="${esc(t.email)}" data-on="${t.perms?.repartir ? '' : '1'}">${t.perms?.repartir ? 'Ne plus répartir' : 'Laisser répartir'}</button>` : ''}<button type="button" class="cx-link" data-share="${esc(t.email)}">Lien</button><button type="button" class="cx-link is-danger" data-remove="${esc(t.email)}">Retirer</button></div>` : ''}</li>`).join('')}</ul></section>`;
 }
 
 /* ---------------- Fiche élève ---------------- */
@@ -189,17 +195,22 @@ function toast(m) { const t = document.createElement('div'); t.className = 'toas
 const TASK_NAMES = { eo: { 1: 'Oral · Tâche 1 · Entretien', 2: 'Oral · Tâche 2 · Interaction', 3: 'Oral · Tâche 3 · Point de vue' }, ee: { 1: 'Écrit · Tâche 1', 2: 'Écrit · Tâche 2', 3: 'Écrit · Tâche 3' } };
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 async function loadSubs() {
-  const list = await staffList().catch(() => []);
+  const [list, profs] = await Promise.all([staffList().catch(() => []), canDispatch() ? rpc('staff_correctors').catch(() => []) : []]);
+  PROFS = profs || [];
   return list;
 }
 const studentName = (x) => x.first_name || (STUDENTS.find((s) => s.id === x.user_id)?.name) || (x.email ? x.email.split('@')[0] : 'Élève');
 function corrections() {
-  const todo = SUBS.filter((x) => x.status !== 'corrigee'), done = SUBS.filter((x) => x.status === 'corrigee');
-  const list = corrTab === 'todo' ? todo : done;
-  return `<div class="page-head fade-in"><span class="eyebrow-sm">Correction humaine</span><h1>Corrections</h1><p>Écoutez ou lisez la production, puis répondez par un message vocal et/ou écrit. L’élève reçoit votre retour dans son espace, et votre NCLC estimé alimente sa jauge.</p></div>
+  const disp = canDispatch(), open = SUBS.filter((x) => !isDone(x));
+  const lists = { todo: disp ? open.filter((x) => !x.assigned_to) : open, given: disp ? open.filter((x) => x.assigned_to) : [], done: SUBS.filter(isDone) };
+  if (!disp && corrTab === 'given') corrTab = 'todo';
+  const list = lists[corrTab];
+  const tabs = [['todo', disp ? 'À répartir' : 'À corriger'], ...(disp ? [['given', 'Confiées']] : []), ['done', 'Corrigées']];
+  const empty = { todo: disp ? 'Aucun envoi à répartir pour l’instant.' : 'Aucune correction ne vous est confiée pour l’instant.', given: 'Aucune correction en cours chez un professeur.', done: 'Aucune correction envoyée pour l’instant.' };
+  return `<div class="page-head fade-in"><span class="eyebrow-sm">Correction humaine</span><h1>Corrections</h1><p>${disp ? `Chaque envoi arrive ici. ${ME.perms.corrections ? 'Corrigez-le vous-même ou confiez-le' : 'Confiez-le'} à un professeur : il ne voit que ce que vous lui confiez.` : 'Les corrections que l’équipe vous confie. Écoutez ou lisez la production, puis répondez par un message vocal et/ou écrit. L’élève reçoit votre retour dans son espace, et votre NCLC estimé alimente sa jauge.'}</p></div>
   <div id="push-cta" class="push-slot"></div>
-  <div class="seg" role="tablist"><button type="button" role="tab" data-ctab="todo" aria-selected="${corrTab === 'todo'}">À corriger <b>${todo.length}</b></button><button type="button" role="tab" data-ctab="done" aria-selected="${corrTab === 'done'}">Corrigées <b>${done.length}</b></button></div>
-  ${list.length ? `<div class="corr-list">${list.map(corrCard).join('')}</div>` : `<div class="card empty-card"><p>${corrTab === 'todo' ? 'Rien à corriger pour l’instant. Bravo !' : 'Aucune correction envoyée pour l’instant.'}</p></div>`}`;
+  <div class="seg" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" data-ctab="${k}" aria-selected="${corrTab === k}">${l} <b>${lists[k].length}</b></button>`).join('')}</div>
+  ${list.length ? `<div class="corr-list">${list.map(corrCard).join('')}</div>` : `<div class="card empty-card"><p>${empty[corrTab]}</p></div>`}`;
 }
 function corrCard(x) {
   const late = x.status !== 'corrigee' && Date.now() - new Date(x.created_at) > 48 * 3600000;
@@ -207,13 +218,37 @@ function corrCard(x) {
   return `<article class="card corr ${open ? 'is-open' : ''}" data-sub="${esc(x.id)}">
     <div class="corr__top"><span class="avatar avatar--sm">${initial(studentName(x))}</span>
       <div class="corr__who"><b>${esc(studentName(x))}</b><small>${esc(TASK_NAMES[x.kind]?.[x.task] || x.kind)} · envoyé ${rel(new Date(x.created_at))}${x.goal ? ` · objectif NCLC ${x.goal}` : ''}</small></div>
-      ${x.status === 'corrigee' ? `<span class="pill pill--ok">Corrigé${x.nclc ? ` · NCLC ${x.nclc}` : ''}</span>` : late ? '<span class="pill pill--red">Plus de 48 h</span>' : '<span class="pill pill--amber">À corriger</span>'}</div>
+      ${x.status === 'corrigee' ? `<span class="pill pill--ok">Corrigé${x.nclc ? ` · NCLC ${x.nclc}` : ''}</span>` : late ? '<span class="pill pill--red">Plus de 48 h</span>' : `<span class="pill pill--amber">${canDispatch() && !x.assigned_to ? 'À répartir' : 'À corriger'}</span>`}</div>
     <p class="corr__subject"><span>Sujet</span>${esc(x.subject)}</p>
     ${x.kind === 'ee' ? `<div class="corr__text">${esc(x.body || '')}<small>${(String(x.body || '').trim().match(/\S+/g) || []).length} mots</small></div>`
       : `<div class="corr__audio">${x.audio_path ? `<button type="button" class="btn btn--sm btn--outline" data-listen="${esc(x.audio_path)}">${icon('play')} Écouter l’élève${x.duration ? ` · ${mmss(x.duration)}` : ''}</button>` : '<span class="note-small">Enregistrement d’exemple (pas d’audio dans l’aperçu).</span>'}</div>`}
-    ${x.status === 'corrigee' ? `<div class="corr__fb"><small>Votre retour · ${esc(x.reviewer || '')}</small>${x.feedback_audio_path ? `<button type="button" class="btn btn--sm btn--outline" data-listen="${esc(x.feedback_audio_path)}">${icon('play')} Réécouter le retour vocal</button>` : ''}${x.feedback_text ? `<p>${esc(x.feedback_text)}</p>` : ''}</div>`
-      : open ? corrForm(x) : `<button type="button" class="btn btn--sm" data-correct="${esc(x.id)}">Corriger</button>`}
+    ${x.status === 'corrigee' ? `<div class="corr__fb"><small>${x.reviewer === ME.email ? 'Votre retour' : `Retour de ${esc(x.reviewer === x.assigned_to ? x.assigned_name : x.reviewer || '')}`}</small>${x.feedback_audio_path ? `<button type="button" class="btn btn--sm btn--outline" data-listen="${esc(x.feedback_audio_path)}">${icon('play')} Réécouter le retour vocal</button>` : ''}${x.feedback_text ? `<p>${esc(x.feedback_text)}</p>` : ''}</div>`
+      : open ? corrForm(x) : corrActions(x)}
   </article>`;
+}
+/* Confier à un professeur, changer de professeur, reprendre ou corriger soi-même */
+function corrActions(x) {
+  const mine = x.assigned_to === ME.email, others = PROFS.filter((p) => p.email !== ME.email && p.email !== x.assigned_to);
+  const fix = (label, cls) => (ME.perms.corrections ? `<button type="button" class="btn btn--sm ${cls}" data-correct="${esc(x.id)}">${label}</button>` : '');
+  if (!canDispatch()) return `<p class="corr-given">${icon('users')}<span>Confié par l’équipe${x.assigned_at ? ` ${rel(new Date(x.assigned_at))}` : ''}</span></p>${fix('Corriger', '')}`;
+  const prof = PROFS.find((p) => p.email === x.assigned_to);
+  return `${x.assigned_to ? `<p class="corr-given">${icon('users')}<span>Confié à <b>${mine ? 'vous' : esc(x.assigned_name)}</b> ${rel(new Date(x.assigned_at))}${prof && !prof.ready && !mine ? ' · il ne s’est pas encore connecté' : ''}</span></p>` : ''}
+    ${others.length ? `<form class="corr-assign" data-assign="${esc(x.id)}"><label class="corr-lbl" for="as-${esc(x.id)}">${x.assigned_to ? 'Changer de professeur' : 'Confier à un professeur'}</label>
+      <div class="corr-row"><select id="as-${esc(x.id)}" required><option value="">Choisir…</option>${others.map((p) => `<option value="${esc(p.email)}">${esc(p.name)}${p.waiting ? ` · ${p.waiting} en cours` : ''}${p.ready ? '' : ' · pas encore connecté'}</option>`).join('')}</select><button type="submit" class="btn btn--sm">Confier</button></div></form>`
+      : !x.assigned_to ? `<p class="note-small">Aucun professeur n’a encore d’accès.${ME.perms.equipe ? ' <a href="#team">Donner un accès</a>' : ' Demandez à l’administrateur d’en ajouter un.'}</p>` : ''}
+    <div class="corr-row">${fix(mine ? 'Corriger' : 'Corriger moi-même', mine ? '' : 'btn--outline')}${x.assigned_to ? `<button type="button" class="cx-link" data-unassign="${esc(x.id)}">${mine ? 'Remettre à répartir' : 'Reprendre l’envoi'}</button>` : ''}</div>
+    <p class="lt-error" data-as-err hidden role="alert"></p>`;
+}
+const ASSIGN_ERR = { 'deja corrige': 'Cet envoi vient d’être corrigé. Rechargez la page.', 'professeur introuvable': 'Ce professeur n’a plus d’accès. Rechargez la page.', 'envoi introuvable': 'Cet envoi n’existe plus. Rechargez la page.' };
+async function assign(id, email) {
+  const card = document.querySelector(`[data-sub="${CSS.escape(id)}"]`), btns = card.querySelectorAll('button,select'), err = card.querySelector('[data-as-err]');
+  btns.forEach((b) => { b.disabled = true; }); err.hidden = true;
+  try { await rpc('staff_assign', { sid: id, member_email: email }); }
+  catch (x) { btns.forEach((b) => { b.disabled = false; }); err.textContent = ASSIGN_ERR[x.message] || x.message; err.hidden = false; return; }
+  const name = PROFS.find((p) => p.email === email)?.name;
+  card.classList.add('is-leaving');
+  const [subs] = await Promise.all([loadSubs(), new Promise((ok) => setTimeout(ok, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 280))]);
+  SUBS = subs; toast(email ? `Correction confiée à ${name}.` : 'Envoi remis dans « À répartir ».'); render();
 }
 function corrForm(x) {
   return `<form class="corr-form" data-form="${esc(x.id)}">
@@ -229,6 +264,8 @@ function wireCorrections(main) {
   main.querySelectorAll('[data-ctab]').forEach((b) => b.addEventListener('click', () => { corrTab = b.dataset.ctab; corrOpen = null; render(); }));
   main.querySelectorAll('[data-listen]').forEach((b) => b.addEventListener('click', async () => { b.disabled = true; const a = document.createElement('audio'); a.controls = true; a.className = 'corr-player'; a.src = (await audioUrl(b.dataset.listen)) || ''; b.replaceWith(a); a.play().catch(() => {}); }));
   main.querySelectorAll('[data-correct]').forEach((b) => b.addEventListener('click', () => { corrOpen = b.dataset.correct; render(); document.querySelector(`[data-sub="${CSS.escape(corrOpen)}"]`)?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }));
+  main.querySelectorAll('[data-assign]').forEach((f) => f.addEventListener('submit', (e) => { e.preventDefault(); const v = f.querySelector('select').value; if (v) assign(f.dataset.assign, v); }));
+  main.querySelectorAll('[data-unassign]').forEach((b) => b.addEventListener('click', () => assign(b.dataset.unassign, null)));
   const form = main.querySelector('.corr-form');
   if (!form) return;
   const sub = SUBS.find((x) => String(x.id) === form.dataset.form);
@@ -265,7 +302,7 @@ function render() {
   mountBell(document.querySelector('#adm-side .side__me-top'), { staff: true });
   mountBell(document.getElementById('adm-top'), { staff: true });
   const main = document.getElementById('adm-main');
-  if (view === 'corrections' && !ME.perms.corrections) view = 'overview';
+  if (view === 'corrections' && !canCorr()) view = 'overview';
   main.innerHTML = { overview, students, plans, team, corrections, seances: seancesView }[view]?.() ?? overview();
   main.focus({ preventScroll: true });
   wire(main);
@@ -314,6 +351,10 @@ function wire(main) {
     });
   }
   main.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', () => share(b.dataset.share)));
+  main.querySelectorAll('[data-dispatch]').forEach((b) => b.addEventListener('click', async () => {
+    b.disabled = true;
+    try { await rpc('team_set_dispatch', { member_email: b.dataset.dispatch, allowed: !!b.dataset.on }); TEAM = await rpc('team_list'); toast(b.dataset.on ? 'Il voit maintenant tous les envois et peut les confier.' : 'Il ne voit plus que les corrections confiées.'); render(); } catch (x) { b.disabled = false; alert(x.message); }
+  }));
   main.querySelectorAll('[data-remove]').forEach((b) => b.addEventListener('click', async () => {
     if (!confirm(`Retirer l’accès de ${b.dataset.remove} ?`)) return;
     try { await rpc('team_remove', { member_email: b.dataset.remove }); EXAMS = await loadExams(rpc); TEAM = await rpc('team_list'); render(); } catch (x) { alert(x.message); }
@@ -362,6 +403,6 @@ window.addEventListener('hashchange', render);
   STUDENTS = (await rpc('staff_students').catch(() => [])).map(enrich);
   EXAMS = await loadExams(rpc);
   if (ME.perms.equipe) TEAM = await rpc('team_list').catch(() => []);
-  if (ME.perms.corrections) SUBS = await loadSubs();
+  if (canCorr()) SUBS = await loadSubs();
   render();
 })();
