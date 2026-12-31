@@ -810,3 +810,5 @@ html[data-theme="dark"] img:not([src$=".svg"]) { filter: brightness(.92); }
 html[data-theme="dark"] input, html[data-theme="dark"] select, html[data-theme="dark"] textarea { background-color: #0F1924; color: var(--ink); border-color: var(--grey-200); }
 html[data-theme="dark"] .daily__img, html[data-theme="dark"] .q-img img, html[data-theme="dark"] img[src*="/img/co/"] { background: #fff; border-radius: 12px; filter: none; }
 
+
+html[data-theme="dark"] .sk-tabs button { background: #18202A; } html[data-theme="dark"] .sk-tabs [aria-selected="true"] { background: #1F5A96; border-color: #1F5A96; } html[data-theme="dark"] .or-hero h2 { color: #fff; } html[data-theme="dark"] .ec-form textarea { background: #18202A; }

@@ -34,11 +34,11 @@ const TOURS = {
     fr: ['Prêt pour l’examen ?', 'Cette jauge se remplit avec vos résultats, compétence par compétence. Visez le vert partout !'],
     en: ['Ready for the exam?', 'This gauge fills up with your results, skill by skill. Aim for green everywhere!'] },
   { at: ['.side__link[href="tests.html"]', '.tab[href="tests.html"]'], e: '🎧',
-    fr: ['S’entraîner', 'Les séries de compréhension orale et écrite, en mode entraînement (avec explications) ou examen (chronométré).'],
-    en: ['Practice', 'Listening and reading series, in practice mode (with explanations) or exam mode (timed).'] },
+    fr: ['Compréhensions', 'Les séries de compréhension orale et écrite, en mode entraînement (avec explications) ou examen (chronométré).'],
+    en: ['Comprehension', 'Listening and reading series, in practice mode (with explanations) or exam mode (timed).'] },
   { at: ['.side__link[href="expression-orale.html"]', '.tab[href="expression-orale.html"]'], e: '🎙️',
-    fr: ['Expression orale', 'Enregistrez-vous comme le jour J. Un professeur vous répond par message vocal.'],
-    en: ['Speaking', 'Record yourself like on exam day. A teacher replies with a voice message.'] },
+    fr: ['Expressions', 'Parlez ou écrivez comme le jour J. Un professeur vous répond.'],
+    en: ['Speaking and writing', 'Speak or write like on exam day. A teacher replies to you.'] },
   { at: ['.side__link[href="revision.html"]', '#more-btn'], e: '🧠',
     fr: ['Carnet d’erreurs', 'Vos erreurs reviennent au bon moment pour ne plus jamais les refaire.'],
     en: ['Mistakes notebook', 'Your mistakes come back at the right time so you never make them again.'] },
@@ -55,9 +55,9 @@ const TOURS = {
 
   tests: [
     { at: null, e: '🎧',
-      fr: ['Les tests de compréhension', 'C’est ici que vous vous entraînez à l’écoute et à la lecture. Je vous montre comment ça marche.'],
+      fr: ['Les compréhensions', 'C’est ici que vous vous entraînez à l’écoute et à la lecture. Je vous montre comment ça marche.'],
       en: ['Comprehension tests', 'This is where you practise listening and reading. Let me show you how it works.'] },
-    { at: ['.seg'], e: '🔀',
+    { at: ['.sk-tabs'], e: '🔀',
       fr: ['Orale ou écrite', 'Choisissez l’épreuve : compréhension orale (écoute) ou compréhension écrite (lecture).'],
       en: ['Listening or reading', 'Pick the test: listening comprehension or reading comprehension.'] },
     { at: ['.serie.is-demo', '.series .serie:not(.is-empty)'], e: '▶️',
@@ -123,6 +123,9 @@ const TOURS = {
     { at: null, e: '🎙️',
       fr: ['L’expression orale', 'Ici, vous vous enregistrez et un professeur vous répond par message vocal.'],
       en: ['Speaking', 'Here you record yourself and a teacher replies with a voice message.'] },
+    { at: ['.sk-tabs'], e: '🔀',
+      fr: ['Orale ou écrite', 'Choisissez avec ces deux boutons : parler ou écrire.'],
+      en: ['Speaking or writing', 'Choose with these two buttons: speak or write.'] },
     { at: ['.or-tasks .or-task'], e: '1️⃣',
       fr: ['Les 3 tâches', 'Ce sont les 3 tâches de l’examen. Commencez par la tâche 1 : deux minutes, sans préparation.'],
       en: ['The 3 tasks', 'These are the 3 exam tasks. Start with task 1: two minutes, no preparation.'] },
@@ -132,6 +135,17 @@ const TOURS = {
     { at: ['#or-m'], e: '📬',
       fr: ['Vos enregistrements', 'Vos envois et les réponses vocales du professeur arrivent ici. Vous êtes prévenu dès qu’une correction est prête.'],
       en: ['Your recordings', 'Your submissions and the teacher’s voice replies arrive here. You’re notified as soon as a correction is ready.'] }
+  ],
+  ecrit: [
+    { at: ['.sk-tabs'], e: '🔀',
+      fr: ['Orale ou écrite', 'Choisissez avec ces deux boutons : parler ou écrire.'],
+      en: ['Speaking or writing', 'Choose with these two buttons: speak or write.'] },
+    { at: ['.or-tasks .or-task'], e: '✍️',
+      fr: ['Les 3 tâches', 'Ce sont les 3 tâches de l’examen. Commencez par la tâche 1 : 60 mots suffisent. Votre brouillon se garde tout seul.'],
+      en: ['The 3 tasks', 'These are the 3 exam tasks. Start with task 1: 60 words are enough. Your draft is saved automatically.'] },
+    { at: ['#ec-m'], e: '📬', last: true,
+      fr: ['Vos textes', 'Vos envois et les réponses du professeur arrivent ici.'],
+      en: ['Your texts', 'Your submissions and the teacher’s replies arrive here.'] }
   ],
   'oral-rec': [
     { at: ['.or-subject'], e: '📝',
@@ -330,7 +344,7 @@ export function helpButton(id) {
     b.type = 'button'; b.className = 'help-btn'; b.setAttribute('data-noi18n', '');
     const label = EN() ? 'Guided tour of this page' : 'Visite guidée de cette page';
     b.setAttribute('aria-label', label); b.title = label; b.textContent = '?';
-    b.addEventListener('click', () => startTour(id));
+    b.addEventListener('click', () => startTour(typeof id === 'function' ? id() : id));
     const bell = host.querySelector('.bell');
     if (host.classList.contains('pl-top')) host.querySelector('.qnav-toggle, .pl-top__title')?.after(b);
     else if (bell) bell.before(b); else host.append(b);

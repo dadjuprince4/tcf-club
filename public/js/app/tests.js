@@ -1,5 +1,5 @@
-/* Tests de compréhension : courbe, grille des séries, choix du mode */
-import { initShell, trendSVG } from './shell.js';
+/* Compréhensions (orale et écrite) : courbe, grille des séries, choix du mode */
+import { initShell, trendSVG, skillTabs, wireSkillTabs } from './shell.js';
 import { icon } from './icons.js';
 import { SERIES_COUNT } from './data.js';
 import { boot } from './session.js';
@@ -45,12 +45,10 @@ async function render() {
   const soonCard = `<div class="serie is-empty" aria-hidden="true"><span class="serie__top"><span class="serie__n">Séries suivantes</span></span><span class="serie__score">En préparation</span></div>`;
 
   main.innerHTML = `
-  <div class="page-head fade-in"><span class="eyebrow-sm">S’entraîner</span><h1>Tests de compréhension</h1><p>Choisissez une série, puis votre mode : entraînement avec explications, ou examen chronométré.</p></div>
+  <div class="page-head fade-in"><span class="eyebrow-sm">S’entraîner</span><h1>Compréhensions</h1><p>Choisissez une série, puis votre mode : entraînement avec explications, ou examen chronométré.</p></div>
+  ${skillTabs([['co', 'headphones', 'Compréhension orale', 'J’écoute'], ['ce', 'book', 'Compréhension écrite', 'Je lis']], skill, 'Épreuve')}
+  <div id="sk-panel" role="tabpanel" aria-labelledby="sk-${skill}">
   <div class="tests-head">
-    <div class="seg" role="tablist" aria-label="Épreuve">
-      <button type="button" role="tab" data-skill="co" aria-selected="${skill === 'co'}">Orale</button>
-      <button type="button" role="tab" data-skill="ce" aria-selected="${skill === 'ce'}">Écrite</button>
-    </div>
     <div class="legend"><span><i style="background:#CDEBD9"></i>Faite en examen</span><span><i style="background:#F3D6A2"></i>En cours</span></div>
   </div>
   <div class="dash-grid">
@@ -67,7 +65,8 @@ async function render() {
     <div class="card__head"><h2 id="series-t">Séries disponibles · ${shown.length}</h2></div>
     <div class="series">${skill === 'co' ? `<button type="button" class="serie is-demo" data-serie="0"><span class="serie__top"><span class="serie__n">Démo</span><span class="pill pill--blue">Essayez</span></span><span class="serie__score">Transcription en direct FR / EN</span></button>` : ''}${cards}${soonCard}</div>
     <p class="tests-note">Ces tests sont des sujets d’entraînement écrits et enregistrés par l’équipe TCF Club. Les vrais sujets du TCF sont confidentiels.</p>
-  </section>`;
+  </section></div>`;
+  wireSkillTabs(main, (id) => { skill = id; history.replaceState(null, '', `?skill=${skill}`); return render(); });
 }
 
 /* Fenêtre « Comment voulez-vous vous entraîner ? » */
@@ -94,8 +93,6 @@ function openModes(n) {
 dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
 
 main.addEventListener('click', (e) => {
-  const s = e.target.closest('[data-skill]');
-  if (s) { skill = s.dataset.skill; history.replaceState(null, '', `?skill=${skill}`); render(); return; }
   const c = e.target.closest('[data-serie]');
   if (c) openModes(Number(c.dataset.serie));
 });

@@ -4,7 +4,8 @@
    Durées (TCF Canada) : tâche 1 = 2 min ; tâche 2 = 2 min de préparation + 3 min 30 ;
    tâche 3 = 4 min 30. Sujets rédigés par TCF Club (à valider par l'équipe).
    ========================================================================== */
-import { initShell } from './shell.js';
+import { initShell, skillTabs, wireSkillTabs } from './shell.js';
+import { createEcrit } from './ecrit.js';
 import { icon } from './icons.js';
 import { boot } from './session.js';
 import { listMine, submit, audioUrl, recorderSupported, startRecorder } from './corrections.js';
@@ -116,12 +117,20 @@ let S = null; // séance en cours
 
 async function loadMine() { try { mine = await listMine(); } catch (e) { mine = []; } }
 
+/* Expressions : deux boutons, orale ou écrite, sur la même page (?type=ecrit ouvre l'écrit) */
+let type = new URLSearchParams(location.search).get('type') === 'ecrit' ? 'ecrit' : 'oral';
+const head = (cur) => `<div class="page-head fade-in"><span class="eyebrow-sm">S’entraîner</span><h1>Expressions</h1><p>Parlez ou écrivez comme à l’examen, puis recevez le retour d’un professeur.</p></div>
+  ${skillTabs([['oral', 'mic', 'Expression orale', 'Je parle'], ['ecrit', 'pen', 'Expression écrite', 'J’écris']], cur, 'Épreuve')}`;
+const wireHead = () => wireSkillTabs(main, (id) => { type = id; history.replaceState(null, '', `?type=${id}`); view(); });
+const ecrit = createEcrit({ main, head, wireHead, uid: session.user.uid, reload: async () => { await loadMine(); return mine; } });
+const view = () => (type === 'ecrit' ? ecrit.home(mine) : home());
+
 function home(msg = '') {
   const open = mine.filter((m) => m.kind === 'eo' && m.status === 'envoyee').length;
-  main.innerHTML = `
+  main.innerHTML = `${head('oral')}<div id="sk-panel" role="tabpanel" aria-labelledby="sk-oral">
   <section class="or-hero fade-in">
     <div><span class="eyebrow-sm">Correction humaine</span>
-      <h1>Expression orale</h1>
+      <h2>Expression orale</h2>
       <p>Enregistrez-vous sur une tâche, dans les conditions du jour J. Notre professeur vous répond par un <b>message vocal</b> : ce qui va, ce qui coince, et quoi travailler.</p></div>
     <ul class="or-promise"><li>${icon('mic')}<span>Votre voix, chronométrée comme à l’examen</span></li><li>${icon('chat')}<span>Un retour vocal d’un professeur formé</span></li><li>${icon('target')}<span>Un NCLC estimé pour votre jauge</span></li></ul>
   </section>
@@ -135,7 +144,8 @@ function home(msg = '') {
   <section class="card fade-in" style="--d:4" aria-labelledby="or-m">
     <div class="card__head"><h2 id="or-m">Mes enregistrements</h2>${open ? `<span class="pill pill--amber">${open} en attente de correction</span>` : ''}</div>
     ${mine.filter((m) => m.kind === 'eo').length ? `<ul class="or-list">${mine.filter((m) => m.kind === 'eo').map(itemHTML).join('')}</ul>` : '<p class="trend-empty">Aucun enregistrement pour l’instant. Commencez par la tâche 1 : deux minutes suffisent.</p>'}
-  </section>`;
+  </section></div>`;
+  wireHead();
   main.querySelectorAll('[data-task]').forEach((b) => b.addEventListener('click', () => startTask(+b.dataset.task)));
   renderBank();
   pushCTA(document.getElementById('push-cta'));
@@ -403,6 +413,6 @@ async function stopAll() {
 }
 
 await loadMine();
-home();
-helpButton('oral');
-autoTour('oral');
+view();
+helpButton(() => (type === 'ecrit' ? 'ecrit' : 'oral'));
+if (type === 'oral') autoTour('oral');

@@ -36,7 +36,8 @@ function sessionHTML() {
   if (b) return `<a class="card ms-dash fade-in" style="--d:1" href="mes-seances.html">${face(b.examiner)}<span><small>${T('Séance avec', 'Session with')} ${esc(b.examiner.name)} · ${esc(untilText(b.starts_at))}</small><b>${esc(dayLong(b.starts_at))}, ${esc(hourOf(b.starts_at))}</b></span>${icon('chevron')}</a>`;
   return `<a class="card ms-dash fade-in" style="--d:1" href="reserver.html"><span class="ms-empty__ic">${icon('video')}</span><span><b>${T('Passez l’oral avec un professeur', 'Take the speaking test with a teacher')}</b><small>${T('50 minutes en visio, avec un retour détaillé', '50 minutes by video, with detailed feedback')}</small></span>${icon('chevron')}</a>`;
 }
-const giftSub = SUBS.find((x) => x.kind === 'ee' && x.task === 1);
+const GIFT_TASK = 'Vous venez d’emménager dans une nouvelle ville. Écrivez un message à un ami pour lui décrire votre logement et votre quartier.';
+const giftSub = SUBS.find((x) => x.kind === 'ee' && x.subject === GIFT_TASK);
 const lastNclc = (k) => (SUBS.filter((x) => x.kind === k && x.status === 'corrigee' && x.nclc).sort((a, b) => String(b.corrected_at).localeCompare(String(a.corrected_at)))[0] || {}).nclc ?? null;
 
 /* ---------------- Niveau actuel : dernier examen par épreuve, sinon test de niveau ---------------- */
@@ -138,7 +139,6 @@ function planTasks() {
 
 
 /* ---------------- Correction offerte (promise à la fin du test de niveau) ---------------- */
-const GIFT_TASK = 'Vous venez d’emménager dans une nouvelle ville. Écrivez un message à un ami pour lui décrire votre logement et votre quartier.';
 const words = (t) => (t.trim().match(/[^\s]+/g) || []).length;
 function giftHTML() {
   if (!P.levelTest && !P.gift) return '';
@@ -258,7 +258,7 @@ function readyHTML() {
       <span class="eyebrow-sm">Prêt pour l’examen ?</span>
       <h2 id="r-t">${h}</h2>
       <p class="ready__lead">${d}</p>
-      <ul class="ready__skills">${R.skills.map((s) => `<li class="is-${s.status}"><div class="ready__row"><span class="ready__name">${s.id === 'eo' && s.status === 'pending' ? `<a href="expression-orale.html">${s.name}</a>` : s.name}</span><span class="pill pill--${ST[s.status][1]}">${ST[s.status][0]}</span></div>${s.pct !== null ? `<div class="ready__bar"><i style="--v:${s.pct}%"></i></div>` : ''}<span class="ready__note">${note(s)}</span></li>`).join('')}</ul>
+      <ul class="ready__skills">${R.skills.map((s) => `<li class="is-${s.status}"><div class="ready__row"><span class="ready__name">${(s.id === 'eo' || s.id === 'ee') && s.status === 'pending' ? `<a href="expression-orale.html${s.id === 'ee' ? '?type=ecrit' : ''}">${s.name}</a>` : s.name}</span><span class="pill pill--${ST[s.status][1]}">${ST[s.status][0]}</span></div>${s.pct !== null ? `<div class="ready__bar"><i style="--v:${s.pct}%"></i></div>` : ''}<span class="ready__note">${note(s)}</span></li>`).join('')}</ul>
       <div class="ready__foot">${cta}<span class="note-small">Mis à jour après chaque examen blanc. Une estimation, pas une garantie.</span></div>
     </div>
   </section>`;
@@ -371,6 +371,10 @@ function render() {
     location.reload();
   });
 }
+
+/* Une alerte « correction arrivée » mène ici : si elle concerne un autre texte que l'offert, on ouvre Expressions */
+const lastText = SUBS.filter((x) => x.kind === 'ee' && x.status === 'corrigee').sort((a, b) => String(b.corrected_at).localeCompare(String(a.corrected_at)))[0];
+if (location.hash === '#correction' && lastText && lastText !== giftSub) location.replace('expression-orale.html?type=ecrit');
 
 render();
 if (location.hash === "#daily") setTimeout(() => document.getElementById("daily-go")?.click(), 300);

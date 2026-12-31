@@ -31,6 +31,19 @@ function navHTML(page) {
     </div></nav>`;
 }
 
+/* Les deux gros boutons Orale / Écrite des pages Compréhensions et Expressions */
+export function skillTabs(items, cur, label) {
+  return `<div class="sk-tabs" role="tablist" aria-label="${label}">${items.map(([id, ic, name, sub]) => `<button type="button" role="tab" id="sk-${id}" data-sk="${id}" aria-selected="${id === cur}" aria-controls="sk-panel" tabindex="${id === cur ? 0 : -1}"><span class="sk-tabs__ic">${icon(ic)}</span><span><b>${name}</b><small>${sub}</small></span></button>`).join('')}</div>`;
+}
+export function wireSkillTabs(root, pick) {
+  const all = [...root.querySelectorAll('[data-sk]')];
+  const go = async (b) => { if (b.getAttribute('aria-selected') === 'true') return; await pick(b.dataset.sk); document.getElementById(b.id)?.focus({ preventScroll: true }); };
+  all.forEach((b, i) => {
+    b.addEventListener('click', () => go(b));
+    b.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(all[(i + 1) % all.length]); } });
+  });
+}
+
 const av = (profile, name) => (profile.photo ? `<img src="${esc(profile.photo)}" alt="">` : esc(initials(name)));
 let wired = false;
 
